@@ -40,34 +40,30 @@
 //!     println!("Connected to {} {}", info.display_name, info.version.display_name);
 //!
 //!     // Query objects with an explicit CoreObjectGetArgs (`CoreObjectGetArgs::new(ObjectQuery)` or `CoreObjectGetArgs::from_waql(...)`):
-//!     let response = client
-//!         .object()
-//!         .get(
-//!             CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
-//!             CoreObjectGetOptions::new().return_fields([
-//!                 ObjectReturnField::Id,
-//!                 ObjectReturnField::Name,
-//!                 ObjectReturnField::Type,
-//!                 ObjectReturnField::Property(Property::Volume),
-//!             ]),
-//!         )?;
+//!     let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+//!     let get_options = CoreObjectGetOptions::new().return_fields([
+//!         ObjectReturnField::Id,
+//!         ObjectReturnField::Name,
+//!         ObjectReturnField::Type,
+//!         ObjectReturnField::Property(Property::Volume),
+//!     ]);
+//!
+//!     let response = client.object().get(get_args, get_options)?;
 //!
 //!     for obj in &response.objects {
 //!         println!("{:?} ({:?}): {:?}", obj.name(), obj.object_type(), obj.id());
 //!     }
 //!
 //!     // Create a Sound object with an explicit parent ObjectRef:
-//!     let created = client
-//!         .object()
-//!         .create(
-//!             CoreObjectCreateArgs::new(
-//!                 ObjectRef::path(r"\Containers\Default Work Unit"),
-//!                 ObjectType::Sound,
-//!                 "MyNewSound",
-//!             )
-//!             .on_name_conflict(OnNameConflict::Replace)
-//!             .property(Property::Volume, -6.0),
-//!         )?;
+//!     let create_args = CoreObjectCreateArgs::new(
+//!         ObjectRef::path(r"\Containers\Default Work Unit"),
+//!         ObjectType::Sound,
+//!         "MyNewSound",
+//!     )
+//!     .on_name_conflict(OnNameConflict::Replace)
+//!     .property(Property::Volume, -6.0);
+//!
+//!     let created = client.object().create(create_args)?;
 //!     println!("Created sound id: {:?}", created.id());
 //!
 //!     client.shutdown()?;
@@ -88,12 +84,10 @@
 //! fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     let client = WaapiClient::connect()?;
 //!
-//!     let (sub_id, mut rx) = client
-//!         .object()
-//!         .subscribe_created(Some(
-//!             CoreObjectCreatedOptions::new()
-//!                 .return_fields([ObjectReturnField::Id, ObjectReturnField::Name]),
-//!         ))?;
+//!     let options = CoreObjectCreatedOptions::new()
+//!         .return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
+//!
+//!     let (sub_id, mut rx) = client.object().subscribe_created(Some(options))?;
 //!
 //!     if let Some(payload) = rx.recv() {
 //!         println!("Created object: {:?}", payload.object.name());
@@ -116,12 +110,11 @@
 //!
 //! fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     let client = WaapiClient::connect()?;
-//!     let res = client
-//!         .call(
-//!             WaapiFunction::ak_wwise_core_object_get,
-//!             Some(json!({ "from": { "ofType": ["Sound"] } })),
-//!             Some(json!({ "return": ["id", "name"] })),
-//!         )?;
+//!
+//!     let args = json!({ "from": { "ofType": ["Sound"] } });
+//!     let options = json!({ "return": ["id", "name"] });
+//!
+//!     let res = client.call(WaapiFunction::ak_wwise_core_object_get, Some(args), Some(options))?;
 //!     println!("Raw result: {res}");
 //!     client.shutdown()?;
 //!     Ok(())

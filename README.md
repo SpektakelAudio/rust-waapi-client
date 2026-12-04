@@ -62,15 +62,15 @@ fn main() -> WaapiResult<()> {
     println!("Connected to {} ({})", info.display_name, info.version.display_name);
 
     // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::from_waql
-    let response = client.object().get(
-        CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
-        CoreObjectGetOptions::new().return_fields([
-            ObjectReturnField::Id,
-            ObjectReturnField::Name,
-            ObjectReturnField::Type,
-            ObjectReturnField::Property(Property::Volume),
-        ]),
-    )?;
+    let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+    let get_options = CoreObjectGetOptions::new().return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+        ObjectReturnField::Type,
+        ObjectReturnField::Property(Property::Volume),
+    ]);
+
+    let response = client.object().get(get_args, get_options)?;
 
     for obj in &response.objects {
         println!(
@@ -83,15 +83,15 @@ fn main() -> WaapiResult<()> {
     }
 
     // Create a Sound object
-    let created = client.object().create(
-        CoreObjectCreateArgs::new(
-            ObjectRef::path(r"\Containers\Default Work Unit"),
-            ObjectType::Sound,
-            "MyNewSound",
-        )
-        .on_name_conflict(OnNameConflict::Replace)
-        .property(Property::Volume, -6.0),
-    )?;
+    let create_args = CoreObjectCreateArgs::new(
+        ObjectRef::path(r"\Containers\Default Work Unit"),
+        ObjectType::Sound,
+        "MyNewSound",
+    )
+    .on_name_conflict(OnNameConflict::Replace)
+    .property(Property::Volume, -6.0);
+
+    let created = client.object().create(create_args)?;
     println!("Created sound id: {:?}", created.id());
 
     // Always shutdown when done
@@ -124,9 +124,9 @@ let options = CoreObjectSetOptions::new().return_fields([
     ObjectReturnField::Property(Property::Volume),
 ]);
 
-let response = client
-    .object()
-    .set(CoreObjectSetArgs::from_item(item), options)?;
+let set_args = CoreObjectSetArgs::from_item(item);
+
+let response = client.object().set(set_args, options)?;
 client.shutdown()?;
 ```
 
@@ -147,9 +147,9 @@ WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.obje
   // 2. Or query with a WAQL expression:
   let by_waql = CoreObjectGetArgs::from_waql("$ from type Sound where Volume < 0");
 
-  let response = client
-      .object()
-      .get(by_waql, CoreObjectGetOptions::basic())?;
+  let options = CoreObjectGetOptions::basic();
+
+  let response = client.object().get(by_waql, options)?;
   ```
 - **`ObjectRef`** identifies a specific single Wwise object by GUID, path, or qualified name:
   ```rust
@@ -171,18 +171,19 @@ use wwise_waapi::prelude::*;
 let se = client.soundengine();
 let emitter = GameObjectRef::id(100);
 
-se.register_game_obj(SoundengineRegisterGameObjArgs::new(emitter, "PlayerEmitter"))?;
+let register_args = SoundengineRegisterGameObjArgs::new(emitter, "PlayerEmitter");
+se.register_game_obj(register_args)?;
 
-se.set_position(SoundengineSetPositionArgs::new(
+let position_args = SoundengineSetPositionArgs::new(
     emitter,
     Position::new(Vector3::new(0.0, 1.5, 10.0)),
-))?;
+);
+se.set_position(position_args)?;
 
 // Address events/switches/states/RTPCs by name, GUID, or short ID:
-let response = se.post_event(
-    SoundenginePostEventArgs::new(SoundEngineObjectRef::name("Play_TestSound"))
-        .game_object(emitter),
-)?;
+let post_args = SoundenginePostEventArgs::new(SoundEngineObjectRef::name("Play_TestSound"))
+    .game_object(emitter);
+let response = se.post_event(post_args)?;
 println!("Playing ID: {}", response.playing_id);
 ```
 
@@ -196,9 +197,7 @@ use wwise_waapi::prelude::*;
 
 let options = CoreObjectCreatedOptions::new()
     .return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
-let (id, mut events) = client
-    .object()
-    .subscribe_created(Some(options))?;
+let (id, mut events) = client.object().subscribe_created(Some(options))?;
 
 while let Some(payload) = events.recv() {
     println!(

@@ -23,14 +23,14 @@ fn main() -> WaapiResult<()> {
     let client = WaapiClient::connect()?;
 
     // 1. Get an object by path. The Default Work Unit exists in every project.
-    let get = client.object().get(
-        CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
-        CoreObjectGetOptions::new().return_fields([
-            ObjectReturnField::Id,
-            ObjectReturnField::Name,
-            ObjectReturnField::ChildrenCount,
-        ]),
-    )?;
+    let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+    let get_options = CoreObjectGetOptions::new().return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+        ObjectReturnField::ChildrenCount,
+    ]);
+
+    let get = client.object().get(get_args, get_options)?;
 
     for obj in &get.objects {
         println!(
@@ -42,14 +42,13 @@ fn main() -> WaapiResult<()> {
     }
 
     // 2. See what is selected in the Wwise UI.
-    let selected =
-        client
-            .ui()
-            .get_selected_objects(UiGetSelectedObjectsOptions::new().return_fields([
-                ObjectReturnField::Id,
-                ObjectReturnField::Name,
-                ObjectReturnField::Type,
-            ]))?;
+    let selected_options = UiGetSelectedObjectsOptions::new().return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+        ObjectReturnField::Type,
+    ]);
+
+    let selected = client.ui().get_selected_objects(selected_options)?;
 
     if selected.objects.is_empty() {
         println!("Nothing selected in Wwise - select an object and run again.");
@@ -71,16 +70,14 @@ fn main() -> WaapiResult<()> {
         .notes("Modified by the wwise-waapi object_get_set example.")
         .property(Property::Volume, -3.0);
 
+    let set_args = CoreObjectSetArgs::from_item(item);
     let set_options = CoreObjectSetOptions::new().return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Property(Property::Volume),
     ]);
 
-    match client
-        .object()
-        .set(CoreObjectSetArgs::from_item(item), set_options)
-    {
+    match client.object().set(set_args, set_options) {
         Ok(response) => {
             for obj in &response.objects {
                 println!(

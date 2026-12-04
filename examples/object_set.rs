@@ -21,13 +21,11 @@ fn main() -> WaapiResult<()> {
         .name("MyRenamedSound")
         .property(Property::Volume, -6.0);
 
+    let set_args = CoreObjectSetArgs::from_item(item);
     let options =
         CoreObjectSetOptions::new().return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
 
-    match client
-        .object()
-        .set(CoreObjectSetArgs::from_item(item), options)
-    {
+    match client.object().set(set_args, options) {
         Ok(response) => {
             for obj in response.objects {
                 println!(

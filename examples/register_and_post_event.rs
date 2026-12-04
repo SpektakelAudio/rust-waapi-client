@@ -24,42 +24,41 @@ fn main() -> WaapiResult<()> {
     let emitter = GameObjectRef::id(EMITTER_ID);
 
     // Register a listener and an emitter game object.
-    se.register_game_obj(SoundengineRegisterGameObjArgs::new(
-        listener,
-        "WaapiExampleListener",
-    ))?;
-    se.register_game_obj(SoundengineRegisterGameObjArgs::new(
-        emitter,
-        "WaapiExampleEmitter",
-    ))?;
+    let register_listener_args =
+        SoundengineRegisterGameObjArgs::new(listener, "WaapiExampleListener");
+    se.register_game_obj(register_listener_args)?;
+
+    let register_emitter_args = SoundengineRegisterGameObjArgs::new(emitter, "WaapiExampleEmitter");
+    se.register_game_obj(register_emitter_args)?;
 
     // Make the listener the default listener for all emitters.
-    se.set_default_listeners(SoundengineSetDefaultListenersArgs::new(vec![listener]))?;
+    let default_listeners_args = SoundengineSetDefaultListenersArgs::new(vec![listener]);
+    se.set_default_listeners(default_listeners_args)?;
 
     // Place the listener at the origin with default forward/up orientation.
-    se.set_position(SoundengineSetPositionArgs::new(
-        listener,
-        Position::origin(),
-    ))?;
+    let listener_position_args = SoundengineSetPositionArgs::new(listener, Position::origin());
+    se.set_position(listener_position_args)?;
 
     // Offset the emitter using Vector3 arithmetic: 2 units behind and 2 units right of the listener.
     let emitter_position = Vector3::forward * -2.0 + Vector3::right * 2.0;
-    se.set_position(SoundengineSetPositionArgs::new(
-        emitter,
-        Position::new(emitter_position),
-    ))?;
+    let emitter_position_args =
+        SoundengineSetPositionArgs::new(emitter, Position::new(emitter_position));
+    se.set_position(emitter_position_args)?;
 
     // Post the event on the emitter game object.
-    let response = se.post_event(
-        SoundenginePostEventArgs::new(EventRef::name(EVENT_NAME)).game_object(emitter),
-    )?;
+    let post_event_args =
+        SoundenginePostEventArgs::new(EventRef::name(EVENT_NAME)).game_object(emitter);
+    let response = se.post_event(post_event_args)?;
 
     println!("Posted {EVENT_NAME} on game object {EMITTER_ID}");
     println!("Playing ID: {:?}", response.playing_id);
 
     // Clean up.
-    se.unregister_game_obj(SoundengineUnregisterGameObjArgs::new(emitter))?;
-    se.unregister_game_obj(SoundengineUnregisterGameObjArgs::new(listener))?;
+    let unregister_emitter_args = SoundengineUnregisterGameObjArgs::new(emitter);
+    se.unregister_game_obj(unregister_emitter_args)?;
+
+    let unregister_listener_args = SoundengineUnregisterGameObjArgs::new(listener);
+    se.unregister_game_obj(unregister_listener_args)?;
 
     client.shutdown()?;
     Ok(())
