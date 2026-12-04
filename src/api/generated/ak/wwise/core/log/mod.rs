@@ -3,16 +3,16 @@
 
 //! Typed bindings for the `ak.wwise.core.log` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreLogClient`](crate::api::clients::WwiseCoreLogClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreLogClient`](crate::api::blocking_clients::WwiseCoreLogClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreLogClient`](crate::api::clients::WwiseCoreLogClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.log`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.log.addItem` | [`WwiseCoreLogClient::add_item`](crate::api::clients::WwiseCoreLogClient::add_item) | [`CoreLogAddItemArgs`] |
-//! | `ak.wwise.core.log.clear` | [`WwiseCoreLogClient::clear`](crate::api::clients::WwiseCoreLogClient::clear) | [`CoreLogClearArgs`] |
-//! | `ak.wwise.core.log.get` | [`WwiseCoreLogClient::get`](crate::api::clients::WwiseCoreLogClient::get) | [`CoreLogGetArgs`], [`CoreLogGetResponse`] |
-//! | `ak.wwise.core.log.itemAdded` | [`WwiseCoreLogClient::subscribe_item_added`](crate::api::clients::WwiseCoreLogClient::subscribe_item_added) | [`CoreLogItemAddedPayload`] |
+//! | `ak.wwise.core.log.addItem` | [`WwiseCoreLogClient::add_item`](crate::api::blocking_clients::WwiseCoreLogClient::add_item) | [`CoreLogAddItemArgs`] |
+//! | `ak.wwise.core.log.clear` | [`WwiseCoreLogClient::clear`](crate::api::blocking_clients::WwiseCoreLogClient::clear) | [`CoreLogClearArgs`] |
+//! | `ak.wwise.core.log.get` | [`WwiseCoreLogClient::get`](crate::api::blocking_clients::WwiseCoreLogClient::get) | [`CoreLogGetArgs`], [`CoreLogGetResponse`] |
+//! | `ak.wwise.core.log.itemAdded` | [`WwiseCoreLogClient::subscribe_item_added`](crate::api::blocking_clients::WwiseCoreLogClient::subscribe_item_added) | [`CoreLogItemAddedPayload`] |
 
 mod add_item;
 pub use add_item::CoreLogAddItemArgs;

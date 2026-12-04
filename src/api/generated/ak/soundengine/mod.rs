@@ -3,38 +3,38 @@
 
 //! Typed bindings for the `ak.soundengine` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`SoundengineClient`](crate::api::clients::SoundengineClient).
+//! Callable RPC and subscription methods for this namespace live on [`SoundengineClient`](crate::api::blocking_clients::SoundengineClient) (blocking [`crate::WaapiClient`]) and [`SoundengineClient`](crate::api::clients::SoundengineClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.soundengine`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.soundengine.executeActionOnEvent` | [`SoundengineClient::execute_action_on_event`](crate::api::clients::SoundengineClient::execute_action_on_event) | [`SoundengineExecuteActionOnEventArgs`] |
-//! | `ak.soundengine.getState` | [`SoundengineClient::get_state`](crate::api::clients::SoundengineClient::get_state) | [`SoundengineGetStateArgs`], [`SoundengineGetStateOptions`], [`SoundengineGetStateResponse`] |
-//! | `ak.soundengine.getSwitch` | [`SoundengineClient::get_switch`](crate::api::clients::SoundengineClient::get_switch) | [`SoundengineGetSwitchArgs`], [`SoundengineGetSwitchOptions`], [`SoundengineGetSwitchResponse`] |
-//! | `ak.soundengine.loadBank` | [`SoundengineClient::load_bank`](crate::api::clients::SoundengineClient::load_bank) | [`SoundengineLoadBankArgs`] |
-//! | `ak.soundengine.postEvent` | [`SoundengineClient::post_event`](crate::api::clients::SoundengineClient::post_event) | [`SoundenginePostEventArgs`], [`SoundenginePostEventResponse`] |
-//! | `ak.soundengine.postMsgMonitor` | [`SoundengineClient::post_msg_monitor`](crate::api::clients::SoundengineClient::post_msg_monitor) | [`SoundenginePostMsgMonitorArgs`] |
-//! | `ak.soundengine.postTrigger` | [`SoundengineClient::post_trigger`](crate::api::clients::SoundengineClient::post_trigger) | [`SoundenginePostTriggerArgs`] |
-//! | `ak.soundengine.registerGameObj` | [`SoundengineClient::register_game_obj`](crate::api::clients::SoundengineClient::register_game_obj) | [`SoundengineRegisterGameObjArgs`] |
-//! | `ak.soundengine.resetRTPCValue` | [`SoundengineClient::reset_rtpc_value`](crate::api::clients::SoundengineClient::reset_rtpc_value) | [`SoundengineResetRtpcValueArgs`] |
-//! | `ak.soundengine.seekOnEvent` | [`SoundengineClient::seek_on_event`](crate::api::clients::SoundengineClient::seek_on_event) | [`SoundengineSeekOnEventArgs`] |
-//! | `ak.soundengine.setDefaultListeners` | [`SoundengineClient::set_default_listeners`](crate::api::clients::SoundengineClient::set_default_listeners) | [`SoundengineSetDefaultListenersArgs`] |
-//! | `ak.soundengine.setGameObjectAuxSendValues` | [`SoundengineClient::set_game_object_aux_send_values`](crate::api::clients::SoundengineClient::set_game_object_aux_send_values) | [`SoundengineSetGameObjectAuxSendValuesArgs`] |
-//! | `ak.soundengine.setGameObjectOutputBusVolume` | [`SoundengineClient::set_game_object_output_bus_volume`](crate::api::clients::SoundengineClient::set_game_object_output_bus_volume) | [`SoundengineSetGameObjectOutputBusVolumeArgs`] |
-//! | `ak.soundengine.setListenerSpatialization` | [`SoundengineClient::set_listener_spatialization`](crate::api::clients::SoundengineClient::set_listener_spatialization) | [`SoundengineSetListenerSpatializationArgs`] |
-//! | `ak.soundengine.setListeners` | [`SoundengineClient::set_listeners`](crate::api::clients::SoundengineClient::set_listeners) | [`SoundengineSetListenersArgs`] |
-//! | `ak.soundengine.setMultiplePositions` | [`SoundengineClient::set_multiple_positions`](crate::api::clients::SoundengineClient::set_multiple_positions) | [`SoundengineSetMultiplePositionsArgs`] |
-//! | `ak.soundengine.setObjectObstructionAndOcclusion` | [`SoundengineClient::set_object_obstruction_and_occlusion`](crate::api::clients::SoundengineClient::set_object_obstruction_and_occlusion) | [`SoundengineSetObjectObstructionAndOcclusionArgs`] |
-//! | `ak.soundengine.setPosition` | [`SoundengineClient::set_position`](crate::api::clients::SoundengineClient::set_position) | [`SoundengineSetPositionArgs`] |
-//! | `ak.soundengine.setRTPCValue` | [`SoundengineClient::set_rtpc_value`](crate::api::clients::SoundengineClient::set_rtpc_value) | [`SoundengineSetRtpcValueArgs`] |
-//! | `ak.soundengine.setScalingFactor` | [`SoundengineClient::set_scaling_factor`](crate::api::clients::SoundengineClient::set_scaling_factor) | [`SoundengineSetScalingFactorArgs`] |
-//! | `ak.soundengine.setState` | [`SoundengineClient::set_state`](crate::api::clients::SoundengineClient::set_state) | [`SoundengineSetStateArgs`] |
-//! | `ak.soundengine.setSwitch` | [`SoundengineClient::set_switch`](crate::api::clients::SoundengineClient::set_switch) | [`SoundengineSetSwitchArgs`] |
-//! | `ak.soundengine.stopAll` | [`SoundengineClient::stop_all`](crate::api::clients::SoundengineClient::stop_all) | [`SoundengineStopAllArgs`] |
-//! | `ak.soundengine.stopPlayingID` | [`SoundengineClient::stop_playing_id`](crate::api::clients::SoundengineClient::stop_playing_id) | [`SoundengineStopPlayingIdArgs`] |
-//! | `ak.soundengine.unloadBank` | [`SoundengineClient::unload_bank`](crate::api::clients::SoundengineClient::unload_bank) | [`SoundengineUnloadBankArgs`] |
-//! | `ak.soundengine.unregisterGameObj` | [`SoundengineClient::unregister_game_obj`](crate::api::clients::SoundengineClient::unregister_game_obj) | [`SoundengineUnregisterGameObjArgs`] |
+//! | `ak.soundengine.executeActionOnEvent` | [`SoundengineClient::execute_action_on_event`](crate::api::blocking_clients::SoundengineClient::execute_action_on_event) | [`SoundengineExecuteActionOnEventArgs`] |
+//! | `ak.soundengine.getState` | [`SoundengineClient::get_state`](crate::api::blocking_clients::SoundengineClient::get_state) | [`SoundengineGetStateArgs`], [`SoundengineGetStateOptions`], [`SoundengineGetStateResponse`] |
+//! | `ak.soundengine.getSwitch` | [`SoundengineClient::get_switch`](crate::api::blocking_clients::SoundengineClient::get_switch) | [`SoundengineGetSwitchArgs`], [`SoundengineGetSwitchOptions`], [`SoundengineGetSwitchResponse`] |
+//! | `ak.soundengine.loadBank` | [`SoundengineClient::load_bank`](crate::api::blocking_clients::SoundengineClient::load_bank) | [`SoundengineLoadBankArgs`] |
+//! | `ak.soundengine.postEvent` | [`SoundengineClient::post_event`](crate::api::blocking_clients::SoundengineClient::post_event) | [`SoundenginePostEventArgs`], [`SoundenginePostEventResponse`] |
+//! | `ak.soundengine.postMsgMonitor` | [`SoundengineClient::post_msg_monitor`](crate::api::blocking_clients::SoundengineClient::post_msg_monitor) | [`SoundenginePostMsgMonitorArgs`] |
+//! | `ak.soundengine.postTrigger` | [`SoundengineClient::post_trigger`](crate::api::blocking_clients::SoundengineClient::post_trigger) | [`SoundenginePostTriggerArgs`] |
+//! | `ak.soundengine.registerGameObj` | [`SoundengineClient::register_game_obj`](crate::api::blocking_clients::SoundengineClient::register_game_obj) | [`SoundengineRegisterGameObjArgs`] |
+//! | `ak.soundengine.resetRTPCValue` | [`SoundengineClient::reset_rtpc_value`](crate::api::blocking_clients::SoundengineClient::reset_rtpc_value) | [`SoundengineResetRtpcValueArgs`] |
+//! | `ak.soundengine.seekOnEvent` | [`SoundengineClient::seek_on_event`](crate::api::blocking_clients::SoundengineClient::seek_on_event) | [`SoundengineSeekOnEventArgs`] |
+//! | `ak.soundengine.setDefaultListeners` | [`SoundengineClient::set_default_listeners`](crate::api::blocking_clients::SoundengineClient::set_default_listeners) | [`SoundengineSetDefaultListenersArgs`] |
+//! | `ak.soundengine.setGameObjectAuxSendValues` | [`SoundengineClient::set_game_object_aux_send_values`](crate::api::blocking_clients::SoundengineClient::set_game_object_aux_send_values) | [`SoundengineSetGameObjectAuxSendValuesArgs`] |
+//! | `ak.soundengine.setGameObjectOutputBusVolume` | [`SoundengineClient::set_game_object_output_bus_volume`](crate::api::blocking_clients::SoundengineClient::set_game_object_output_bus_volume) | [`SoundengineSetGameObjectOutputBusVolumeArgs`] |
+//! | `ak.soundengine.setListenerSpatialization` | [`SoundengineClient::set_listener_spatialization`](crate::api::blocking_clients::SoundengineClient::set_listener_spatialization) | [`SoundengineSetListenerSpatializationArgs`] |
+//! | `ak.soundengine.setListeners` | [`SoundengineClient::set_listeners`](crate::api::blocking_clients::SoundengineClient::set_listeners) | [`SoundengineSetListenersArgs`] |
+//! | `ak.soundengine.setMultiplePositions` | [`SoundengineClient::set_multiple_positions`](crate::api::blocking_clients::SoundengineClient::set_multiple_positions) | [`SoundengineSetMultiplePositionsArgs`] |
+//! | `ak.soundengine.setObjectObstructionAndOcclusion` | [`SoundengineClient::set_object_obstruction_and_occlusion`](crate::api::blocking_clients::SoundengineClient::set_object_obstruction_and_occlusion) | [`SoundengineSetObjectObstructionAndOcclusionArgs`] |
+//! | `ak.soundengine.setPosition` | [`SoundengineClient::set_position`](crate::api::blocking_clients::SoundengineClient::set_position) | [`SoundengineSetPositionArgs`] |
+//! | `ak.soundengine.setRTPCValue` | [`SoundengineClient::set_rtpc_value`](crate::api::blocking_clients::SoundengineClient::set_rtpc_value) | [`SoundengineSetRtpcValueArgs`] |
+//! | `ak.soundengine.setScalingFactor` | [`SoundengineClient::set_scaling_factor`](crate::api::blocking_clients::SoundengineClient::set_scaling_factor) | [`SoundengineSetScalingFactorArgs`] |
+//! | `ak.soundengine.setState` | [`SoundengineClient::set_state`](crate::api::blocking_clients::SoundengineClient::set_state) | [`SoundengineSetStateArgs`] |
+//! | `ak.soundengine.setSwitch` | [`SoundengineClient::set_switch`](crate::api::blocking_clients::SoundengineClient::set_switch) | [`SoundengineSetSwitchArgs`] |
+//! | `ak.soundengine.stopAll` | [`SoundengineClient::stop_all`](crate::api::blocking_clients::SoundengineClient::stop_all) | [`SoundengineStopAllArgs`] |
+//! | `ak.soundengine.stopPlayingID` | [`SoundengineClient::stop_playing_id`](crate::api::blocking_clients::SoundengineClient::stop_playing_id) | [`SoundengineStopPlayingIdArgs`] |
+//! | `ak.soundengine.unloadBank` | [`SoundengineClient::unload_bank`](crate::api::blocking_clients::SoundengineClient::unload_bank) | [`SoundengineUnloadBankArgs`] |
+//! | `ak.soundengine.unregisterGameObj` | [`SoundengineClient::unregister_game_obj`](crate::api::blocking_clients::SoundengineClient::unregister_game_obj) | [`SoundengineUnregisterGameObjArgs`] |
 
 mod execute_action_on_event;
 pub use execute_action_on_event::SoundengineExecuteActionOnEventArgs;

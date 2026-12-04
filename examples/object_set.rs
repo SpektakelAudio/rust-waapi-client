@@ -11,11 +11,10 @@ use wwise_waapi::api::ak::wwise::core::object::{
 };
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     // Rename an object and set its Volume property.
     let item = CoreObjectSetItem::new(ObjectRef::path(r"\Containers\Default Work Unit\MySound"))
@@ -28,7 +27,6 @@ async fn main() -> WaapiResult<()> {
     match client
         .object()
         .set(CoreObjectSetArgs::from_item(item), options)
-        .await
     {
         Ok(response) => {
             for obj in response.objects {
@@ -43,6 +41,6 @@ async fn main() -> WaapiResult<()> {
         Err(e) => eprintln!("Error: {e}"),
     }
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

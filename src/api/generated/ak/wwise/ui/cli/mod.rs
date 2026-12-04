@@ -3,14 +3,14 @@
 
 //! Typed bindings for the `ak.wwise.ui.cli` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiCliClient`](crate::api::clients::WwiseUiCliClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiCliClient`](crate::api::blocking_clients::WwiseUiCliClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiCliClient`](crate::api::clients::WwiseUiCliClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.cli`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.cli.executeLuaScript` | [`WwiseUiCliClient::execute_lua_script`](crate::api::clients::WwiseUiCliClient::execute_lua_script) | [`UiCliExecuteLuaScriptArgs`], [`UiCliExecuteLuaScriptResponse`] |
-//! | `ak.wwise.ui.cli.launch` | [`WwiseUiCliClient::launch`](crate::api::clients::WwiseUiCliClient::launch) | [`UiCliLaunchArgs`] |
+//! | `ak.wwise.ui.cli.executeLuaScript` | [`WwiseUiCliClient::execute_lua_script`](crate::api::blocking_clients::WwiseUiCliClient::execute_lua_script) | [`UiCliExecuteLuaScriptArgs`], [`UiCliExecuteLuaScriptResponse`] |
+//! | `ak.wwise.ui.cli.launch` | [`WwiseUiCliClient::launch`](crate::api::blocking_clients::WwiseUiCliClient::launch) | [`UiCliLaunchArgs`] |
 
 mod execute_lua_script;
 pub use execute_lua_script::{UiCliExecuteLuaScriptArgs, UiCliExecuteLuaScriptResponse};

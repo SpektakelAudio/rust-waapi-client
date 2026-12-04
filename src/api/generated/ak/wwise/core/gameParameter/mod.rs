@@ -3,13 +3,13 @@
 
 //! Typed bindings for the `ak.wwise.core.gameParameter` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreGameParameterClient`](crate::api::clients::WwiseCoreGameParameterClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreGameParameterClient`](crate::api::blocking_clients::WwiseCoreGameParameterClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreGameParameterClient`](crate::api::clients::WwiseCoreGameParameterClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.gameParameter`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.gameParameter.setRange` | [`WwiseCoreGameParameterClient::set_range`](crate::api::clients::WwiseCoreGameParameterClient::set_range) | [`CoreGameParameterSetRangeArgs`] |
+//! | `ak.wwise.core.gameParameter.setRange` | [`WwiseCoreGameParameterClient::set_range`](crate::api::blocking_clients::WwiseCoreGameParameterClient::set_range) | [`CoreGameParameterSetRangeArgs`] |
 
 mod set_range;
 pub use set_range::CoreGameParameterSetRangeArgs;

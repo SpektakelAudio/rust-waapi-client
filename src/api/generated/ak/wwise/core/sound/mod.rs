@@ -3,13 +3,13 @@
 
 //! Typed bindings for the `ak.wwise.core.sound` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSoundClient`](crate::api::clients::WwiseCoreSoundClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSoundClient`](crate::api::blocking_clients::WwiseCoreSoundClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreSoundClient`](crate::api::clients::WwiseCoreSoundClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.sound`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.sound.setActiveSource` | [`WwiseCoreSoundClient::set_active_source`](crate::api::clients::WwiseCoreSoundClient::set_active_source) | [`CoreSoundSetActiveSourceArgs`] |
+//! | `ak.wwise.core.sound.setActiveSource` | [`WwiseCoreSoundClient::set_active_source`](crate::api::blocking_clients::WwiseCoreSoundClient::set_active_source) | [`CoreSoundSetActiveSourceArgs`] |
 
 mod set_active_source;
 pub use set_active_source::CoreSoundSetActiveSourceArgs;

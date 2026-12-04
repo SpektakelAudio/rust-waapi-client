@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.core.switchContainer` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSwitchContainerClient`](crate::api::clients::WwiseCoreSwitchContainerClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSwitchContainerClient`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreSwitchContainerClient`](crate::api::clients::WwiseCoreSwitchContainerClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.switchContainer`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.switchContainer.addAssignment` | [`WwiseCoreSwitchContainerClient::add_assignment`](crate::api::clients::WwiseCoreSwitchContainerClient::add_assignment) | [`CoreSwitchContainerAddAssignmentArgs`] |
-//! | `ak.wwise.core.switchContainer.assignmentAdded` | [`WwiseCoreSwitchContainerClient::subscribe_assignment_added`](crate::api::clients::WwiseCoreSwitchContainerClient::subscribe_assignment_added) | [`CoreSwitchContainerAssignmentAddedPayload`], [`CoreSwitchContainerAssignmentAddedOptions`] |
-//! | `ak.wwise.core.switchContainer.assignmentRemoved` | [`WwiseCoreSwitchContainerClient::subscribe_assignment_removed`](crate::api::clients::WwiseCoreSwitchContainerClient::subscribe_assignment_removed) | [`CoreSwitchContainerAssignmentRemovedPayload`], [`CoreSwitchContainerAssignmentRemovedOptions`] |
-//! | `ak.wwise.core.switchContainer.getAssignments` | [`WwiseCoreSwitchContainerClient::get_assignments`](crate::api::clients::WwiseCoreSwitchContainerClient::get_assignments) | [`CoreSwitchContainerGetAssignmentsArgs`], [`CoreSwitchContainerGetAssignmentsResponse`] |
-//! | `ak.wwise.core.switchContainer.removeAssignment` | [`WwiseCoreSwitchContainerClient::remove_assignment`](crate::api::clients::WwiseCoreSwitchContainerClient::remove_assignment) | [`CoreSwitchContainerRemoveAssignmentArgs`] |
+//! | `ak.wwise.core.switchContainer.addAssignment` | [`WwiseCoreSwitchContainerClient::add_assignment`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient::add_assignment) | [`CoreSwitchContainerAddAssignmentArgs`] |
+//! | `ak.wwise.core.switchContainer.assignmentAdded` | [`WwiseCoreSwitchContainerClient::subscribe_assignment_added`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient::subscribe_assignment_added) | [`CoreSwitchContainerAssignmentAddedPayload`], [`CoreSwitchContainerAssignmentAddedOptions`] |
+//! | `ak.wwise.core.switchContainer.assignmentRemoved` | [`WwiseCoreSwitchContainerClient::subscribe_assignment_removed`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient::subscribe_assignment_removed) | [`CoreSwitchContainerAssignmentRemovedPayload`], [`CoreSwitchContainerAssignmentRemovedOptions`] |
+//! | `ak.wwise.core.switchContainer.getAssignments` | [`WwiseCoreSwitchContainerClient::get_assignments`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient::get_assignments) | [`CoreSwitchContainerGetAssignmentsArgs`], [`CoreSwitchContainerGetAssignmentsResponse`] |
+//! | `ak.wwise.core.switchContainer.removeAssignment` | [`WwiseCoreSwitchContainerClient::remove_assignment`](crate::api::blocking_clients::WwiseCoreSwitchContainerClient::remove_assignment) | [`CoreSwitchContainerRemoveAssignmentArgs`] |
 
 mod add_assignment;
 pub use add_assignment::CoreSwitchContainerAddAssignmentArgs;

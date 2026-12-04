@@ -3,21 +3,21 @@
 
 //! Typed bindings for the `ak.wwise.core.audio` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreAudioClient`](crate::api::clients::WwiseCoreAudioClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreAudioClient`](crate::api::blocking_clients::WwiseCoreAudioClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreAudioClient`](crate::api::clients::WwiseCoreAudioClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.audio`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.audio.convert` | [`WwiseCoreAudioClient::convert`](crate::api::clients::WwiseCoreAudioClient::convert) | [`CoreAudioConvertArgs`], [`CoreAudioConvertResponse`] |
-//! | `ak.wwise.core.audio.import` | [`WwiseCoreAudioClient::import`](crate::api::clients::WwiseCoreAudioClient::import) | [`CoreAudioImportArgs`], [`CoreAudioImportOptions`], [`CoreAudioImportResponse`] |
-//! | `ak.wwise.core.audio.importTabDelimited` | [`WwiseCoreAudioClient::import_tab_delimited`](crate::api::clients::WwiseCoreAudioClient::import_tab_delimited) | [`CoreAudioImportTabDelimitedArgs`], [`CoreAudioImportTabDelimitedOptions`], [`CoreAudioImportTabDelimitedResponse`] |
-//! | `ak.wwise.core.audio.imported` | [`WwiseCoreAudioClient::subscribe_imported`](crate::api::clients::WwiseCoreAudioClient::subscribe_imported) | [`CoreAudioImportedPayload`], [`CoreAudioImportedOptions`] |
-//! | `ak.wwise.core.audio.mute` | [`WwiseCoreAudioClient::mute`](crate::api::clients::WwiseCoreAudioClient::mute) | [`CoreAudioMuteArgs`] |
-//! | `ak.wwise.core.audio.resetMute` | [`WwiseCoreAudioClient::reset_mute`](crate::api::clients::WwiseCoreAudioClient::reset_mute) | `()` |
-//! | `ak.wwise.core.audio.resetSolo` | [`WwiseCoreAudioClient::reset_solo`](crate::api::clients::WwiseCoreAudioClient::reset_solo) | `()` |
-//! | `ak.wwise.core.audio.setConversionPlugin` | [`WwiseCoreAudioClient::set_conversion_plugin`](crate::api::clients::WwiseCoreAudioClient::set_conversion_plugin) | [`CoreAudioSetConversionPluginArgs`] |
-//! | `ak.wwise.core.audio.solo` | [`WwiseCoreAudioClient::solo`](crate::api::clients::WwiseCoreAudioClient::solo) | [`CoreAudioSoloArgs`] |
+//! | `ak.wwise.core.audio.convert` | [`WwiseCoreAudioClient::convert`](crate::api::blocking_clients::WwiseCoreAudioClient::convert) | [`CoreAudioConvertArgs`], [`CoreAudioConvertResponse`] |
+//! | `ak.wwise.core.audio.import` | [`WwiseCoreAudioClient::import`](crate::api::blocking_clients::WwiseCoreAudioClient::import) | [`CoreAudioImportArgs`], [`CoreAudioImportOptions`], [`CoreAudioImportResponse`] |
+//! | `ak.wwise.core.audio.importTabDelimited` | [`WwiseCoreAudioClient::import_tab_delimited`](crate::api::blocking_clients::WwiseCoreAudioClient::import_tab_delimited) | [`CoreAudioImportTabDelimitedArgs`], [`CoreAudioImportTabDelimitedOptions`], [`CoreAudioImportTabDelimitedResponse`] |
+//! | `ak.wwise.core.audio.imported` | [`WwiseCoreAudioClient::subscribe_imported`](crate::api::blocking_clients::WwiseCoreAudioClient::subscribe_imported) | [`CoreAudioImportedPayload`], [`CoreAudioImportedOptions`] |
+//! | `ak.wwise.core.audio.mute` | [`WwiseCoreAudioClient::mute`](crate::api::blocking_clients::WwiseCoreAudioClient::mute) | [`CoreAudioMuteArgs`] |
+//! | `ak.wwise.core.audio.resetMute` | [`WwiseCoreAudioClient::reset_mute`](crate::api::blocking_clients::WwiseCoreAudioClient::reset_mute) | `()` |
+//! | `ak.wwise.core.audio.resetSolo` | [`WwiseCoreAudioClient::reset_solo`](crate::api::blocking_clients::WwiseCoreAudioClient::reset_solo) | `()` |
+//! | `ak.wwise.core.audio.setConversionPlugin` | [`WwiseCoreAudioClient::set_conversion_plugin`](crate::api::blocking_clients::WwiseCoreAudioClient::set_conversion_plugin) | [`CoreAudioSetConversionPluginArgs`] |
+//! | `ak.wwise.core.audio.solo` | [`WwiseCoreAudioClient::solo`](crate::api::blocking_clients::WwiseCoreAudioClient::solo) | [`CoreAudioSoloArgs`] |
 
 mod convert;
 pub use convert::{CoreAudioConvertArgs, CoreAudioConvertResponse};

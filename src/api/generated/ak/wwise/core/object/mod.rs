@@ -3,48 +3,48 @@
 
 //! Typed bindings for the `ak.wwise.core.object` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreObjectClient`](crate::api::clients::WwiseCoreObjectClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreObjectClient`](crate::api::blocking_clients::WwiseCoreObjectClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreObjectClient`](crate::api::clients::WwiseCoreObjectClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.object`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.object.attenuationCurveChanged` | [`WwiseCoreObjectClient::subscribe_attenuation_curve_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_attenuation_curve_changed) | [`CoreObjectAttenuationCurveChangedPayload`], [`CoreObjectAttenuationCurveChangedOptions`] |
-//! | `ak.wwise.core.object.attenuationCurveLinkChanged` | [`WwiseCoreObjectClient::subscribe_attenuation_curve_link_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_attenuation_curve_link_changed) | [`CoreObjectAttenuationCurveLinkChangedPayload`], [`CoreObjectAttenuationCurveLinkChangedOptions`] |
-//! | `ak.wwise.core.object.childAdded` | [`WwiseCoreObjectClient::subscribe_child_added`](crate::api::clients::WwiseCoreObjectClient::subscribe_child_added) | [`CoreObjectChildAddedPayload`], [`CoreObjectChildAddedOptions`] |
-//! | `ak.wwise.core.object.childRemoved` | [`WwiseCoreObjectClient::subscribe_child_removed`](crate::api::clients::WwiseCoreObjectClient::subscribe_child_removed) | [`CoreObjectChildRemovedPayload`], [`CoreObjectChildRemovedOptions`] |
-//! | `ak.wwise.core.object.copy` | [`WwiseCoreObjectClient::copy`](crate::api::clients::WwiseCoreObjectClient::copy) | [`CoreObjectCopyArgs`], [`CoreObjectCopyOptions`], [`CoreObjectCopyResponse`] |
-//! | `ak.wwise.core.object.create` | [`WwiseCoreObjectClient::create`](crate::api::clients::WwiseCoreObjectClient::create) | [`CoreObjectCreateArgs`], [`CoreObjectCreateResponse`] |
-//! | `ak.wwise.core.object.created` | [`WwiseCoreObjectClient::subscribe_created`](crate::api::clients::WwiseCoreObjectClient::subscribe_created) | [`CoreObjectCreatedPayload`], [`CoreObjectCreatedOptions`] |
-//! | `ak.wwise.core.object.curveChanged` | [`WwiseCoreObjectClient::subscribe_curve_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_curve_changed) | [`CoreObjectCurveChangedPayload`], [`CoreObjectCurveChangedOptions`] |
-//! | `ak.wwise.core.object.delete` | [`WwiseCoreObjectClient::delete`](crate::api::clients::WwiseCoreObjectClient::delete) | [`CoreObjectDeleteArgs`] |
-//! | `ak.wwise.core.object.diff` | [`WwiseCoreObjectClient::diff`](crate::api::clients::WwiseCoreObjectClient::diff) | [`CoreObjectDiffArgs`], [`CoreObjectDiffResponse`] |
-//! | `ak.wwise.core.object.get` | [`WwiseCoreObjectClient::get`](crate::api::clients::WwiseCoreObjectClient::get) | [`CoreObjectGetArgs`], [`CoreObjectGetOptions`], [`CoreObjectGetResponse`] |
-//! | `ak.wwise.core.object.getAttenuationCurve` | [`WwiseCoreObjectClient::get_attenuation_curve`](crate::api::clients::WwiseCoreObjectClient::get_attenuation_curve) | [`CoreObjectGetAttenuationCurveArgs`], [`CoreObjectGetAttenuationCurveResponse`] |
-//! | `ak.wwise.core.object.getPropertyAndReferenceNames` | [`WwiseCoreObjectClient::get_property_and_reference_names`](crate::api::clients::WwiseCoreObjectClient::get_property_and_reference_names) | [`CoreObjectGetPropertyAndReferenceNamesArgs`], [`CoreObjectGetPropertyAndReferenceNamesResponse`] |
-//! | `ak.wwise.core.object.getPropertyInfo` | [`WwiseCoreObjectClient::get_property_info`](crate::api::clients::WwiseCoreObjectClient::get_property_info) | [`CoreObjectGetPropertyInfoArgs`], [`CoreObjectGetPropertyInfoResponse`] |
-//! | `ak.wwise.core.object.getTypes` | [`WwiseCoreObjectClient::get_types`](crate::api::clients::WwiseCoreObjectClient::get_types) | [`CoreObjectGetTypesResponse`] |
-//! | `ak.wwise.core.object.isLinked` | [`WwiseCoreObjectClient::is_linked`](crate::api::clients::WwiseCoreObjectClient::is_linked) | [`CoreObjectIsLinkedArgs`], [`CoreObjectIsLinkedResponse`] |
-//! | `ak.wwise.core.object.isPropertyEnabled` | [`WwiseCoreObjectClient::is_property_enabled`](crate::api::clients::WwiseCoreObjectClient::is_property_enabled) | [`CoreObjectIsPropertyEnabledArgs`], [`CoreObjectIsPropertyEnabledResponse`] |
-//! | `ak.wwise.core.object.move` | [`WwiseCoreObjectClient::move_`](crate::api::clients::WwiseCoreObjectClient::move_) | [`CoreObjectMoveArgs`], [`CoreObjectMoveResponse`] |
-//! | `ak.wwise.core.object.nameChanged` | [`WwiseCoreObjectClient::subscribe_name_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_name_changed) | [`CoreObjectNameChangedPayload`], [`CoreObjectNameChangedOptions`] |
-//! | `ak.wwise.core.object.notesChanged` | [`WwiseCoreObjectClient::subscribe_notes_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_notes_changed) | [`CoreObjectNotesChangedPayload`], [`CoreObjectNotesChangedOptions`] |
-//! | `ak.wwise.core.object.pasteProperties` | [`WwiseCoreObjectClient::paste_properties`](crate::api::clients::WwiseCoreObjectClient::paste_properties) | [`CoreObjectPastePropertiesArgs`] |
-//! | `ak.wwise.core.object.postDeleted` | [`WwiseCoreObjectClient::subscribe_post_deleted`](crate::api::clients::WwiseCoreObjectClient::subscribe_post_deleted) | [`CoreObjectPostDeletedPayload`], [`CoreObjectPostDeletedOptions`] |
-//! | `ak.wwise.core.object.preDeleted` | [`WwiseCoreObjectClient::subscribe_pre_deleted`](crate::api::clients::WwiseCoreObjectClient::subscribe_pre_deleted) | [`CoreObjectPreDeletedPayload`], [`CoreObjectPreDeletedOptions`] |
-//! | `ak.wwise.core.object.propertyChanged` | [`WwiseCoreObjectClient::subscribe_property_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_property_changed) | [`CoreObjectPropertyChangedPayload`], [`CoreObjectPropertyChangedOptions`] |
-//! | `ak.wwise.core.object.referenceChanged` | [`WwiseCoreObjectClient::subscribe_reference_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_reference_changed) | [`CoreObjectReferenceChangedPayload`], [`CoreObjectReferenceChangedOptions`] |
-//! | `ak.wwise.core.object.set` | [`WwiseCoreObjectClient::set`](crate::api::clients::WwiseCoreObjectClient::set) | [`CoreObjectSetArgs`], [`CoreObjectSetItem`], [`CoreObjectSetOptions`], [`CoreObjectSetResponse`], [`CoreObjectSetObject`] |
-//! | `ak.wwise.core.object.setAttenuationCurve` | [`WwiseCoreObjectClient::set_attenuation_curve`](crate::api::clients::WwiseCoreObjectClient::set_attenuation_curve) | [`CoreObjectSetAttenuationCurveArgs`] |
-//! | `ak.wwise.core.object.setLinked` | [`WwiseCoreObjectClient::set_linked`](crate::api::clients::WwiseCoreObjectClient::set_linked) | [`CoreObjectSetLinkedArgs`] |
-//! | `ak.wwise.core.object.setName` | [`WwiseCoreObjectClient::set_name`](crate::api::clients::WwiseCoreObjectClient::set_name) | [`CoreObjectSetNameArgs`] |
-//! | `ak.wwise.core.object.setNotes` | [`WwiseCoreObjectClient::set_notes`](crate::api::clients::WwiseCoreObjectClient::set_notes) | [`CoreObjectSetNotesArgs`] |
-//! | `ak.wwise.core.object.setProperty` | [`WwiseCoreObjectClient::set_property`](crate::api::clients::WwiseCoreObjectClient::set_property) | [`CoreObjectSetPropertyArgs`] |
-//! | `ak.wwise.core.object.setRandomizer` | [`WwiseCoreObjectClient::set_randomizer`](crate::api::clients::WwiseCoreObjectClient::set_randomizer) | [`CoreObjectSetRandomizerArgs`] |
-//! | `ak.wwise.core.object.setReference` | [`WwiseCoreObjectClient::set_reference`](crate::api::clients::WwiseCoreObjectClient::set_reference) | [`CoreObjectSetReferenceArgs`] |
-//! | `ak.wwise.core.object.setStateGroups` | [`WwiseCoreObjectClient::set_state_groups`](crate::api::clients::WwiseCoreObjectClient::set_state_groups) | [`CoreObjectSetStateGroupsArgs`] |
-//! | `ak.wwise.core.object.setStateProperties` | [`WwiseCoreObjectClient::set_state_properties`](crate::api::clients::WwiseCoreObjectClient::set_state_properties) | [`CoreObjectSetStatePropertiesArgs`] |
-//! | `ak.wwise.core.object.structureChanged` | [`WwiseCoreObjectClient::subscribe_structure_changed`](crate::api::clients::WwiseCoreObjectClient::subscribe_structure_changed) | [`CoreObjectStructureChangedPayload`], [`CoreObjectStructureChangedOptions`] |
+//! | `ak.wwise.core.object.attenuationCurveChanged` | [`WwiseCoreObjectClient::subscribe_attenuation_curve_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_attenuation_curve_changed) | [`CoreObjectAttenuationCurveChangedPayload`], [`CoreObjectAttenuationCurveChangedOptions`] |
+//! | `ak.wwise.core.object.attenuationCurveLinkChanged` | [`WwiseCoreObjectClient::subscribe_attenuation_curve_link_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_attenuation_curve_link_changed) | [`CoreObjectAttenuationCurveLinkChangedPayload`], [`CoreObjectAttenuationCurveLinkChangedOptions`] |
+//! | `ak.wwise.core.object.childAdded` | [`WwiseCoreObjectClient::subscribe_child_added`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_child_added) | [`CoreObjectChildAddedPayload`], [`CoreObjectChildAddedOptions`] |
+//! | `ak.wwise.core.object.childRemoved` | [`WwiseCoreObjectClient::subscribe_child_removed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_child_removed) | [`CoreObjectChildRemovedPayload`], [`CoreObjectChildRemovedOptions`] |
+//! | `ak.wwise.core.object.copy` | [`WwiseCoreObjectClient::copy`](crate::api::blocking_clients::WwiseCoreObjectClient::copy) | [`CoreObjectCopyArgs`], [`CoreObjectCopyOptions`], [`CoreObjectCopyResponse`] |
+//! | `ak.wwise.core.object.create` | [`WwiseCoreObjectClient::create`](crate::api::blocking_clients::WwiseCoreObjectClient::create) | [`CoreObjectCreateArgs`], [`CoreObjectCreateResponse`] |
+//! | `ak.wwise.core.object.created` | [`WwiseCoreObjectClient::subscribe_created`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_created) | [`CoreObjectCreatedPayload`], [`CoreObjectCreatedOptions`] |
+//! | `ak.wwise.core.object.curveChanged` | [`WwiseCoreObjectClient::subscribe_curve_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_curve_changed) | [`CoreObjectCurveChangedPayload`], [`CoreObjectCurveChangedOptions`] |
+//! | `ak.wwise.core.object.delete` | [`WwiseCoreObjectClient::delete`](crate::api::blocking_clients::WwiseCoreObjectClient::delete) | [`CoreObjectDeleteArgs`] |
+//! | `ak.wwise.core.object.diff` | [`WwiseCoreObjectClient::diff`](crate::api::blocking_clients::WwiseCoreObjectClient::diff) | [`CoreObjectDiffArgs`], [`CoreObjectDiffResponse`] |
+//! | `ak.wwise.core.object.get` | [`WwiseCoreObjectClient::get`](crate::api::blocking_clients::WwiseCoreObjectClient::get) | [`CoreObjectGetArgs`], [`CoreObjectGetOptions`], [`CoreObjectGetResponse`] |
+//! | `ak.wwise.core.object.getAttenuationCurve` | [`WwiseCoreObjectClient::get_attenuation_curve`](crate::api::blocking_clients::WwiseCoreObjectClient::get_attenuation_curve) | [`CoreObjectGetAttenuationCurveArgs`], [`CoreObjectGetAttenuationCurveResponse`] |
+//! | `ak.wwise.core.object.getPropertyAndReferenceNames` | [`WwiseCoreObjectClient::get_property_and_reference_names`](crate::api::blocking_clients::WwiseCoreObjectClient::get_property_and_reference_names) | [`CoreObjectGetPropertyAndReferenceNamesArgs`], [`CoreObjectGetPropertyAndReferenceNamesResponse`] |
+//! | `ak.wwise.core.object.getPropertyInfo` | [`WwiseCoreObjectClient::get_property_info`](crate::api::blocking_clients::WwiseCoreObjectClient::get_property_info) | [`CoreObjectGetPropertyInfoArgs`], [`CoreObjectGetPropertyInfoResponse`] |
+//! | `ak.wwise.core.object.getTypes` | [`WwiseCoreObjectClient::get_types`](crate::api::blocking_clients::WwiseCoreObjectClient::get_types) | [`CoreObjectGetTypesResponse`] |
+//! | `ak.wwise.core.object.isLinked` | [`WwiseCoreObjectClient::is_linked`](crate::api::blocking_clients::WwiseCoreObjectClient::is_linked) | [`CoreObjectIsLinkedArgs`], [`CoreObjectIsLinkedResponse`] |
+//! | `ak.wwise.core.object.isPropertyEnabled` | [`WwiseCoreObjectClient::is_property_enabled`](crate::api::blocking_clients::WwiseCoreObjectClient::is_property_enabled) | [`CoreObjectIsPropertyEnabledArgs`], [`CoreObjectIsPropertyEnabledResponse`] |
+//! | `ak.wwise.core.object.move` | [`WwiseCoreObjectClient::move_`](crate::api::blocking_clients::WwiseCoreObjectClient::move_) | [`CoreObjectMoveArgs`], [`CoreObjectMoveResponse`] |
+//! | `ak.wwise.core.object.nameChanged` | [`WwiseCoreObjectClient::subscribe_name_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_name_changed) | [`CoreObjectNameChangedPayload`], [`CoreObjectNameChangedOptions`] |
+//! | `ak.wwise.core.object.notesChanged` | [`WwiseCoreObjectClient::subscribe_notes_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_notes_changed) | [`CoreObjectNotesChangedPayload`], [`CoreObjectNotesChangedOptions`] |
+//! | `ak.wwise.core.object.pasteProperties` | [`WwiseCoreObjectClient::paste_properties`](crate::api::blocking_clients::WwiseCoreObjectClient::paste_properties) | [`CoreObjectPastePropertiesArgs`] |
+//! | `ak.wwise.core.object.postDeleted` | [`WwiseCoreObjectClient::subscribe_post_deleted`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_post_deleted) | [`CoreObjectPostDeletedPayload`], [`CoreObjectPostDeletedOptions`] |
+//! | `ak.wwise.core.object.preDeleted` | [`WwiseCoreObjectClient::subscribe_pre_deleted`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_pre_deleted) | [`CoreObjectPreDeletedPayload`], [`CoreObjectPreDeletedOptions`] |
+//! | `ak.wwise.core.object.propertyChanged` | [`WwiseCoreObjectClient::subscribe_property_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_property_changed) | [`CoreObjectPropertyChangedPayload`], [`CoreObjectPropertyChangedOptions`] |
+//! | `ak.wwise.core.object.referenceChanged` | [`WwiseCoreObjectClient::subscribe_reference_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_reference_changed) | [`CoreObjectReferenceChangedPayload`], [`CoreObjectReferenceChangedOptions`] |
+//! | `ak.wwise.core.object.set` | [`WwiseCoreObjectClient::set`](crate::api::blocking_clients::WwiseCoreObjectClient::set) | [`CoreObjectSetArgs`], [`CoreObjectSetItem`], [`CoreObjectSetOptions`], [`CoreObjectSetResponse`], [`CoreObjectSetObject`] |
+//! | `ak.wwise.core.object.setAttenuationCurve` | [`WwiseCoreObjectClient::set_attenuation_curve`](crate::api::blocking_clients::WwiseCoreObjectClient::set_attenuation_curve) | [`CoreObjectSetAttenuationCurveArgs`] |
+//! | `ak.wwise.core.object.setLinked` | [`WwiseCoreObjectClient::set_linked`](crate::api::blocking_clients::WwiseCoreObjectClient::set_linked) | [`CoreObjectSetLinkedArgs`] |
+//! | `ak.wwise.core.object.setName` | [`WwiseCoreObjectClient::set_name`](crate::api::blocking_clients::WwiseCoreObjectClient::set_name) | [`CoreObjectSetNameArgs`] |
+//! | `ak.wwise.core.object.setNotes` | [`WwiseCoreObjectClient::set_notes`](crate::api::blocking_clients::WwiseCoreObjectClient::set_notes) | [`CoreObjectSetNotesArgs`] |
+//! | `ak.wwise.core.object.setProperty` | [`WwiseCoreObjectClient::set_property`](crate::api::blocking_clients::WwiseCoreObjectClient::set_property) | [`CoreObjectSetPropertyArgs`] |
+//! | `ak.wwise.core.object.setRandomizer` | [`WwiseCoreObjectClient::set_randomizer`](crate::api::blocking_clients::WwiseCoreObjectClient::set_randomizer) | [`CoreObjectSetRandomizerArgs`] |
+//! | `ak.wwise.core.object.setReference` | [`WwiseCoreObjectClient::set_reference`](crate::api::blocking_clients::WwiseCoreObjectClient::set_reference) | [`CoreObjectSetReferenceArgs`] |
+//! | `ak.wwise.core.object.setStateGroups` | [`WwiseCoreObjectClient::set_state_groups`](crate::api::blocking_clients::WwiseCoreObjectClient::set_state_groups) | [`CoreObjectSetStateGroupsArgs`] |
+//! | `ak.wwise.core.object.setStateProperties` | [`WwiseCoreObjectClient::set_state_properties`](crate::api::blocking_clients::WwiseCoreObjectClient::set_state_properties) | [`CoreObjectSetStatePropertiesArgs`] |
+//! | `ak.wwise.core.object.structureChanged` | [`WwiseCoreObjectClient::subscribe_structure_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_structure_changed) | [`CoreObjectStructureChangedPayload`], [`CoreObjectStructureChangedOptions`] |
 
 mod attenuation_curve_changed;
 pub use attenuation_curve_changed::{

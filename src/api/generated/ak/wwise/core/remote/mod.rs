@@ -3,16 +3,16 @@
 
 //! Typed bindings for the `ak.wwise.core.remote` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreRemoteClient`](crate::api::clients::WwiseCoreRemoteClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreRemoteClient`](crate::api::blocking_clients::WwiseCoreRemoteClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreRemoteClient`](crate::api::clients::WwiseCoreRemoteClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.remote`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.remote.connect` | [`WwiseCoreRemoteClient::connect`](crate::api::clients::WwiseCoreRemoteClient::connect) | [`CoreRemoteConnectArgs`] |
-//! | `ak.wwise.core.remote.disconnect` | [`WwiseCoreRemoteClient::disconnect`](crate::api::clients::WwiseCoreRemoteClient::disconnect) | `()` |
-//! | `ak.wwise.core.remote.getAvailableConsoles` | [`WwiseCoreRemoteClient::get_available_consoles`](crate::api::clients::WwiseCoreRemoteClient::get_available_consoles) | [`CoreRemoteGetAvailableConsolesResponse`] |
-//! | `ak.wwise.core.remote.getConnectionStatus` | [`WwiseCoreRemoteClient::get_connection_status`](crate::api::clients::WwiseCoreRemoteClient::get_connection_status) | [`CoreRemoteGetConnectionStatusResponse`] |
+//! | `ak.wwise.core.remote.connect` | [`WwiseCoreRemoteClient::connect`](crate::api::blocking_clients::WwiseCoreRemoteClient::connect) | [`CoreRemoteConnectArgs`] |
+//! | `ak.wwise.core.remote.disconnect` | [`WwiseCoreRemoteClient::disconnect`](crate::api::blocking_clients::WwiseCoreRemoteClient::disconnect) | `()` |
+//! | `ak.wwise.core.remote.getAvailableConsoles` | [`WwiseCoreRemoteClient::get_available_consoles`](crate::api::blocking_clients::WwiseCoreRemoteClient::get_available_consoles) | [`CoreRemoteGetAvailableConsolesResponse`] |
+//! | `ak.wwise.core.remote.getConnectionStatus` | [`WwiseCoreRemoteClient::get_connection_status`](crate::api::blocking_clients::WwiseCoreRemoteClient::get_connection_status) | [`CoreRemoteGetConnectionStatusResponse`] |
 
 mod connect;
 pub use connect::CoreRemoteConnectArgs;

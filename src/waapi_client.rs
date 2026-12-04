@@ -194,15 +194,30 @@ impl<'de> serde::Deserialize<'de> for WaapiErrorKind {
     }
 }
 
+/// A reason entry inside [`WaapiErrorDetails::reasons`], which Wwise emits as either a plain
+/// string (e.g. `"Waiting for user to click message box"` on `ak.wwise.locked`) or a nested
+/// structured [`WaapiErrorDetails`] object (on `ak.wwise.schema_validation_failed`).
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(untagged)]
+pub enum WaapiErrorReason {
+    /// Human-readable reason message string.
+    Message(String),
+    /// Structured nested schema/validation failure details.
+    Details(Box<WaapiErrorDetails>),
+}
+
 /// Structured error details parsed from `kwargs["details"]` in a WAMP `ERROR` response.
 ///
 /// Wwise populates `kwargs["details"]` with schema validation diagnostics, offending
 /// argument names/pointers/values, and nested `reasons` when a call or subscription fails.
 #[derive(Debug, Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct WaapiErrorDetails {
-    /// Procedure or topic URI reported by Wwise in `details.procedureUri`, if present.
+    /// Procedure URI reported by Wwise in `details.procedureUri`, if present.
     #[serde(rename = "procedureUri", skip_serializing_if = "Option::is_none")]
     pub procedure_uri: Option<String>,
+    /// Topic URI reported by Wwise in `details.topicUri`, if present.
+    #[serde(rename = "topicUri", skip_serializing_if = "Option::is_none")]
+    pub topic_uri: Option<String>,
     /// Error type URI reported by Wwise in `details.typeUri` (e.g. `"ak.wwise.schema_validation_failed"`).
     #[serde(rename = "typeUri", skip_serializing_if = "Option::is_none")]
     pub type_uri: Option<String>,
@@ -227,9 +242,9 @@ pub struct WaapiErrorDetails {
     /// JSON Schema keyword that failed validation (`details.schemaKeyword`, e.g. `"required"`, `"additionalProperties"`).
     #[serde(rename = "schemaKeyword", skip_serializing_if = "Option::is_none")]
     pub schema_keyword: Option<String>,
-    /// Nested validation failure reasons (`details.reasons`), if present.
+    /// Nested validation or lock failure reasons (`details.reasons`), if present.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub reasons: Vec<WaapiErrorDetails>,
+    pub reasons: Vec<WaapiErrorReason>,
     /// Any additional domain-specific detail fields returned in `kwargs["details"]`.
     #[serde(flatten, default)]
     pub extra: std::collections::HashMap<String, Value>,
@@ -268,7 +283,9 @@ impl WaapiCallError {
             .get("details")
             .filter(|v| v.is_object())
             .and_then(|v| serde_json::from_value::<WaapiErrorDetails>(v.clone()).ok());
-        let procedure = details.as_ref().and_then(|d| d.procedure_uri.clone());
+        let procedure = details
+            .as_ref()
+            .and_then(|d| d.procedure_uri.clone().or_else(|| d.topic_uri.clone()));
         Self {
             uri,
             kind,
@@ -342,12 +359,12 @@ impl fmt::Display for WaapiCallError {
 
 impl std::error::Error for WaapiCallError {}
 
-/// Errors returned by [`WaapiClient`] operations.
+/// Errors returned by [`WaapiClientAsync`] operations.
 #[derive(Debug)]
 pub enum WaapiError {
     /// Failed to establish the WebSocket/WAMP connection to WAAPI.
     Connection(String),
-    /// Operation attempted on a [`WaapiClient`] that has already been shut down.
+    /// Operation attempted on a [`WaapiClientAsync`] that has already been shut down.
     ClientShutdown,
     /// Failed to serialize request arguments/options or deserialize a response.
     Serialization(serde_json::Error),
@@ -449,13 +466,16 @@ impl From<WampError> for WaapiError {
     }
 }
 
-/// Client for the Wwise Authoring API (WAAPI) over WAMP/WebSocket.
-pub struct WaapiClient {
+/// Asynchronous client for the Wwise Authoring API (WAAPI) over WAMP/WebSocket.
+///
+/// This is the underlying tokio-based engine. For a blocking (synchronous) client,
+/// use [`crate::WaapiClient`] instead.
+pub struct WaapiClientAsync {
     wamp: Option<WampClient>,
     called_shutdown: bool,
 }
 
-impl WaapiClient {
+impl WaapiClientAsync {
     /// Connect to WAAPI on the default local endpoint (`ws://127.0.0.1:8080/waapi`).
     pub async fn connect() -> WaapiResult<Self> {
         Self::new(None).await
@@ -482,7 +502,7 @@ impl WaapiClient {
             .await
             .map_err(|e| WaapiError::Connection(e.to_string()))?;
 
-        Ok(WaapiClient {
+        Ok(WaapiClientAsync {
             wamp: Some(wamp),
             called_shutdown: false,
         })
@@ -503,7 +523,7 @@ impl WaapiClient {
 
     /// Low-level WAAPI call taking a raw URI string.
     ///
-    /// Prefer [`WaapiClient::call`] or the typed endpoint methods when calling
+    /// Prefer [`WaapiClientAsync::call`] or the typed endpoint methods when calling
     /// known WAAPI endpoints.
     pub async fn call_raw(
         &self,
@@ -574,7 +594,7 @@ impl WaapiClient {
     /// Subscribe to a known [`WaapiTopic`] with optional subscription options (e.g. `{"return": ["id", "name"]}`).
     ///
     /// Returns an unbounded receiver of [`Event`] values. Dropping the
-    /// receiver does not unsubscribe on the server; call [`WaapiClient::unsubscribe`]
+    /// receiver does not unsubscribe on the server; call [`WaapiClientAsync::unsubscribe`]
     /// with the returned subscription id when done.
     pub async fn subscribe(
         &self,
@@ -586,7 +606,7 @@ impl WaapiClient {
 
     /// Low-level WAAPI topic subscription taking a raw topic string.
     ///
-    /// Prefer [`WaapiClient::subscribe`] or [`WaapiClient::subscribe_typed`] when
+    /// Prefer [`WaapiClientAsync::subscribe`] or [`WaapiClientAsync::subscribe_typed`] when
     /// subscribing to known WAAPI topics.
     pub async fn subscribe_raw(
         &self,
@@ -688,7 +708,7 @@ impl WaapiClient {
     }
 }
 
-impl Drop for WaapiClient {
+impl Drop for WaapiClientAsync {
     fn drop(&mut self) {
         if !self.called_shutdown {
             log::warn!("WaapiClient dropped without calling shutdown()");

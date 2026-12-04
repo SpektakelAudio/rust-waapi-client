@@ -20,7 +20,7 @@ const ACTOR_MIXER_WU: &str = r"\Actor-Mixer Hierarchy\Default Work Unit";
 const SOUNDBANKS_WU: &str = r"\SoundBanks\Default Work Unit";
 
 async fn get_sound_fields(
-    client: &mut wwise_waapi::WaapiClient,
+    client: &mut wwise_waapi::WaapiClientAsync,
     id: &str,
     fields: Vec<ObjectReturnField>,
 ) -> wwise_waapi::api::WwiseObject {

@@ -37,7 +37,7 @@ pub use generated::primitives::{
     WwiseObject, WwiseObjectRef, WwiseObjectTypeInfo,
 };
 pub use generated::{ObjectType, Property};
-pub use generated::{ak, clients};
+pub use generated::{ak, blocking_clients, clients};
 pub use primitives::{
     ChildObject, ListMode, ObjectRef, OnNameConflict, PlatformRef, Position, PropertyValue, Vector3,
 };

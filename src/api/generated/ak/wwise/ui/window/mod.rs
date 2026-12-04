@@ -3,15 +3,15 @@
 
 //! Typed bindings for the `ak.wwise.ui.window` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiWindowClient`](crate::api::clients::WwiseUiWindowClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiWindowClient`](crate::api::blocking_clients::WwiseUiWindowClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiWindowClient`](crate::api::clients::WwiseUiWindowClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.window`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.window.close` | [`WwiseUiWindowClient::close`](crate::api::clients::WwiseUiWindowClient::close) | [`UiWindowCloseArgs`] |
-//! | `ak.wwise.ui.window.create` | [`WwiseUiWindowClient::create`](crate::api::clients::WwiseUiWindowClient::create) | [`UiWindowCreateArgs`], [`UiWindowCreateResponse`] |
-//! | `ak.wwise.ui.window.present` | [`WwiseUiWindowClient::present`](crate::api::clients::WwiseUiWindowClient::present) | [`UiWindowPresentArgs`] |
+//! | `ak.wwise.ui.window.close` | [`WwiseUiWindowClient::close`](crate::api::blocking_clients::WwiseUiWindowClient::close) | [`UiWindowCloseArgs`] |
+//! | `ak.wwise.ui.window.create` | [`WwiseUiWindowClient::create`](crate::api::blocking_clients::WwiseUiWindowClient::create) | [`UiWindowCreateArgs`], [`UiWindowCreateResponse`] |
+//! | `ak.wwise.ui.window.present` | [`WwiseUiWindowClient::present`](crate::api::blocking_clients::WwiseUiWindowClient::present) | [`UiWindowPresentArgs`] |
 
 mod close;
 pub use close::UiWindowCloseArgs;

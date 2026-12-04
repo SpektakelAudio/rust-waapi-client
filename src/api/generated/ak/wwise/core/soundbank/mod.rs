@@ -3,19 +3,19 @@
 
 //! Typed bindings for the `ak.wwise.core.soundbank` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSoundbankClient`](crate::api::clients::WwiseCoreSoundbankClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSoundbankClient`](crate::api::blocking_clients::WwiseCoreSoundbankClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreSoundbankClient`](crate::api::clients::WwiseCoreSoundbankClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.soundbank`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.soundbank.convertExternalSources` | [`WwiseCoreSoundbankClient::convert_external_sources`](crate::api::clients::WwiseCoreSoundbankClient::convert_external_sources) | [`CoreSoundbankConvertExternalSourcesArgs`] |
-//! | `ak.wwise.core.soundbank.generate` | [`WwiseCoreSoundbankClient::generate`](crate::api::clients::WwiseCoreSoundbankClient::generate) | [`CoreSoundbankGenerateArgs`], [`CoreSoundbankGenerateResponse`] |
-//! | `ak.wwise.core.soundbank.generated` | [`WwiseCoreSoundbankClient::subscribe_generated`](crate::api::clients::WwiseCoreSoundbankClient::subscribe_generated) | [`CoreSoundbankGeneratedPayload`], [`CoreSoundbankGeneratedOptions`] |
-//! | `ak.wwise.core.soundbank.generationDone` | [`WwiseCoreSoundbankClient::subscribe_generation_done`](crate::api::clients::WwiseCoreSoundbankClient::subscribe_generation_done) | [`CoreSoundbankGenerationDonePayload`] |
-//! | `ak.wwise.core.soundbank.getInclusions` | [`WwiseCoreSoundbankClient::get_inclusions`](crate::api::clients::WwiseCoreSoundbankClient::get_inclusions) | [`CoreSoundbankGetInclusionsArgs`], [`CoreSoundbankGetInclusionsResponse`] |
-//! | `ak.wwise.core.soundbank.processDefinitionFiles` | [`WwiseCoreSoundbankClient::process_definition_files`](crate::api::clients::WwiseCoreSoundbankClient::process_definition_files) | [`CoreSoundbankProcessDefinitionFilesArgs`] |
-//! | `ak.wwise.core.soundbank.setInclusions` | [`WwiseCoreSoundbankClient::set_inclusions`](crate::api::clients::WwiseCoreSoundbankClient::set_inclusions) | [`CoreSoundbankSetInclusionsArgs`] |
+//! | `ak.wwise.core.soundbank.convertExternalSources` | [`WwiseCoreSoundbankClient::convert_external_sources`](crate::api::blocking_clients::WwiseCoreSoundbankClient::convert_external_sources) | [`CoreSoundbankConvertExternalSourcesArgs`] |
+//! | `ak.wwise.core.soundbank.generate` | [`WwiseCoreSoundbankClient::generate`](crate::api::blocking_clients::WwiseCoreSoundbankClient::generate) | [`CoreSoundbankGenerateArgs`], [`CoreSoundbankGenerateResponse`] |
+//! | `ak.wwise.core.soundbank.generated` | [`WwiseCoreSoundbankClient::subscribe_generated`](crate::api::blocking_clients::WwiseCoreSoundbankClient::subscribe_generated) | [`CoreSoundbankGeneratedPayload`], [`CoreSoundbankGeneratedOptions`] |
+//! | `ak.wwise.core.soundbank.generationDone` | [`WwiseCoreSoundbankClient::subscribe_generation_done`](crate::api::blocking_clients::WwiseCoreSoundbankClient::subscribe_generation_done) | [`CoreSoundbankGenerationDonePayload`] |
+//! | `ak.wwise.core.soundbank.getInclusions` | [`WwiseCoreSoundbankClient::get_inclusions`](crate::api::blocking_clients::WwiseCoreSoundbankClient::get_inclusions) | [`CoreSoundbankGetInclusionsArgs`], [`CoreSoundbankGetInclusionsResponse`] |
+//! | `ak.wwise.core.soundbank.processDefinitionFiles` | [`WwiseCoreSoundbankClient::process_definition_files`](crate::api::blocking_clients::WwiseCoreSoundbankClient::process_definition_files) | [`CoreSoundbankProcessDefinitionFilesArgs`] |
+//! | `ak.wwise.core.soundbank.setInclusions` | [`WwiseCoreSoundbankClient::set_inclusions`](crate::api::blocking_clients::WwiseCoreSoundbankClient::set_inclusions) | [`CoreSoundbankSetInclusionsArgs`] |
 
 mod convert_external_sources;
 pub use convert_external_sources::CoreSoundbankConvertExternalSourcesArgs;

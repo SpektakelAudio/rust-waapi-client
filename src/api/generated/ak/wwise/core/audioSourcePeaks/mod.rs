@@ -3,14 +3,14 @@
 
 //! Typed bindings for the `ak.wwise.core.audioSourcePeaks` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreAudioSourcePeaksClient`](crate::api::clients::WwiseCoreAudioSourcePeaksClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreAudioSourcePeaksClient`](crate::api::blocking_clients::WwiseCoreAudioSourcePeaksClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreAudioSourcePeaksClient`](crate::api::clients::WwiseCoreAudioSourcePeaksClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.audioSourcePeaks`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.audioSourcePeaks.getMinMaxPeaksInRegion` | [`WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_region`](crate::api::clients::WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_region) | [`CoreAudioSourcePeaksGetMinMaxPeaksInRegionArgs`], [`CoreAudioSourcePeaksGetMinMaxPeaksInRegionResponse`] |
-//! | `ak.wwise.core.audioSourcePeaks.getMinMaxPeaksInTrimmedRegion` | [`WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_trimmed_region`](crate::api::clients::WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_trimmed_region) | [`CoreAudioSourcePeaksGetMinMaxPeaksInTrimmedRegionArgs`], [`CoreAudioSourcePeaksGetMinMaxPeaksInTrimmedRegionResponse`] |
+//! | `ak.wwise.core.audioSourcePeaks.getMinMaxPeaksInRegion` | [`WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_region`](crate::api::blocking_clients::WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_region) | [`CoreAudioSourcePeaksGetMinMaxPeaksInRegionArgs`], [`CoreAudioSourcePeaksGetMinMaxPeaksInRegionResponse`] |
+//! | `ak.wwise.core.audioSourcePeaks.getMinMaxPeaksInTrimmedRegion` | [`WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_trimmed_region`](crate::api::blocking_clients::WwiseCoreAudioSourcePeaksClient::get_min_max_peaks_in_trimmed_region) | [`CoreAudioSourcePeaksGetMinMaxPeaksInTrimmedRegionArgs`], [`CoreAudioSourcePeaksGetMinMaxPeaksInTrimmedRegionResponse`] |
 
 mod get_min_max_peaks_in_region;
 pub use get_min_max_peaks_in_region::{

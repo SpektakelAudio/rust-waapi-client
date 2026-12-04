@@ -3,16 +3,16 @@
 
 //! Typed bindings for the `ak.wwise.core.blendContainer` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreBlendContainerClient`](crate::api::clients::WwiseCoreBlendContainerClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreBlendContainerClient`](crate::api::blocking_clients::WwiseCoreBlendContainerClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreBlendContainerClient`](crate::api::clients::WwiseCoreBlendContainerClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.blendContainer`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.blendContainer.addAssignment` | [`WwiseCoreBlendContainerClient::add_assignment`](crate::api::clients::WwiseCoreBlendContainerClient::add_assignment) | [`CoreBlendContainerAddAssignmentArgs`], [`CoreBlendContainerAddAssignmentResponse`] |
-//! | `ak.wwise.core.blendContainer.addTrack` | [`WwiseCoreBlendContainerClient::add_track`](crate::api::clients::WwiseCoreBlendContainerClient::add_track) | [`CoreBlendContainerAddTrackArgs`], [`CoreBlendContainerAddTrackResponse`] |
-//! | `ak.wwise.core.blendContainer.getAssignments` | [`WwiseCoreBlendContainerClient::get_assignments`](crate::api::clients::WwiseCoreBlendContainerClient::get_assignments) | [`CoreBlendContainerGetAssignmentsArgs`], [`CoreBlendContainerGetAssignmentsResponse`] |
-//! | `ak.wwise.core.blendContainer.removeAssignment` | [`WwiseCoreBlendContainerClient::remove_assignment`](crate::api::clients::WwiseCoreBlendContainerClient::remove_assignment) | [`CoreBlendContainerRemoveAssignmentArgs`] |
+//! | `ak.wwise.core.blendContainer.addAssignment` | [`WwiseCoreBlendContainerClient::add_assignment`](crate::api::blocking_clients::WwiseCoreBlendContainerClient::add_assignment) | [`CoreBlendContainerAddAssignmentArgs`], [`CoreBlendContainerAddAssignmentResponse`] |
+//! | `ak.wwise.core.blendContainer.addTrack` | [`WwiseCoreBlendContainerClient::add_track`](crate::api::blocking_clients::WwiseCoreBlendContainerClient::add_track) | [`CoreBlendContainerAddTrackArgs`], [`CoreBlendContainerAddTrackResponse`] |
+//! | `ak.wwise.core.blendContainer.getAssignments` | [`WwiseCoreBlendContainerClient::get_assignments`](crate::api::blocking_clients::WwiseCoreBlendContainerClient::get_assignments) | [`CoreBlendContainerGetAssignmentsArgs`], [`CoreBlendContainerGetAssignmentsResponse`] |
+//! | `ak.wwise.core.blendContainer.removeAssignment` | [`WwiseCoreBlendContainerClient::remove_assignment`](crate::api::blocking_clients::WwiseCoreBlendContainerClient::remove_assignment) | [`CoreBlendContainerRemoveAssignmentArgs`] |
 
 mod add_assignment;
 pub use add_assignment::{

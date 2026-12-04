@@ -601,7 +601,7 @@ mod tests {
             assert!(matches!(goodbye, Message::Goodbye(_, _)));
         });
 
-        let client = crate::WaapiClient::new(Some(&addr.to_string()))
+        let client = crate::WaapiClientAsync::new(Some(&addr.to_string()))
             .await
             .unwrap();
 
@@ -658,7 +658,7 @@ mod tests {
             let _ = read.next().await;
         });
 
-        let client = crate::WaapiClient::new(Some(&addr.to_string()))
+        let client = crate::WaapiClientAsync::new(Some(&addr.to_string()))
             .await
             .unwrap();
         let err = client
@@ -748,7 +748,7 @@ mod tests {
             assert!(matches!(goodbye, Message::Goodbye(_, _)));
         });
 
-        let client = crate::WaapiClient::new(Some(&addr.to_string()))
+        let client = crate::WaapiClientAsync::new(Some(&addr.to_string()))
             .await
             .unwrap();
 
@@ -844,11 +844,162 @@ mod tests {
         assert_eq!(details.schema_keyword.as_deref(), Some("required"));
         assert_eq!(details.schema_expect.as_deref(), Some("from, waql"));
         assert_eq!(details.reasons.len(), 1);
-        assert_eq!(details.reasons[0].argument_name.as_deref(), Some("from"));
+        match &details.reasons[0] {
+            crate::WaapiErrorReason::Details(inner) => {
+                assert_eq!(inner.argument_name.as_deref(), Some("from"));
+            }
+            other => panic!("expected structured reason details, got {other:?}"),
+        }
         assert_eq!(details.extra.get("customKey"), Some(&json!(42)));
         assert!(
             err.to_string()
                 .contains("ak.wwise.schema_validation_failed (calling ak.wwise.core.object.get)")
         );
+
+        let locked = crate::WaapiCallError::new(
+            "ak.wwise.locked",
+            vec![],
+            json!({
+                "message": "Cannot execute call because Wwise has an exclusive lock. Please try again later.",
+                "details": {
+                    "procedureUri": "ak.wwise.core.getInfo",
+                    "reasons": ["Waiting for user to click message box"]
+                }
+            }),
+        );
+        assert_eq!(locked.kind(), &crate::WaapiErrorKind::Locked);
+        let locked_details = locked
+            .structured_details()
+            .expect("expected structured details for ak.wwise.locked");
+        assert_eq!(
+            locked_details.procedure_uri.as_deref(),
+            Some("ak.wwise.core.getInfo")
+        );
+        assert_eq!(
+            locked_details.reasons,
+            vec![crate::WaapiErrorReason::Message(
+                "Waiting for user to click message box".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn blocking_client_call_subscribe_shutdown_roundtrip() {
+        let (addr_tx, addr_rx) = std::sync::mpsc::channel();
+
+        let server = std::thread::spawn(move || {
+            let rt = tokio::runtime::Runtime::new().unwrap();
+            rt.block_on(async move {
+                let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+                let addr = listener.local_addr().unwrap();
+                addr_tx.send(addr.to_string()).unwrap();
+                let (stream, _) = listener.accept().await.unwrap();
+                let ws = accept_hdr_async(stream, |_req: &ServerRequest, mut resp: Response| {
+                    resp.headers_mut()
+                        .insert("Sec-WebSocket-Protocol", "wamp.2.json".parse().unwrap());
+                    Ok(resp)
+                })
+                .await
+                .unwrap();
+                let (mut write, mut read) = ws.split();
+
+                // 1. HELLO -> WELCOME
+                let _ = read.next().await;
+                send_msg(&mut write, &Message::Welcome(1, json!({})))
+                    .await
+                    .unwrap();
+
+                // 2. CALL -> RESULT
+                let WsMessage::Text(text) = read.next().await.unwrap().unwrap() else {
+                    panic!("expected text frame");
+                };
+                let call: Message = serde_json::from_str(text.as_str()).unwrap();
+                match call {
+                    Message::Call(req_id, _options, uri, args, kwargs) => {
+                        assert_eq!(uri, "ak.wwise.core.getInfo");
+                        assert!(args.is_empty());
+                        assert_eq!(kwargs, json!({}));
+                        let res =
+                            Message::Result(req_id, json!({}), vec![], json!({ "info": "mock" }));
+                        send_msg(&mut write, &res).await.unwrap();
+                    }
+                    other => panic!("unexpected message: {other:?}"),
+                }
+
+                // 3. SUBSCRIBE -> SUBSCRIBED + EVENT
+                let WsMessage::Text(text) = read.next().await.unwrap().unwrap() else {
+                    panic!("expected text frame");
+                };
+                let sub: Message = serde_json::from_str(text.as_str()).unwrap();
+                match sub {
+                    Message::Subscribe(req_id, options, topic) => {
+                        assert_eq!(topic, "ak.wwise.core.object.created");
+                        assert_eq!(options, json!({ "return": ["id"] }));
+                        send_msg(&mut write, &Message::Subscribed(req_id, 555))
+                            .await
+                            .unwrap();
+                        send_msg(
+                            &mut write,
+                            &Message::Event(
+                                555,
+                                1,
+                                json!({}),
+                                vec![],
+                                json!({ "object": "{1234}" }),
+                            ),
+                        )
+                        .await
+                        .unwrap();
+                    }
+                    other => panic!("unexpected message: {other:?}"),
+                }
+
+                // 4. UNSUBSCRIBE -> UNSUBSCRIBED
+                let WsMessage::Text(text) = read.next().await.unwrap().unwrap() else {
+                    panic!("expected text frame");
+                };
+                let unsub: Message = serde_json::from_str(text.as_str()).unwrap();
+                match unsub {
+                    Message::Unsubscribe(req_id, sub_id) => {
+                        assert_eq!(sub_id, 555);
+                        send_msg(&mut write, &Message::Unsubscribed(req_id))
+                            .await
+                            .unwrap();
+                    }
+                    other => panic!("unexpected message: {other:?}"),
+                }
+
+                // 5. GOODBYE on shutdown
+                let WsMessage::Text(text) = read.next().await.unwrap().unwrap() else {
+                    panic!("expected text frame");
+                };
+                let goodbye: Message = serde_json::from_str(text.as_str()).unwrap();
+                assert!(matches!(goodbye, Message::Goodbye(_, _)));
+            });
+        });
+
+        let addr = addr_rx.recv().unwrap();
+        let client = crate::blocking::WaapiClient::new(Some(&addr)).unwrap();
+
+        let res = client
+            .call(crate::WaapiFunction::ak_wwise_core_getInfo, None, None)
+            .unwrap();
+        assert_eq!(res["info"], "mock");
+
+        let (sub_id, mut events) = client
+            .subscribe(
+                crate::WaapiTopic::ak_wwise_core_object_created,
+                Some(json!({ "return": ["id"] })),
+            )
+            .unwrap();
+        assert_eq!(sub_id, 555);
+
+        let ev = events.recv().unwrap();
+        assert_eq!(ev.kwargs["object"], "{1234}");
+        assert!(events.try_recv().is_err());
+
+        client.unsubscribe(sub_id).unwrap();
+        client.shutdown().unwrap();
+        server.join().unwrap();
     }
 }

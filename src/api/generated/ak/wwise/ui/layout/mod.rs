@@ -3,28 +3,28 @@
 
 //! Typed bindings for the `ak.wwise.ui.layout` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiLayoutClient`](crate::api::clients::WwiseUiLayoutClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiLayoutClient`](crate::api::blocking_clients::WwiseUiLayoutClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiLayoutClient`](crate::api::clients::WwiseUiLayoutClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.layout`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.layout.closeView` | [`WwiseUiLayoutClient::close_view`](crate::api::clients::WwiseUiLayoutClient::close_view) | [`UiLayoutCloseViewArgs`] |
-//! | `ak.wwise.ui.layout.dockView` | [`WwiseUiLayoutClient::dock_view`](crate::api::clients::WwiseUiLayoutClient::dock_view) | [`UiLayoutDockViewArgs`] |
-//! | `ak.wwise.ui.layout.getCurrentLayoutName` | [`WwiseUiLayoutClient::get_current_layout_name`](crate::api::clients::WwiseUiLayoutClient::get_current_layout_name) | [`UiLayoutGetCurrentLayoutNameResponse`] |
-//! | `ak.wwise.ui.layout.getElementRectangle` | [`WwiseUiLayoutClient::get_element_rectangle`](crate::api::clients::WwiseUiLayoutClient::get_element_rectangle) | [`UiLayoutGetElementRectangleArgs`], [`UiLayoutGetElementRectangleResponse`] |
-//! | `ak.wwise.ui.layout.getLayout` | [`WwiseUiLayoutClient::get_layout`](crate::api::clients::WwiseUiLayoutClient::get_layout) | [`UiLayoutGetLayoutArgs`], [`UiLayoutGetLayoutResponse`] |
-//! | `ak.wwise.ui.layout.getLayoutNames` | [`WwiseUiLayoutClient::get_layout_names`](crate::api::clients::WwiseUiLayoutClient::get_layout_names) | [`UiLayoutGetLayoutNamesResponse`] |
-//! | `ak.wwise.ui.layout.getOrCreateView` | [`WwiseUiLayoutClient::get_or_create_view`](crate::api::clients::WwiseUiLayoutClient::get_or_create_view) | [`UiLayoutGetOrCreateViewArgs`], [`UiLayoutGetOrCreateViewResponse`] |
-//! | `ak.wwise.ui.layout.getViewHandle` | [`WwiseUiLayoutClient::get_view_handle`](crate::api::clients::WwiseUiLayoutClient::get_view_handle) | [`UiLayoutGetViewHandleArgs`] |
-//! | `ak.wwise.ui.layout.getViewInstances` | [`WwiseUiLayoutClient::get_view_instances`](crate::api::clients::WwiseUiLayoutClient::get_view_instances) | [`UiLayoutGetViewInstancesArgs`], [`UiLayoutGetViewInstancesResponse`] |
-//! | `ak.wwise.ui.layout.getViewTypes` | [`WwiseUiLayoutClient::get_view_types`](crate::api::clients::WwiseUiLayoutClient::get_view_types) | [`UiLayoutGetViewTypesResponse`] |
-//! | `ak.wwise.ui.layout.moveSplitter` | [`WwiseUiLayoutClient::move_splitter`](crate::api::clients::WwiseUiLayoutClient::move_splitter) | [`UiLayoutMoveSplitterArgs`] |
-//! | `ak.wwise.ui.layout.removeLayout` | [`WwiseUiLayoutClient::remove_layout`](crate::api::clients::WwiseUiLayoutClient::remove_layout) | [`UiLayoutRemoveLayoutArgs`] |
-//! | `ak.wwise.ui.layout.resetLayouts` | [`WwiseUiLayoutClient::reset_layouts`](crate::api::clients::WwiseUiLayoutClient::reset_layouts) | [`UiLayoutResetLayoutsArgs`] |
-//! | `ak.wwise.ui.layout.setLayout` | [`WwiseUiLayoutClient::set_layout`](crate::api::clients::WwiseUiLayoutClient::set_layout) | [`UiLayoutSetLayoutArgs`] |
-//! | `ak.wwise.ui.layout.switchLayout` | [`WwiseUiLayoutClient::switch_layout`](crate::api::clients::WwiseUiLayoutClient::switch_layout) | [`UiLayoutSwitchLayoutArgs`] |
-//! | `ak.wwise.ui.layout.undockView` | [`WwiseUiLayoutClient::undock_view`](crate::api::clients::WwiseUiLayoutClient::undock_view) | [`UiLayoutUndockViewArgs`] |
+//! | `ak.wwise.ui.layout.closeView` | [`WwiseUiLayoutClient::close_view`](crate::api::blocking_clients::WwiseUiLayoutClient::close_view) | [`UiLayoutCloseViewArgs`] |
+//! | `ak.wwise.ui.layout.dockView` | [`WwiseUiLayoutClient::dock_view`](crate::api::blocking_clients::WwiseUiLayoutClient::dock_view) | [`UiLayoutDockViewArgs`] |
+//! | `ak.wwise.ui.layout.getCurrentLayoutName` | [`WwiseUiLayoutClient::get_current_layout_name`](crate::api::blocking_clients::WwiseUiLayoutClient::get_current_layout_name) | [`UiLayoutGetCurrentLayoutNameResponse`] |
+//! | `ak.wwise.ui.layout.getElementRectangle` | [`WwiseUiLayoutClient::get_element_rectangle`](crate::api::blocking_clients::WwiseUiLayoutClient::get_element_rectangle) | [`UiLayoutGetElementRectangleArgs`], [`UiLayoutGetElementRectangleResponse`] |
+//! | `ak.wwise.ui.layout.getLayout` | [`WwiseUiLayoutClient::get_layout`](crate::api::blocking_clients::WwiseUiLayoutClient::get_layout) | [`UiLayoutGetLayoutArgs`], [`UiLayoutGetLayoutResponse`] |
+//! | `ak.wwise.ui.layout.getLayoutNames` | [`WwiseUiLayoutClient::get_layout_names`](crate::api::blocking_clients::WwiseUiLayoutClient::get_layout_names) | [`UiLayoutGetLayoutNamesResponse`] |
+//! | `ak.wwise.ui.layout.getOrCreateView` | [`WwiseUiLayoutClient::get_or_create_view`](crate::api::blocking_clients::WwiseUiLayoutClient::get_or_create_view) | [`UiLayoutGetOrCreateViewArgs`], [`UiLayoutGetOrCreateViewResponse`] |
+//! | `ak.wwise.ui.layout.getViewHandle` | [`WwiseUiLayoutClient::get_view_handle`](crate::api::blocking_clients::WwiseUiLayoutClient::get_view_handle) | [`UiLayoutGetViewHandleArgs`] |
+//! | `ak.wwise.ui.layout.getViewInstances` | [`WwiseUiLayoutClient::get_view_instances`](crate::api::blocking_clients::WwiseUiLayoutClient::get_view_instances) | [`UiLayoutGetViewInstancesArgs`], [`UiLayoutGetViewInstancesResponse`] |
+//! | `ak.wwise.ui.layout.getViewTypes` | [`WwiseUiLayoutClient::get_view_types`](crate::api::blocking_clients::WwiseUiLayoutClient::get_view_types) | [`UiLayoutGetViewTypesResponse`] |
+//! | `ak.wwise.ui.layout.moveSplitter` | [`WwiseUiLayoutClient::move_splitter`](crate::api::blocking_clients::WwiseUiLayoutClient::move_splitter) | [`UiLayoutMoveSplitterArgs`] |
+//! | `ak.wwise.ui.layout.removeLayout` | [`WwiseUiLayoutClient::remove_layout`](crate::api::blocking_clients::WwiseUiLayoutClient::remove_layout) | [`UiLayoutRemoveLayoutArgs`] |
+//! | `ak.wwise.ui.layout.resetLayouts` | [`WwiseUiLayoutClient::reset_layouts`](crate::api::blocking_clients::WwiseUiLayoutClient::reset_layouts) | [`UiLayoutResetLayoutsArgs`] |
+//! | `ak.wwise.ui.layout.setLayout` | [`WwiseUiLayoutClient::set_layout`](crate::api::blocking_clients::WwiseUiLayoutClient::set_layout) | [`UiLayoutSetLayoutArgs`] |
+//! | `ak.wwise.ui.layout.switchLayout` | [`WwiseUiLayoutClient::switch_layout`](crate::api::blocking_clients::WwiseUiLayoutClient::switch_layout) | [`UiLayoutSwitchLayoutArgs`] |
+//! | `ak.wwise.ui.layout.undockView` | [`WwiseUiLayoutClient::undock_view`](crate::api::blocking_clients::WwiseUiLayoutClient::undock_view) | [`UiLayoutUndockViewArgs`] |
 
 mod close_view;
 pub use close_view::UiLayoutCloseViewArgs;

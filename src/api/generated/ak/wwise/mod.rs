@@ -3,7 +3,7 @@
 
 //! Typed bindings for the `ak.wwise` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseClient`](crate::api::clients::WwiseClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseClient`](crate::api::blocking_clients::WwiseClient) (blocking [`crate::WaapiClient`]) and [`WwiseClient`](crate::api::clients::WwiseClient) (async [`crate::WaapiClientAsync`]).
 
 pub mod core;
 pub mod debug;

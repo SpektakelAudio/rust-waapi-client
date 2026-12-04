@@ -10,11 +10,10 @@
 use wwise_waapi::api::ak::wwise::core::object::CoreObjectCreateArgs;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     let args = CoreObjectCreateArgs::new(
         ObjectRef::path(r"\Containers\Default Work Unit"),
@@ -28,13 +27,13 @@ async fn main() -> WaapiResult<()> {
         ChildObject::new(ObjectType::Sound, "B"),
     ]);
 
-    let response = client.object().create(args).await?;
+    let response = client.object().create(args)?;
 
     println!("Created: {:?} ({:?})", response.name(), response.id());
     for child in &response.children {
         println!("  child: {:?} ({:?})", child.name(), child.id());
     }
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

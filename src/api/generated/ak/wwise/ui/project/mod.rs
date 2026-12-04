@@ -3,15 +3,15 @@
 
 //! Typed bindings for the `ak.wwise.ui.project` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiProjectClient`](crate::api::clients::WwiseUiProjectClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiProjectClient`](crate::api::blocking_clients::WwiseUiProjectClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiProjectClient`](crate::api::clients::WwiseUiProjectClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.project`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.project.close` | [`WwiseUiProjectClient::close`](crate::api::clients::WwiseUiProjectClient::close) | [`UiProjectCloseArgs`], [`UiProjectCloseResponse`] |
-//! | `ak.wwise.ui.project.create` | [`WwiseUiProjectClient::create`](crate::api::clients::WwiseUiProjectClient::create) | [`UiProjectCreateArgs`] |
-//! | `ak.wwise.ui.project.open` | [`WwiseUiProjectClient::open`](crate::api::clients::WwiseUiProjectClient::open) | [`UiProjectOpenArgs`] |
+//! | `ak.wwise.ui.project.close` | [`WwiseUiProjectClient::close`](crate::api::blocking_clients::WwiseUiProjectClient::close) | [`UiProjectCloseArgs`], [`UiProjectCloseResponse`] |
+//! | `ak.wwise.ui.project.create` | [`WwiseUiProjectClient::create`](crate::api::blocking_clients::WwiseUiProjectClient::create) | [`UiProjectCreateArgs`] |
+//! | `ak.wwise.ui.project.open` | [`WwiseUiProjectClient::open`](crate::api::blocking_clients::WwiseUiProjectClient::open) | [`UiProjectOpenArgs`] |
 
 mod close;
 pub use close::{UiProjectCloseArgs, UiProjectCloseResponse};

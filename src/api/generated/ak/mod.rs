@@ -3,7 +3,7 @@
 
 //! Typed bindings for the `ak` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`AkClient`](crate::api::clients::AkClient).
+//! Callable RPC and subscription methods for this namespace live on [`AkClient`](crate::api::blocking_clients::AkClient) (blocking [`crate::WaapiClient`]) and [`AkClient`](crate::api::clients::AkClient) (async [`crate::WaapiClientAsync`]).
 
 pub mod soundengine;
 pub mod wwise;

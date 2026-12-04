@@ -9,9 +9,9 @@ For interactive API documentation of every generated module, struct, enum, and m
 ## 1. URI-to-Chain and Module Mapping
 
 Every WAAPI URI is split on `.`:
-- The **prefix segments** map 1-to-1 to both the Rust module path (`wwise_waapi::api::generated::ak::...`, re-exported at `wwise_waapi::api::ak::...`) and zero-cost chained borrower structs (`AkClient<'a>`, `WwiseClient<'a>`, `WwiseCoreClient<'a>`, `WwiseCoreObjectClient<'a>`, etc.) in `src/api/generated/clients.rs`.
-- The **final segment** becomes the `snake_case` async method on that namespace client (or `subscribe_<name>` for subscription topics).
-- `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()` are provided on `WaapiClient` as convenient top-level shortcuts for `client.ak().wwise()`, `client.wwise().core()`, `client.wwise().core().object()`, `client.wwise().ui()`, and `client.ak().soundengine()`.
+- The **prefix segments** map 1-to-1 to both the Rust module path (`wwise_waapi::api::generated::ak::...`, re-exported at `wwise_waapi::api::ak::...`) and zero-cost chained borrower structs (`AkClient<'a>`, `WwiseClient<'a>`, `WwiseCoreClient<'a>`, `WwiseCoreObjectClient<'a>`, etc.). Each namespace client is generated twice: an async variant in `src/api/generated/clients.rs` (bound to `WaapiClientAsync`) and a blocking variant in `src/api/generated/blocking_clients.rs` (bound to `WaapiClient`).
+- The **final segment** becomes the `snake_case` method on that namespace client (or `subscribe_<name>` for subscription topics). The async client's methods return futures (`.await`); the blocking client's identical methods return synchronously.
+- `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()` are provided on both `WaapiClient` (blocking) and `WaapiClientAsync` (async) as convenient top-level shortcuts for `client.ak().wwise()`, `client.wwise().core()`, `client.wwise().core().object()`, `client.wwise().ui()`, and `client.ak().soundengine()`.
 
 | WAAPI URI | Chained Call | Module Path |
 |---|---|---|
@@ -81,9 +81,10 @@ let res = client
     .get(
         CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
         ObjectReturnOptions::basic(),
-    )
-    .await?;
+    )?;
 ```
+
+The blocking `WaapiClient` returns synchronously (shown above). With the async `WaapiClientAsync`, add `.await` to the call (`client.object().get(...).await?`).
 
 For raw JSON escape-hatch calls, return fields are a plain string array in the options object:
 

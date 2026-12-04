@@ -9,11 +9,10 @@
 use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGetOptions};
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     // The WAQL query `"\""` (a string containing a single backslash) selects the
     // project root itself, rather than any object inside it.
@@ -25,7 +24,7 @@ async fn main() -> WaapiResult<()> {
         ObjectReturnField::WorkunitIsDirty,
     ]);
 
-    let response = client.object().get(args, options).await?;
+    let response = client.object().get(args, options)?;
 
     for project in &response.objects {
         println!("Project: {:?}", project.name());
@@ -33,6 +32,6 @@ async fn main() -> WaapiResult<()> {
         println!("Dirty:   {:?}", project.workunit_is_dirty);
     }
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

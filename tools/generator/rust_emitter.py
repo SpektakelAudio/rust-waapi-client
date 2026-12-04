@@ -3189,10 +3189,14 @@ def emit_module_tree(tree, dir_path, prefix_parts=()):
     client_struct = _module_client_struct_name(prefix_parts)
     if prefix_parts and client_struct:
         ns_uri = ".".join(prefix_parts)
-        client_link = f"[`{client_struct}`](crate::api::clients::{client_struct})"
+        blocking_link = f"[`{client_struct}`](crate::api::blocking_clients::{client_struct})"
+        async_link = f"[`{client_struct}`](crate::api::clients::{client_struct})"
         lines.append(f"//! Typed bindings for the `{ns_uri}` WAAPI namespace.")
         lines.append("//!")
-        lines.append(f"//! Callable RPC and subscription methods for this namespace live on {client_link}.")
+        lines.append(
+            f"//! Callable RPC and subscription methods for this namespace live on {blocking_link} "
+            f"(blocking [`crate::WaapiClient`]) and {async_link} (async [`crate::WaapiClientAsync`])."
+        )
         ep_items = sorted(tree.get("__endpoints__", []))
         if ep_items:
             lines.append("//!")
@@ -3203,7 +3207,7 @@ def emit_module_tree(tree, dir_path, prefix_parts=()):
             for uri, info in ep_items:
                 is_fn = "has_args" in info
                 m_name = method_name(uri) if is_fn else f"subscribe_{method_name(uri)}"
-                m_link = f"[`{client_struct}::{m_name}`](crate::api::clients::{client_struct}::{m_name})"
+                m_link = f"[`{client_struct}::{m_name}`](crate::api::blocking_clients::{client_struct}::{m_name})"
                 type_links = ", ".join(f"[`{e}`]" for e in info["exports"]) if info["exports"] else "`()`"
                 lines.append(f"//! | `{uri}` | {m_link} | {type_links} |")
         lines.append("")

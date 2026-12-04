@@ -3,14 +3,14 @@
 
 //! Typed bindings for the `ak.wwise.core.mediaPool` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreMediaPoolClient`](crate::api::clients::WwiseCoreMediaPoolClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreMediaPoolClient`](crate::api::blocking_clients::WwiseCoreMediaPoolClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreMediaPoolClient`](crate::api::clients::WwiseCoreMediaPoolClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.mediaPool`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.mediaPool.get` | [`WwiseCoreMediaPoolClient::get`](crate::api::clients::WwiseCoreMediaPoolClient::get) | [`CoreMediaPoolGetArgs`], [`CoreMediaPoolGetOptions`], [`CoreMediaPoolGetResponse`] |
-//! | `ak.wwise.core.mediaPool.getFields` | [`WwiseCoreMediaPoolClient::get_fields`](crate::api::clients::WwiseCoreMediaPoolClient::get_fields) | [`CoreMediaPoolGetFieldsResponse`] |
+//! | `ak.wwise.core.mediaPool.get` | [`WwiseCoreMediaPoolClient::get`](crate::api::blocking_clients::WwiseCoreMediaPoolClient::get) | [`CoreMediaPoolGetArgs`], [`CoreMediaPoolGetOptions`], [`CoreMediaPoolGetResponse`] |
+//! | `ak.wwise.core.mediaPool.getFields` | [`WwiseCoreMediaPoolClient::get_fields`](crate::api::blocking_clients::WwiseCoreMediaPoolClient::get_fields) | [`CoreMediaPoolGetFieldsResponse`] |
 
 mod get;
 pub use get::{CoreMediaPoolGetArgs, CoreMediaPoolGetOptions, CoreMediaPoolGetResponse};

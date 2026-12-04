@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.ui.model` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiModelClient`](crate::api::clients::WwiseUiModelClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiModelClient`](crate::api::blocking_clients::WwiseUiModelClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiModelClient`](crate::api::clients::WwiseUiModelClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.model`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.model.createHandle` | [`WwiseUiModelClient::create_handle`](crate::api::clients::WwiseUiModelClient::create_handle) | [`UiModelCreateHandleArgs`], [`UiModelCreateHandleResponse`] |
-//! | `ak.wwise.ui.model.destroyHandle` | [`WwiseUiModelClient::destroy_handle`](crate::api::clients::WwiseUiModelClient::destroy_handle) | [`UiModelDestroyHandleArgs`] |
-//! | `ak.wwise.ui.model.getState` | [`WwiseUiModelClient::get_state`](crate::api::clients::WwiseUiModelClient::get_state) | [`UiModelGetStateArgs`] |
-//! | `ak.wwise.ui.model.registerWafm` | [`WwiseUiModelClient::register_wafm`](crate::api::clients::WwiseUiModelClient::register_wafm) | [`UiModelRegisterWafmArgs`], [`UiModelRegisterWafmResponse`] |
-//! | `ak.wwise.ui.model.setState` | [`WwiseUiModelClient::set_state`](crate::api::clients::WwiseUiModelClient::set_state) | [`UiModelSetStateArgs`] |
+//! | `ak.wwise.ui.model.createHandle` | [`WwiseUiModelClient::create_handle`](crate::api::blocking_clients::WwiseUiModelClient::create_handle) | [`UiModelCreateHandleArgs`], [`UiModelCreateHandleResponse`] |
+//! | `ak.wwise.ui.model.destroyHandle` | [`WwiseUiModelClient::destroy_handle`](crate::api::blocking_clients::WwiseUiModelClient::destroy_handle) | [`UiModelDestroyHandleArgs`] |
+//! | `ak.wwise.ui.model.getState` | [`WwiseUiModelClient::get_state`](crate::api::blocking_clients::WwiseUiModelClient::get_state) | [`UiModelGetStateArgs`] |
+//! | `ak.wwise.ui.model.registerWafm` | [`WwiseUiModelClient::register_wafm`](crate::api::blocking_clients::WwiseUiModelClient::register_wafm) | [`UiModelRegisterWafmArgs`], [`UiModelRegisterWafmResponse`] |
+//! | `ak.wwise.ui.model.setState` | [`WwiseUiModelClient::set_state`](crate::api::blocking_clients::WwiseUiModelClient::set_state) | [`UiModelSetStateArgs`] |
 
 mod create_handle;
 pub use create_handle::{UiModelCreateHandleArgs, UiModelCreateHandleResponse};

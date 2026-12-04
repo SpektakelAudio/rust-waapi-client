@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.ui.commands` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiCommandsClient`](crate::api::clients::WwiseUiCommandsClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiCommandsClient`](crate::api::blocking_clients::WwiseUiCommandsClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiCommandsClient`](crate::api::clients::WwiseUiCommandsClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.commands`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.commands.execute` | [`WwiseUiCommandsClient::execute`](crate::api::clients::WwiseUiCommandsClient::execute) | [`UiCommandsExecuteArgs`] |
-//! | `ak.wwise.ui.commands.executed` | [`WwiseUiCommandsClient::subscribe_executed`](crate::api::clients::WwiseUiCommandsClient::subscribe_executed) | [`UiCommandsExecutedPayload`], [`UiCommandsExecutedOptions`] |
-//! | `ak.wwise.ui.commands.getCommands` | [`WwiseUiCommandsClient::get_commands`](crate::api::clients::WwiseUiCommandsClient::get_commands) | [`UiCommandsGetCommandsResponse`] |
-//! | `ak.wwise.ui.commands.register` | [`WwiseUiCommandsClient::register`](crate::api::clients::WwiseUiCommandsClient::register) | [`UiCommandsRegisterArgs`] |
-//! | `ak.wwise.ui.commands.unregister` | [`WwiseUiCommandsClient::unregister`](crate::api::clients::WwiseUiCommandsClient::unregister) | [`UiCommandsUnregisterArgs`] |
+//! | `ak.wwise.ui.commands.execute` | [`WwiseUiCommandsClient::execute`](crate::api::blocking_clients::WwiseUiCommandsClient::execute) | [`UiCommandsExecuteArgs`] |
+//! | `ak.wwise.ui.commands.executed` | [`WwiseUiCommandsClient::subscribe_executed`](crate::api::blocking_clients::WwiseUiCommandsClient::subscribe_executed) | [`UiCommandsExecutedPayload`], [`UiCommandsExecutedOptions`] |
+//! | `ak.wwise.ui.commands.getCommands` | [`WwiseUiCommandsClient::get_commands`](crate::api::blocking_clients::WwiseUiCommandsClient::get_commands) | [`UiCommandsGetCommandsResponse`] |
+//! | `ak.wwise.ui.commands.register` | [`WwiseUiCommandsClient::register`](crate::api::blocking_clients::WwiseUiCommandsClient::register) | [`UiCommandsRegisterArgs`] |
+//! | `ak.wwise.ui.commands.unregister` | [`WwiseUiCommandsClient::unregister`](crate::api::blocking_clients::WwiseUiCommandsClient::unregister) | [`UiCommandsUnregisterArgs`] |
 
 mod execute;
 pub use execute::UiCommandsExecuteArgs;

@@ -3,16 +3,16 @@
 
 //! Typed bindings for the `ak.wwise.core` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreClient`](crate::api::clients::WwiseCoreClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreClient`](crate::api::blocking_clients::WwiseCoreClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreClient`](crate::api::clients::WwiseCoreClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.executeLuaScript` | [`WwiseCoreClient::execute_lua_script`](crate::api::clients::WwiseCoreClient::execute_lua_script) | [`CoreExecuteLuaScriptArgs`], [`CoreExecuteLuaScriptResponse`] |
-//! | `ak.wwise.core.getInfo` | [`WwiseCoreClient::get_info`](crate::api::clients::WwiseCoreClient::get_info) | [`CoreGetInfoResponse`] |
-//! | `ak.wwise.core.getProjectInfo` | [`WwiseCoreClient::get_project_info`](crate::api::clients::WwiseCoreClient::get_project_info) | [`CoreGetProjectInfoResponse`] |
-//! | `ak.wwise.core.ping` | [`WwiseCoreClient::ping`](crate::api::clients::WwiseCoreClient::ping) | [`CorePingResponse`] |
+//! | `ak.wwise.core.executeLuaScript` | [`WwiseCoreClient::execute_lua_script`](crate::api::blocking_clients::WwiseCoreClient::execute_lua_script) | [`CoreExecuteLuaScriptArgs`], [`CoreExecuteLuaScriptResponse`] |
+//! | `ak.wwise.core.getInfo` | [`WwiseCoreClient::get_info`](crate::api::blocking_clients::WwiseCoreClient::get_info) | [`CoreGetInfoResponse`] |
+//! | `ak.wwise.core.getProjectInfo` | [`WwiseCoreClient::get_project_info`](crate::api::blocking_clients::WwiseCoreClient::get_project_info) | [`CoreGetProjectInfoResponse`] |
+//! | `ak.wwise.core.ping` | [`WwiseCoreClient::ping`](crate::api::blocking_clients::WwiseCoreClient::ping) | [`CorePingResponse`] |
 
 pub mod audio;
 #[allow(non_snake_case)]

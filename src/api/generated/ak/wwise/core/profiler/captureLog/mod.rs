@@ -3,14 +3,14 @@
 
 //! Typed bindings for the `ak.wwise.core.profiler.captureLog` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProfilerCaptureLogClient`](crate::api::clients::WwiseCoreProfilerCaptureLogClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProfilerCaptureLogClient`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreProfilerCaptureLogClient`](crate::api::clients::WwiseCoreProfilerCaptureLogClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.profiler.captureLog`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.profiler.captureLog.itemAdded` | [`WwiseCoreProfilerCaptureLogClient::subscribe_item_added`](crate::api::clients::WwiseCoreProfilerCaptureLogClient::subscribe_item_added) | [`CoreProfilerCaptureLogItemAddedPayload`], [`CoreProfilerCaptureLogItemAddedOptions`] |
-//! | `ak.wwise.core.profiler.captureLog.save` | [`WwiseCoreProfilerCaptureLogClient::save`](crate::api::clients::WwiseCoreProfilerCaptureLogClient::save) | [`CoreProfilerCaptureLogSaveArgs`] |
+//! | `ak.wwise.core.profiler.captureLog.itemAdded` | [`WwiseCoreProfilerCaptureLogClient::subscribe_item_added`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient::subscribe_item_added) | [`CoreProfilerCaptureLogItemAddedPayload`], [`CoreProfilerCaptureLogItemAddedOptions`] |
+//! | `ak.wwise.core.profiler.captureLog.save` | [`WwiseCoreProfilerCaptureLogClient::save`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient::save) | [`CoreProfilerCaptureLogSaveArgs`] |
 
 mod item_added;
 pub use item_added::{

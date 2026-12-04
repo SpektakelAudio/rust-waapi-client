@@ -11,11 +11,10 @@
 use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGetOptions};
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     // `$ from type Sound` returns every Sound object in the project.
     let args = CoreObjectGetArgs::from_waql("$ from type Sound");
@@ -27,7 +26,7 @@ async fn main() -> WaapiResult<()> {
         ObjectReturnField::property(Property::OutputBus),
     ]);
 
-    let response = client.object().get(args, options).await?;
+    let response = client.object().get(args, options)?;
 
     for obj in &response.objects {
         println!(
@@ -38,6 +37,6 @@ async fn main() -> WaapiResult<()> {
         );
     }
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

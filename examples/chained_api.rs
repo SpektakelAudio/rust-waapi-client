@@ -8,40 +8,33 @@ use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGet
 use wwise_waapi::api::ak::wwise::ui::UiGetSelectedObjectsOptions;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
-    let info = client.ak().wwise().core().get_info().await?;
+    let info = client.ak().wwise().core().get_info()?;
     info!(
         "Connected to {} ({})",
         info.display_name, info.version.display_name
     );
 
-    let objects = client
-        .object()
-        .get(
-            CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers")),
-            CoreObjectGetOptions::new().return_fields([
-                ObjectReturnField::Id,
-                ObjectReturnField::Name,
-                ObjectReturnField::Type,
-            ]),
-        )
-        .await?;
+    let objects = client.object().get(
+        CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers")),
+        CoreObjectGetOptions::new().return_fields([
+            ObjectReturnField::Id,
+            ObjectReturnField::Name,
+            ObjectReturnField::Type,
+        ]),
+    )?;
     info!("object.get returned {} objects", objects.objects.len());
 
-    let selected = client
-        .ui()
-        .get_selected_objects(
-            UiGetSelectedObjectsOptions::new()
-                .return_fields([ObjectReturnField::Name, ObjectReturnField::Type]),
-        )
-        .await?;
+    let selected = client.ui().get_selected_objects(
+        UiGetSelectedObjectsOptions::new()
+            .return_fields([ObjectReturnField::Name, ObjectReturnField::Type]),
+    )?;
     info!("{} objects selected in the UI", selected.objects.len());
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

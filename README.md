@@ -4,7 +4,7 @@
 [![Docs (GitHub Pages)](https://img.shields.io/badge/docs-github%20pages-blue)](https://spektakelaudio.github.io/rust-waapi-client/wwise_waapi/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Async, compile-time checked, and strongly typed Rust client for the Wwise Authoring API (WAAPI).
+Typed, blocking-by-default (with async opt-in) and compile-time checked Rust client for the Wwise Authoring API (WAAPI).
 - **API Documentation (Rustdoc):** https://spektakelaudio.github.io/rust-waapi-client/wwise_waapi/
 - **Wwise WAAPI Reference:** https://www.audiokinetic.com/en/public-library/2025.1.4_9062/?source=SDK&id=waapi.html
 
@@ -19,14 +19,20 @@ Previously I personally mostly wrote WAAPI Wwise automation and tooling in Pytho
 
 ## Installation
 
-Add `wwise-waapi` and `tokio` (for the `#[tokio::main]` async runtime) to your project:
+Add `wwise-waapi` to your project:
 
 ```bash
 cargo add wwise-waapi
-cargo add tokio --features rt-multi-thread,macros
 ```
 
 Or in `Cargo.toml`:
+
+```toml
+[dependencies]
+wwise-waapi = "0.1"
+```
+
+`wwise-waapi` is **blocking by default**: `WaapiClient` owns an internal multi-threaded `tokio` runtime, so you don't need `#[tokio::main]` or `.await` for the common case. If you want the asynchronous client instead (e.g. to drive concurrent calls on one connection or interleave with your own `tokio` runtime), use `WaapiClientAsync` — add `tokio` only then:
 
 ```toml
 [dependencies]
@@ -36,11 +42,11 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] } # or feature
 
 ## Basic Usage
 
-`wwise-waapi` is async and built on `tokio`. Import `wwise_waapi::prelude::*` for the most common client, query, object, property, and SoundEngine types.
+Import `wwise_waapi::prelude::*` for the most common client, query, object, property, and SoundEngine types.
 
 ### Connecting & Calling the Typed API
 
-Typed endpoints are exposed via a **chained namespace API** on `WaapiClient` that mirrors WAAPI URI dot-notation (`client.ak().wwise()...`, plus top-level shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`). All client and namespace handles take `&self` (`Copy`), so they can be stored and reused freely:
+Typed endpoints are exposed via a **chained namespace API** on `WaapiClient` that mirrors WAAPI URI dot-notation (`client.ak().wwise()...`, plus top-level shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`). All client methods take `&self` and intermediate namespace handles implement `Copy`, so they can be stored and reused freely:
 
 ```rust
 use wwise_waapi::api::ak::wwise::core::object::{
@@ -48,27 +54,23 @@ use wwise_waapi::api::ak::wwise::core::object::{
 };
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     // Connect to WAAPI (default: ws://127.0.0.1:8080/waapi)
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
-    let info = client.core().get_info().await?;
+    let info = client.core().get_info()?;
     println!("Connected to {} ({})", info.display_name, info.version.display_name);
 
     // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::from_waql
-    let response = client
-        .object()
-        .get(
-            CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
-            CoreObjectGetOptions::new().return_fields([
-                ObjectReturnField::Id,
-                ObjectReturnField::Name,
-                ObjectReturnField::Type,
-                ObjectReturnField::Property(Property::Volume),
-            ]),
-        )
-        .await?;
+    let response = client.object().get(
+        CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
+        CoreObjectGetOptions::new().return_fields([
+            ObjectReturnField::Id,
+            ObjectReturnField::Name,
+            ObjectReturnField::Type,
+            ObjectReturnField::Property(Property::Volume),
+        ]),
+    )?;
 
     for obj in &response.objects {
         println!(
@@ -81,27 +83,24 @@ async fn main() -> WaapiResult<()> {
     }
 
     // Create a Sound object
-    let created = client
-        .object()
-        .create(
-            CoreObjectCreateArgs::new(
-                ObjectRef::path(r"\Containers\Default Work Unit"),
-                ObjectType::Sound,
-                "MyNewSound",
-            )
-            .on_name_conflict(OnNameConflict::Replace)
-            .property(Property::Volume, -6.0),
+    let created = client.object().create(
+        CoreObjectCreateArgs::new(
+            ObjectRef::path(r"\Containers\Default Work Unit"),
+            ObjectType::Sound,
+            "MyNewSound",
         )
-        .await?;
+        .on_name_conflict(OnNameConflict::Replace)
+        .property(Property::Volume, -6.0),
+    )?;
     println!("Created sound id: {:?}", created.id());
 
     // Always shutdown when done
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }
 ```
 
-Use `WaapiClient::connect()` for the default localhost endpoint (`ws://127.0.0.1:8080/waapi`), `WaapiClient::connect_to("127.0.0.1:8080")` for a custom host/port or WebSocket URL, or `WaapiClient::new(Option<&str>)`.
+Use `WaapiClient::connect()` for the default localhost endpoint (`ws://127.0.0.1:8080/waapi`), `WaapiClient::connect_to("127.0.0.1:8080")` for a custom host/port or WebSocket URL, or `WaapiClient::new(Option<&str>)`. For the asynchronous client, use `WaapiClientAsync::connect().await` (and `.await` every call).
 
 ### Setting Object Properties
 
@@ -113,7 +112,7 @@ use wwise_waapi::api::ak::wwise::core::object::{
 };
 use wwise_waapi::prelude::*;
 
-let client = WaapiClient::connect().await?;
+let client = WaapiClient::connect()?;
 
 let item = CoreObjectSetItem::new(ObjectRef::path(r"\Containers\Default Work Unit\MySound"))
     .name("MyRenamedSound")
@@ -127,9 +126,8 @@ let options = CoreObjectSetOptions::new().return_fields([
 
 let response = client
     .object()
-    .set(CoreObjectSetArgs::from_item(item), options)
-    .await?;
-client.shutdown().await?;
+    .set(CoreObjectSetArgs::from_item(item), options)?;
+client.shutdown()?;
 ```
 
 ### Querying Objects (`ObjectQuery` vs WAQL) vs Addressing a Single Object (`ObjectRef`)
@@ -151,8 +149,7 @@ WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.obje
 
   let response = client
       .object()
-      .get(by_waql, CoreObjectGetOptions::basic())
-      .await?;
+      .get(by_waql, CoreObjectGetOptions::basic())?;
   ```
 - **`ObjectRef`** identifies a specific single Wwise object by GUID, path, or qualified name:
   ```rust
@@ -174,22 +171,18 @@ use wwise_waapi::prelude::*;
 let se = client.soundengine();
 let emitter = GameObjectRef::id(100);
 
-se.register_game_obj(SoundengineRegisterGameObjArgs::new(emitter, "PlayerEmitter"))
-    .await?;
+se.register_game_obj(SoundengineRegisterGameObjArgs::new(emitter, "PlayerEmitter"))?;
 
 se.set_position(SoundengineSetPositionArgs::new(
     emitter,
     Position::new(Vector3::new(0.0, 1.5, 10.0)),
-))
-.await?;
+))?;
 
 // Address events/switches/states/RTPCs by name, GUID, or short ID:
-let response = se
-    .post_event(
-        SoundenginePostEventArgs::new(SoundEngineObjectRef::name("Play_TestSound"))
-            .game_object(emitter),
-    )
-    .await?;
+let response = se.post_event(
+    SoundenginePostEventArgs::new(SoundEngineObjectRef::name("Play_TestSound"))
+        .game_object(emitter),
+)?;
 println!("Playing ID: {}", response.playing_id);
 ```
 
@@ -205,10 +198,9 @@ let options = CoreObjectCreatedOptions::new()
     .return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
 let (id, mut events) = client
     .object()
-    .subscribe_created(Some(options))
-    .await?;
+    .subscribe_created(Some(options))?;
 
-while let Some(payload) = events.recv().await {
+while let Some(payload) = events.recv() {
     println!(
         "Created: id={:?} name={:?}",
         payload.object.id(),
@@ -216,7 +208,7 @@ while let Some(payload) = events.recv().await {
     );
 }
 
-client.unsubscribe(id).await?;
+client.unsubscribe(id)?;
 ```
 
 ### Raw JSON Escape Hatch
@@ -237,8 +229,7 @@ let options = json!({
 });
 
 let response = client
-    .call(WaapiFunction::ak_wwise_core_object_get, Some(args), Some(options))
-    .await?;
+    .call(WaapiFunction::ak_wwise_core_object_get, Some(args), Some(options))?;
 println!("{}", wwise_waapi::serde_json::to_string_pretty(&response)?);
 ```
 
@@ -302,7 +293,7 @@ The library uses a custom `WaapiError` enum with the following variants:
 - `Call(WaapiCallError)` - WAAPI call returned a structured WAMP error (`err.uri()`, `err.message()`, `err.details()`, `err.args`, `err.kwargs`; also accessible via `waapi_err.error_uri()`, `waapi_err.waapi_message()`, and `waapi_err.as_call_error()`)
 - `Wamp(WampError)` - Underlying WAMP/WebSocket protocol error
 
-Always call `shutdown().await` before dropping the client to ensure clean disconnection.
+Always call `shutdown()` (blocking) or `shutdown().await` (async) before dropping the client to ensure clean disconnection.
 
 ## Testing
 

@@ -3,21 +3,21 @@
 
 //! Typed bindings for the `ak.wwise.core.sourceControl` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSourceControlClient`](crate::api::clients::WwiseCoreSourceControlClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreSourceControlClient`](crate::api::blocking_clients::WwiseCoreSourceControlClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreSourceControlClient`](crate::api::clients::WwiseCoreSourceControlClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.sourceControl`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.sourceControl.add` | [`WwiseCoreSourceControlClient::add`](crate::api::clients::WwiseCoreSourceControlClient::add) | [`CoreSourceControlAddArgs`], [`CoreSourceControlAddResponse`] |
-//! | `ak.wwise.core.sourceControl.checkOut` | [`WwiseCoreSourceControlClient::check_out`](crate::api::clients::WwiseCoreSourceControlClient::check_out) | [`CoreSourceControlCheckOutArgs`], [`CoreSourceControlCheckOutResponse`] |
-//! | `ak.wwise.core.sourceControl.commit` | [`WwiseCoreSourceControlClient::commit`](crate::api::clients::WwiseCoreSourceControlClient::commit) | [`CoreSourceControlCommitArgs`], [`CoreSourceControlCommitResponse`] |
-//! | `ak.wwise.core.sourceControl.delete` | [`WwiseCoreSourceControlClient::delete`](crate::api::clients::WwiseCoreSourceControlClient::delete) | [`CoreSourceControlDeleteArgs`], [`CoreSourceControlDeleteResponse`] |
-//! | `ak.wwise.core.sourceControl.getSourceFiles` | [`WwiseCoreSourceControlClient::get_source_files`](crate::api::clients::WwiseCoreSourceControlClient::get_source_files) | [`CoreSourceControlGetSourceFilesArgs`], [`CoreSourceControlGetSourceFilesOptions`], [`CoreSourceControlGetSourceFilesResponse`] |
-//! | `ak.wwise.core.sourceControl.getStatus` | [`WwiseCoreSourceControlClient::get_status`](crate::api::clients::WwiseCoreSourceControlClient::get_status) | [`CoreSourceControlGetStatusArgs`], [`CoreSourceControlGetStatusResponse`] |
-//! | `ak.wwise.core.sourceControl.move` | [`WwiseCoreSourceControlClient::move_`](crate::api::clients::WwiseCoreSourceControlClient::move_) | [`CoreSourceControlMoveArgs`], [`CoreSourceControlMoveResponse`] |
-//! | `ak.wwise.core.sourceControl.revert` | [`WwiseCoreSourceControlClient::revert`](crate::api::clients::WwiseCoreSourceControlClient::revert) | [`CoreSourceControlRevertArgs`], [`CoreSourceControlRevertResponse`] |
-//! | `ak.wwise.core.sourceControl.setProvider` | [`WwiseCoreSourceControlClient::set_provider`](crate::api::clients::WwiseCoreSourceControlClient::set_provider) | [`CoreSourceControlSetProviderArgs`], [`CoreSourceControlSetProviderResponse`] |
+//! | `ak.wwise.core.sourceControl.add` | [`WwiseCoreSourceControlClient::add`](crate::api::blocking_clients::WwiseCoreSourceControlClient::add) | [`CoreSourceControlAddArgs`], [`CoreSourceControlAddResponse`] |
+//! | `ak.wwise.core.sourceControl.checkOut` | [`WwiseCoreSourceControlClient::check_out`](crate::api::blocking_clients::WwiseCoreSourceControlClient::check_out) | [`CoreSourceControlCheckOutArgs`], [`CoreSourceControlCheckOutResponse`] |
+//! | `ak.wwise.core.sourceControl.commit` | [`WwiseCoreSourceControlClient::commit`](crate::api::blocking_clients::WwiseCoreSourceControlClient::commit) | [`CoreSourceControlCommitArgs`], [`CoreSourceControlCommitResponse`] |
+//! | `ak.wwise.core.sourceControl.delete` | [`WwiseCoreSourceControlClient::delete`](crate::api::blocking_clients::WwiseCoreSourceControlClient::delete) | [`CoreSourceControlDeleteArgs`], [`CoreSourceControlDeleteResponse`] |
+//! | `ak.wwise.core.sourceControl.getSourceFiles` | [`WwiseCoreSourceControlClient::get_source_files`](crate::api::blocking_clients::WwiseCoreSourceControlClient::get_source_files) | [`CoreSourceControlGetSourceFilesArgs`], [`CoreSourceControlGetSourceFilesOptions`], [`CoreSourceControlGetSourceFilesResponse`] |
+//! | `ak.wwise.core.sourceControl.getStatus` | [`WwiseCoreSourceControlClient::get_status`](crate::api::blocking_clients::WwiseCoreSourceControlClient::get_status) | [`CoreSourceControlGetStatusArgs`], [`CoreSourceControlGetStatusResponse`] |
+//! | `ak.wwise.core.sourceControl.move` | [`WwiseCoreSourceControlClient::move_`](crate::api::blocking_clients::WwiseCoreSourceControlClient::move_) | [`CoreSourceControlMoveArgs`], [`CoreSourceControlMoveResponse`] |
+//! | `ak.wwise.core.sourceControl.revert` | [`WwiseCoreSourceControlClient::revert`](crate::api::blocking_clients::WwiseCoreSourceControlClient::revert) | [`CoreSourceControlRevertArgs`], [`CoreSourceControlRevertResponse`] |
+//! | `ak.wwise.core.sourceControl.setProvider` | [`WwiseCoreSourceControlClient::set_provider`](crate::api::blocking_clients::WwiseCoreSourceControlClient::set_provider) | [`CoreSourceControlSetProviderArgs`], [`CoreSourceControlSetProviderResponse`] |
 
 mod add;
 pub use add::{CoreSourceControlAddArgs, CoreSourceControlAddResponse};

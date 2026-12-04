@@ -3,37 +3,37 @@
 
 //! Typed bindings for the `ak.wwise.core.profiler` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProfilerClient`](crate::api::clients::WwiseCoreProfilerClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProfilerClient`](crate::api::blocking_clients::WwiseCoreProfilerClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreProfilerClient`](crate::api::clients::WwiseCoreProfilerClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.profiler`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.profiler.enableProfilerData` | [`WwiseCoreProfilerClient::enable_profiler_data`](crate::api::clients::WwiseCoreProfilerClient::enable_profiler_data) | [`CoreProfilerEnableProfilerDataArgs`] |
-//! | `ak.wwise.core.profiler.gameObjectRegistered` | [`WwiseCoreProfilerClient::subscribe_game_object_registered`](crate::api::clients::WwiseCoreProfilerClient::subscribe_game_object_registered) | [`CoreProfilerGameObjectRegisteredPayload`] |
-//! | `ak.wwise.core.profiler.gameObjectReset` | [`WwiseCoreProfilerClient::subscribe_game_object_reset`](crate::api::clients::WwiseCoreProfilerClient::subscribe_game_object_reset) | [`CoreProfilerGameObjectResetPayload`] |
-//! | `ak.wwise.core.profiler.gameObjectUnregistered` | [`WwiseCoreProfilerClient::subscribe_game_object_unregistered`](crate::api::clients::WwiseCoreProfilerClient::subscribe_game_object_unregistered) | [`CoreProfilerGameObjectUnregisteredPayload`] |
-//! | `ak.wwise.core.profiler.getAudioObjects` | [`WwiseCoreProfilerClient::get_audio_objects`](crate::api::clients::WwiseCoreProfilerClient::get_audio_objects) | [`CoreProfilerGetAudioObjectsArgs`], [`CoreProfilerGetAudioObjectsOptions`], [`CoreProfilerGetAudioObjectsResponse`] |
-//! | `ak.wwise.core.profiler.getBusses` | [`WwiseCoreProfilerClient::get_busses`](crate::api::clients::WwiseCoreProfilerClient::get_busses) | [`CoreProfilerGetBussesArgs`], [`CoreProfilerGetBussesOptions`], [`CoreProfilerGetBussesResponse`] |
-//! | `ak.wwise.core.profiler.getCpuUsage` | [`WwiseCoreProfilerClient::get_cpu_usage`](crate::api::clients::WwiseCoreProfilerClient::get_cpu_usage) | [`CoreProfilerGetCpuUsageArgs`], [`CoreProfilerGetCpuUsageResponse`] |
-//! | `ak.wwise.core.profiler.getCursorTime` | [`WwiseCoreProfilerClient::get_cursor_time`](crate::api::clients::WwiseCoreProfilerClient::get_cursor_time) | [`CoreProfilerGetCursorTimeArgs`], [`CoreProfilerGetCursorTimeResponse`] |
-//! | `ak.wwise.core.profiler.getGameObjects` | [`WwiseCoreProfilerClient::get_game_objects`](crate::api::clients::WwiseCoreProfilerClient::get_game_objects) | [`CoreProfilerGetGameObjectsArgs`], [`CoreProfilerGetGameObjectsResponse`] |
-//! | `ak.wwise.core.profiler.getLoadedMedia` | [`WwiseCoreProfilerClient::get_loaded_media`](crate::api::clients::WwiseCoreProfilerClient::get_loaded_media) | [`CoreProfilerGetLoadedMediaArgs`], [`CoreProfilerGetLoadedMediaResponse`] |
-//! | `ak.wwise.core.profiler.getMeters` | [`WwiseCoreProfilerClient::get_meters`](crate::api::clients::WwiseCoreProfilerClient::get_meters) | [`CoreProfilerGetMetersArgs`], [`CoreProfilerGetMetersOptions`], [`CoreProfilerGetMetersResponse`] |
-//! | `ak.wwise.core.profiler.getPerformanceMonitor` | [`WwiseCoreProfilerClient::get_performance_monitor`](crate::api::clients::WwiseCoreProfilerClient::get_performance_monitor) | [`CoreProfilerGetPerformanceMonitorArgs`], [`CoreProfilerGetPerformanceMonitorResponse`] |
-//! | `ak.wwise.core.profiler.getRTPCs` | [`WwiseCoreProfilerClient::get_rtp_cs`](crate::api::clients::WwiseCoreProfilerClient::get_rtp_cs) | [`CoreProfilerGetRtpCsArgs`], [`CoreProfilerGetRtpCsResponse`] |
-//! | `ak.wwise.core.profiler.getStreamedMedia` | [`WwiseCoreProfilerClient::get_streamed_media`](crate::api::clients::WwiseCoreProfilerClient::get_streamed_media) | [`CoreProfilerGetStreamedMediaArgs`], [`CoreProfilerGetStreamedMediaResponse`] |
-//! | `ak.wwise.core.profiler.getVoiceContributions` | [`WwiseCoreProfilerClient::get_voice_contributions`](crate::api::clients::WwiseCoreProfilerClient::get_voice_contributions) | [`CoreProfilerGetVoiceContributionsArgs`], [`CoreProfilerGetVoiceContributionsResponse`] |
-//! | `ak.wwise.core.profiler.getVoices` | [`WwiseCoreProfilerClient::get_voices`](crate::api::clients::WwiseCoreProfilerClient::get_voices) | [`CoreProfilerGetVoicesArgs`], [`CoreProfilerGetVoicesOptions`], [`CoreProfilerGetVoicesResponse`] |
-//! | `ak.wwise.core.profiler.moveCursor` | [`WwiseCoreProfilerClient::move_cursor`](crate::api::clients::WwiseCoreProfilerClient::move_cursor) | [`CoreProfilerMoveCursorArgs`], [`CoreProfilerMoveCursorResponse`] |
-//! | `ak.wwise.core.profiler.registerMeter` | [`WwiseCoreProfilerClient::register_meter`](crate::api::clients::WwiseCoreProfilerClient::register_meter) | [`CoreProfilerRegisterMeterArgs`] |
-//! | `ak.wwise.core.profiler.saveCapture` | [`WwiseCoreProfilerClient::save_capture`](crate::api::clients::WwiseCoreProfilerClient::save_capture) | [`CoreProfilerSaveCaptureArgs`] |
-//! | `ak.wwise.core.profiler.setCursorTime` | [`WwiseCoreProfilerClient::set_cursor_time`](crate::api::clients::WwiseCoreProfilerClient::set_cursor_time) | [`CoreProfilerSetCursorTimeArgs`], [`CoreProfilerSetCursorTimeResponse`] |
-//! | `ak.wwise.core.profiler.startCapture` | [`WwiseCoreProfilerClient::start_capture`](crate::api::clients::WwiseCoreProfilerClient::start_capture) | [`CoreProfilerStartCaptureResponse`] |
-//! | `ak.wwise.core.profiler.stateChanged` | [`WwiseCoreProfilerClient::subscribe_state_changed`](crate::api::clients::WwiseCoreProfilerClient::subscribe_state_changed) | [`CoreProfilerStateChangedPayload`], [`CoreProfilerStateChangedOptions`] |
-//! | `ak.wwise.core.profiler.stopCapture` | [`WwiseCoreProfilerClient::stop_capture`](crate::api::clients::WwiseCoreProfilerClient::stop_capture) | [`CoreProfilerStopCaptureResponse`] |
-//! | `ak.wwise.core.profiler.switchChanged` | [`WwiseCoreProfilerClient::subscribe_switch_changed`](crate::api::clients::WwiseCoreProfilerClient::subscribe_switch_changed) | [`CoreProfilerSwitchChangedPayload`], [`CoreProfilerSwitchChangedOptions`] |
-//! | `ak.wwise.core.profiler.unregisterMeter` | [`WwiseCoreProfilerClient::unregister_meter`](crate::api::clients::WwiseCoreProfilerClient::unregister_meter) | [`CoreProfilerUnregisterMeterArgs`] |
+//! | `ak.wwise.core.profiler.enableProfilerData` | [`WwiseCoreProfilerClient::enable_profiler_data`](crate::api::blocking_clients::WwiseCoreProfilerClient::enable_profiler_data) | [`CoreProfilerEnableProfilerDataArgs`] |
+//! | `ak.wwise.core.profiler.gameObjectRegistered` | [`WwiseCoreProfilerClient::subscribe_game_object_registered`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_registered) | [`CoreProfilerGameObjectRegisteredPayload`] |
+//! | `ak.wwise.core.profiler.gameObjectReset` | [`WwiseCoreProfilerClient::subscribe_game_object_reset`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_reset) | [`CoreProfilerGameObjectResetPayload`] |
+//! | `ak.wwise.core.profiler.gameObjectUnregistered` | [`WwiseCoreProfilerClient::subscribe_game_object_unregistered`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_unregistered) | [`CoreProfilerGameObjectUnregisteredPayload`] |
+//! | `ak.wwise.core.profiler.getAudioObjects` | [`WwiseCoreProfilerClient::get_audio_objects`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_audio_objects) | [`CoreProfilerGetAudioObjectsArgs`], [`CoreProfilerGetAudioObjectsOptions`], [`CoreProfilerGetAudioObjectsResponse`] |
+//! | `ak.wwise.core.profiler.getBusses` | [`WwiseCoreProfilerClient::get_busses`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_busses) | [`CoreProfilerGetBussesArgs`], [`CoreProfilerGetBussesOptions`], [`CoreProfilerGetBussesResponse`] |
+//! | `ak.wwise.core.profiler.getCpuUsage` | [`WwiseCoreProfilerClient::get_cpu_usage`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_cpu_usage) | [`CoreProfilerGetCpuUsageArgs`], [`CoreProfilerGetCpuUsageResponse`] |
+//! | `ak.wwise.core.profiler.getCursorTime` | [`WwiseCoreProfilerClient::get_cursor_time`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_cursor_time) | [`CoreProfilerGetCursorTimeArgs`], [`CoreProfilerGetCursorTimeResponse`] |
+//! | `ak.wwise.core.profiler.getGameObjects` | [`WwiseCoreProfilerClient::get_game_objects`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_game_objects) | [`CoreProfilerGetGameObjectsArgs`], [`CoreProfilerGetGameObjectsResponse`] |
+//! | `ak.wwise.core.profiler.getLoadedMedia` | [`WwiseCoreProfilerClient::get_loaded_media`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_loaded_media) | [`CoreProfilerGetLoadedMediaArgs`], [`CoreProfilerGetLoadedMediaResponse`] |
+//! | `ak.wwise.core.profiler.getMeters` | [`WwiseCoreProfilerClient::get_meters`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_meters) | [`CoreProfilerGetMetersArgs`], [`CoreProfilerGetMetersOptions`], [`CoreProfilerGetMetersResponse`] |
+//! | `ak.wwise.core.profiler.getPerformanceMonitor` | [`WwiseCoreProfilerClient::get_performance_monitor`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_performance_monitor) | [`CoreProfilerGetPerformanceMonitorArgs`], [`CoreProfilerGetPerformanceMonitorResponse`] |
+//! | `ak.wwise.core.profiler.getRTPCs` | [`WwiseCoreProfilerClient::get_rtp_cs`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_rtp_cs) | [`CoreProfilerGetRtpCsArgs`], [`CoreProfilerGetRtpCsResponse`] |
+//! | `ak.wwise.core.profiler.getStreamedMedia` | [`WwiseCoreProfilerClient::get_streamed_media`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_streamed_media) | [`CoreProfilerGetStreamedMediaArgs`], [`CoreProfilerGetStreamedMediaResponse`] |
+//! | `ak.wwise.core.profiler.getVoiceContributions` | [`WwiseCoreProfilerClient::get_voice_contributions`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_voice_contributions) | [`CoreProfilerGetVoiceContributionsArgs`], [`CoreProfilerGetVoiceContributionsResponse`] |
+//! | `ak.wwise.core.profiler.getVoices` | [`WwiseCoreProfilerClient::get_voices`](crate::api::blocking_clients::WwiseCoreProfilerClient::get_voices) | [`CoreProfilerGetVoicesArgs`], [`CoreProfilerGetVoicesOptions`], [`CoreProfilerGetVoicesResponse`] |
+//! | `ak.wwise.core.profiler.moveCursor` | [`WwiseCoreProfilerClient::move_cursor`](crate::api::blocking_clients::WwiseCoreProfilerClient::move_cursor) | [`CoreProfilerMoveCursorArgs`], [`CoreProfilerMoveCursorResponse`] |
+//! | `ak.wwise.core.profiler.registerMeter` | [`WwiseCoreProfilerClient::register_meter`](crate::api::blocking_clients::WwiseCoreProfilerClient::register_meter) | [`CoreProfilerRegisterMeterArgs`] |
+//! | `ak.wwise.core.profiler.saveCapture` | [`WwiseCoreProfilerClient::save_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::save_capture) | [`CoreProfilerSaveCaptureArgs`] |
+//! | `ak.wwise.core.profiler.setCursorTime` | [`WwiseCoreProfilerClient::set_cursor_time`](crate::api::blocking_clients::WwiseCoreProfilerClient::set_cursor_time) | [`CoreProfilerSetCursorTimeArgs`], [`CoreProfilerSetCursorTimeResponse`] |
+//! | `ak.wwise.core.profiler.startCapture` | [`WwiseCoreProfilerClient::start_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::start_capture) | [`CoreProfilerStartCaptureResponse`] |
+//! | `ak.wwise.core.profiler.stateChanged` | [`WwiseCoreProfilerClient::subscribe_state_changed`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_state_changed) | [`CoreProfilerStateChangedPayload`], [`CoreProfilerStateChangedOptions`] |
+//! | `ak.wwise.core.profiler.stopCapture` | [`WwiseCoreProfilerClient::stop_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::stop_capture) | [`CoreProfilerStopCaptureResponse`] |
+//! | `ak.wwise.core.profiler.switchChanged` | [`WwiseCoreProfilerClient::subscribe_switch_changed`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_switch_changed) | [`CoreProfilerSwitchChangedPayload`], [`CoreProfilerSwitchChangedOptions`] |
+//! | `ak.wwise.core.profiler.unregisterMeter` | [`WwiseCoreProfilerClient::unregister_meter`](crate::api::blocking_clients::WwiseCoreProfilerClient::unregister_meter) | [`CoreProfilerUnregisterMeterArgs`] |
 
 #[allow(non_snake_case)]
 pub mod captureLog;

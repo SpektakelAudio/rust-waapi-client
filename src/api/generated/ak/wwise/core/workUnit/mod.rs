@@ -3,14 +3,14 @@
 
 //! Typed bindings for the `ak.wwise.core.workUnit` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreWorkUnitClient`](crate::api::clients::WwiseCoreWorkUnitClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreWorkUnitClient`](crate::api::blocking_clients::WwiseCoreWorkUnitClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreWorkUnitClient`](crate::api::clients::WwiseCoreWorkUnitClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.workUnit`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.workUnit.load` | [`WwiseCoreWorkUnitClient::load`](crate::api::clients::WwiseCoreWorkUnitClient::load) | [`CoreWorkUnitLoadArgs`] |
-//! | `ak.wwise.core.workUnit.unload` | [`WwiseCoreWorkUnitClient::unload`](crate::api::clients::WwiseCoreWorkUnitClient::unload) | [`CoreWorkUnitUnloadArgs`] |
+//! | `ak.wwise.core.workUnit.load` | [`WwiseCoreWorkUnitClient::load`](crate::api::blocking_clients::WwiseCoreWorkUnitClient::load) | [`CoreWorkUnitLoadArgs`] |
+//! | `ak.wwise.core.workUnit.unload` | [`WwiseCoreWorkUnitClient::unload`](crate::api::blocking_clients::WwiseCoreWorkUnitClient::unload) | [`CoreWorkUnitUnloadArgs`] |
 
 mod load;
 pub use load::CoreWorkUnitLoadArgs;

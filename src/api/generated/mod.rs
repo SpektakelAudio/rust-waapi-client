@@ -3,7 +3,9 @@
 
 /// Typed request, option, response, and payload types organized by WAAPI URI namespace.
 pub mod ak;
-/// Chained namespace client wrappers on [`crate::WaapiClient`].
+/// Blocking (synchronous) chained namespace client wrappers on [`crate::WaapiClient`].
+pub mod blocking_clients;
+/// Chained namespace client wrappers on [`crate::WaapiClientAsync`].
 pub mod clients;
 /// Typed Wwise object type identifiers (`ObjectType`).
 pub mod object_types;

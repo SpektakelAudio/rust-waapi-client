@@ -2578,15 +2578,24 @@ fn unified_return_fields_options_accessors_and_errors_roundtrip() {
     assert_eq!(set_obj.name(), Some("ModifiedSound"));
     assert_eq!(set_obj.property_f64(Property::Volume), Some(-9.0));
 
-    // 4. Compile-time check that WaapiClient & namespace clients take &self and are Copy
-    fn _assert_immutable_and_copy(client: &WaapiClient) {
-        let wwise = client.wwise();
+    // 4. Compile-time check that WaapiClient & WaapiClientAsync namespace clients take &self and are Copy
+    fn _assert_immutable_and_copy(blocking: &WaapiClient, async_client: &WaapiClientAsync) {
+        let b_wwise = blocking.wwise();
+        let b_wwise_copy = b_wwise;
+        let b_obj1 = b_wwise.core().object();
+        let b_obj2 = b_wwise_copy.core().object();
+        let b_se = blocking.soundengine();
+        let b_ui = blocking.ui();
+        let b_core = blocking.core();
+        let _ = (b_obj1, b_obj2, b_se, b_ui, b_core);
+
+        let wwise = async_client.wwise();
         let wwise_copy = wwise;
         let obj1 = wwise.core().object();
         let obj2 = wwise_copy.core().object();
-        let se = client.soundengine();
-        let ui = client.ui();
-        let core = client.core();
+        let se = async_client.soundengine();
+        let ui = async_client.ui();
+        let core = async_client.core();
         let _ = (obj1, obj2, se, ui, core);
     }
 

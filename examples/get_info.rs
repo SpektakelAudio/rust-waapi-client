@@ -6,14 +6,13 @@
 use log::info;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
     info!("Connected. Calling ak.wwise.core.getInfo...");
 
-    let info = client.core().get_info().await?;
+    let info = client.core().get_info()?;
 
     info!("Wwise display name: {}", info.display_name);
     info!("Platform: {}", info.platform);
@@ -21,7 +20,7 @@ async fn main() -> WaapiResult<()> {
     info!("Schema version: {}", info.version.schema);
     info!("Install directory: {}", info.directories.install);
 
-    client.shutdown().await?;
+    client.shutdown()?;
     info!("Disconnected.");
 
     Ok(())

@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.core.undo` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreUndoClient`](crate::api::clients::WwiseCoreUndoClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreUndoClient`](crate::api::blocking_clients::WwiseCoreUndoClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreUndoClient`](crate::api::clients::WwiseCoreUndoClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.undo`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.undo.beginGroup` | [`WwiseCoreUndoClient::begin_group`](crate::api::clients::WwiseCoreUndoClient::begin_group) | `()` |
-//! | `ak.wwise.core.undo.cancelGroup` | [`WwiseCoreUndoClient::cancel_group`](crate::api::clients::WwiseCoreUndoClient::cancel_group) | [`CoreUndoCancelGroupArgs`] |
-//! | `ak.wwise.core.undo.endGroup` | [`WwiseCoreUndoClient::end_group`](crate::api::clients::WwiseCoreUndoClient::end_group) | [`CoreUndoEndGroupArgs`] |
-//! | `ak.wwise.core.undo.redo` | [`WwiseCoreUndoClient::redo`](crate::api::clients::WwiseCoreUndoClient::redo) | `()` |
-//! | `ak.wwise.core.undo.undo` | [`WwiseCoreUndoClient::undo`](crate::api::clients::WwiseCoreUndoClient::undo) | `()` |
+//! | `ak.wwise.core.undo.beginGroup` | [`WwiseCoreUndoClient::begin_group`](crate::api::blocking_clients::WwiseCoreUndoClient::begin_group) | `()` |
+//! | `ak.wwise.core.undo.cancelGroup` | [`WwiseCoreUndoClient::cancel_group`](crate::api::blocking_clients::WwiseCoreUndoClient::cancel_group) | [`CoreUndoCancelGroupArgs`] |
+//! | `ak.wwise.core.undo.endGroup` | [`WwiseCoreUndoClient::end_group`](crate::api::blocking_clients::WwiseCoreUndoClient::end_group) | [`CoreUndoEndGroupArgs`] |
+//! | `ak.wwise.core.undo.redo` | [`WwiseCoreUndoClient::redo`](crate::api::blocking_clients::WwiseCoreUndoClient::redo) | `()` |
+//! | `ak.wwise.core.undo.undo` | [`WwiseCoreUndoClient::undo`](crate::api::blocking_clients::WwiseCoreUndoClient::undo) | `()` |
 
 mod begin_group;
 mod cancel_group;

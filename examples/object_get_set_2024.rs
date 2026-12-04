@@ -18,26 +18,22 @@ use wwise_waapi::api::ak::wwise::core::object::{
 use wwise_waapi::api::ak::wwise::ui::UiGetSelectedObjectsOptions;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     // 1. Get an object by path. The Default Work Unit exists in every project.
-    let get = client
-        .object()
-        .get(
-            CoreObjectGetArgs::new(ObjectQuery::path(
-                r"\Actor-Mixer Hierarchy\Default Work Unit",
-            )),
-            CoreObjectGetOptions::new().return_fields([
-                ObjectReturnField::Id,
-                ObjectReturnField::Name,
-                ObjectReturnField::ChildrenCount,
-            ]),
-        )
-        .await?;
+    let get = client.object().get(
+        CoreObjectGetArgs::new(ObjectQuery::path(
+            r"\Actor-Mixer Hierarchy\Default Work Unit",
+        )),
+        CoreObjectGetOptions::new().return_fields([
+            ObjectReturnField::Id,
+            ObjectReturnField::Name,
+            ObjectReturnField::ChildrenCount,
+        ]),
+    )?;
 
     for obj in &get.objects {
         println!(
@@ -49,18 +45,18 @@ async fn main() -> WaapiResult<()> {
     }
 
     // 2. See what is selected in the Wwise UI.
-    let selected = client
-        .ui()
-        .get_selected_objects(UiGetSelectedObjectsOptions::new().return_fields([
-            ObjectReturnField::Id,
-            ObjectReturnField::Name,
-            ObjectReturnField::Type,
-        ]))
-        .await?;
+    let selected =
+        client
+            .ui()
+            .get_selected_objects(UiGetSelectedObjectsOptions::new().return_fields([
+                ObjectReturnField::Id,
+                ObjectReturnField::Name,
+                ObjectReturnField::Type,
+            ]))?;
 
     if selected.objects.is_empty() {
         println!("Nothing selected in Wwise - select an object and run again.");
-        client.shutdown().await?;
+        client.shutdown()?;
         return Ok(());
     }
 
@@ -87,7 +83,6 @@ async fn main() -> WaapiResult<()> {
     match client
         .object()
         .set(CoreObjectSetArgs::from_item(item), set_options)
-        .await
     {
         Ok(response) => {
             for obj in &response.objects {
@@ -102,6 +97,6 @@ async fn main() -> WaapiResult<()> {
         Err(e) => eprintln!("object.set failed (does this object have a Volume?): {e}"),
     }
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

@@ -1,4 +1,4 @@
-use wwise_waapi::{WaapiClient, WaapiResult};
+use wwise_waapi::{WaapiClientAsync, WaapiResult};
 
 pub mod audio_import;
 pub mod authoring_workflow;
@@ -14,15 +14,15 @@ pub mod soundengine_extended;
 pub mod subscriptions;
 pub mod topics;
 
-pub async fn connect_client() -> WaapiResult<WaapiClient> {
+pub async fn connect_client() -> WaapiResult<WaapiClientAsync> {
     let _ = env_logger::builder().is_test(true).try_init();
-    WaapiClient::new(None).await
+    WaapiClientAsync::new(None).await
 }
 
 /// Discovers the master audio bus (the primary `Bus` under the Master-Mixer
 /// hierarchy's default work unit). Wwise 2024 names it "Master Audio Bus";
 /// Wwise 2025 renames it to "Main Audio Bus". Returns `(id, name)`.
-pub async fn master_audio_bus(client: &mut WaapiClient) -> (String, String) {
+pub async fn master_audio_bus(client: &mut WaapiClientAsync) -> (String, String) {
     use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGetOptions};
     use wwise_waapi::api::{
         ObjectQuery, ObjectReturnField, ObjectType, Transform, TransformSelect,

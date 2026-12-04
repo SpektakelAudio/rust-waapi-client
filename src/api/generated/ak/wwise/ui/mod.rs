@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.ui` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiClient`](crate::api::clients::WwiseUiClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiClient`](crate::api::blocking_clients::WwiseUiClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiClient`](crate::api::clients::WwiseUiClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.bringToForeground` | [`WwiseUiClient::bring_to_foreground`](crate::api::clients::WwiseUiClient::bring_to_foreground) | `()` |
-//! | `ak.wwise.ui.captureScreen` | [`WwiseUiClient::capture_screen`](crate::api::clients::WwiseUiClient::capture_screen) | [`UiCaptureScreenArgs`], [`UiCaptureScreenResponse`] |
-//! | `ak.wwise.ui.getSelectedFiles` | [`WwiseUiClient::get_selected_files`](crate::api::clients::WwiseUiClient::get_selected_files) | [`UiGetSelectedFilesResponse`] |
-//! | `ak.wwise.ui.getSelectedObjects` | [`WwiseUiClient::get_selected_objects`](crate::api::clients::WwiseUiClient::get_selected_objects) | [`UiGetSelectedObjectsOptions`], [`UiGetSelectedObjectsResponse`] |
-//! | `ak.wwise.ui.selectionChanged` | [`WwiseUiClient::subscribe_selection_changed`](crate::api::clients::WwiseUiClient::subscribe_selection_changed) | [`UiSelectionChangedPayload`], [`UiSelectionChangedOptions`] |
+//! | `ak.wwise.ui.bringToForeground` | [`WwiseUiClient::bring_to_foreground`](crate::api::blocking_clients::WwiseUiClient::bring_to_foreground) | `()` |
+//! | `ak.wwise.ui.captureScreen` | [`WwiseUiClient::capture_screen`](crate::api::blocking_clients::WwiseUiClient::capture_screen) | [`UiCaptureScreenArgs`], [`UiCaptureScreenResponse`] |
+//! | `ak.wwise.ui.getSelectedFiles` | [`WwiseUiClient::get_selected_files`](crate::api::blocking_clients::WwiseUiClient::get_selected_files) | [`UiGetSelectedFilesResponse`] |
+//! | `ak.wwise.ui.getSelectedObjects` | [`WwiseUiClient::get_selected_objects`](crate::api::blocking_clients::WwiseUiClient::get_selected_objects) | [`UiGetSelectedObjectsOptions`], [`UiGetSelectedObjectsResponse`] |
+//! | `ak.wwise.ui.selectionChanged` | [`WwiseUiClient::subscribe_selection_changed`](crate::api::blocking_clients::WwiseUiClient::subscribe_selection_changed) | [`UiSelectionChangedPayload`], [`UiSelectionChangedOptions`] |
 
 mod bring_to_foreground;
 mod capture_screen;

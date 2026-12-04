@@ -3,17 +3,17 @@
 
 //! Typed bindings for the `ak.wwise.core.project` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProjectClient`](crate::api::clients::WwiseCoreProjectClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreProjectClient`](crate::api::blocking_clients::WwiseCoreProjectClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreProjectClient`](crate::api::clients::WwiseCoreProjectClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.project`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.project.loaded` | [`WwiseCoreProjectClient::subscribe_loaded`](crate::api::clients::WwiseCoreProjectClient::subscribe_loaded) | [`CoreProjectLoadedPayload`] |
-//! | `ak.wwise.core.project.postClosed` | [`WwiseCoreProjectClient::subscribe_post_closed`](crate::api::clients::WwiseCoreProjectClient::subscribe_post_closed) | [`CoreProjectPostClosedPayload`] |
-//! | `ak.wwise.core.project.preClosed` | [`WwiseCoreProjectClient::subscribe_pre_closed`](crate::api::clients::WwiseCoreProjectClient::subscribe_pre_closed) | [`CoreProjectPreClosedPayload`] |
-//! | `ak.wwise.core.project.save` | [`WwiseCoreProjectClient::save`](crate::api::clients::WwiseCoreProjectClient::save) | [`CoreProjectSaveArgs`] |
-//! | `ak.wwise.core.project.saved` | [`WwiseCoreProjectClient::subscribe_saved`](crate::api::clients::WwiseCoreProjectClient::subscribe_saved) | [`CoreProjectSavedPayload`] |
+//! | `ak.wwise.core.project.loaded` | [`WwiseCoreProjectClient::subscribe_loaded`](crate::api::blocking_clients::WwiseCoreProjectClient::subscribe_loaded) | [`CoreProjectLoadedPayload`] |
+//! | `ak.wwise.core.project.postClosed` | [`WwiseCoreProjectClient::subscribe_post_closed`](crate::api::blocking_clients::WwiseCoreProjectClient::subscribe_post_closed) | [`CoreProjectPostClosedPayload`] |
+//! | `ak.wwise.core.project.preClosed` | [`WwiseCoreProjectClient::subscribe_pre_closed`](crate::api::blocking_clients::WwiseCoreProjectClient::subscribe_pre_closed) | [`CoreProjectPreClosedPayload`] |
+//! | `ak.wwise.core.project.save` | [`WwiseCoreProjectClient::save`](crate::api::blocking_clients::WwiseCoreProjectClient::save) | [`CoreProjectSaveArgs`] |
+//! | `ak.wwise.core.project.saved` | [`WwiseCoreProjectClient::subscribe_saved`](crate::api::blocking_clients::WwiseCoreProjectClient::subscribe_saved) | [`CoreProjectSavedPayload`] |
 
 mod loaded;
 pub use loaded::CoreProjectLoadedPayload;

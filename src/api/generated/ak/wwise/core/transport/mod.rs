@@ -3,20 +3,20 @@
 
 //! Typed bindings for the `ak.wwise.core.transport` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreTransportClient`](crate::api::clients::WwiseCoreTransportClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseCoreTransportClient`](crate::api::blocking_clients::WwiseCoreTransportClient) (blocking [`crate::WaapiClient`]) and [`WwiseCoreTransportClient`](crate::api::clients::WwiseCoreTransportClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.core.transport`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.core.transport.create` | [`WwiseCoreTransportClient::create`](crate::api::clients::WwiseCoreTransportClient::create) | [`CoreTransportCreateArgs`], [`CoreTransportCreateResponse`] |
-//! | `ak.wwise.core.transport.destroy` | [`WwiseCoreTransportClient::destroy`](crate::api::clients::WwiseCoreTransportClient::destroy) | [`CoreTransportDestroyArgs`] |
-//! | `ak.wwise.core.transport.executeAction` | [`WwiseCoreTransportClient::execute_action`](crate::api::clients::WwiseCoreTransportClient::execute_action) | [`CoreTransportExecuteActionArgs`] |
-//! | `ak.wwise.core.transport.getList` | [`WwiseCoreTransportClient::get_list`](crate::api::clients::WwiseCoreTransportClient::get_list) | [`CoreTransportGetListResponse`] |
-//! | `ak.wwise.core.transport.getState` | [`WwiseCoreTransportClient::get_state`](crate::api::clients::WwiseCoreTransportClient::get_state) | [`CoreTransportGetStateArgs`], [`CoreTransportGetStateResponse`] |
-//! | `ak.wwise.core.transport.prepare` | [`WwiseCoreTransportClient::prepare`](crate::api::clients::WwiseCoreTransportClient::prepare) | [`CoreTransportPrepareArgs`] |
-//! | `ak.wwise.core.transport.stateChanged` | [`WwiseCoreTransportClient::subscribe_state_changed`](crate::api::clients::WwiseCoreTransportClient::subscribe_state_changed) | [`CoreTransportStateChangedPayload`], [`CoreTransportStateChangedOptions`] |
-//! | `ak.wwise.core.transport.useOriginals` | [`WwiseCoreTransportClient::use_originals`](crate::api::clients::WwiseCoreTransportClient::use_originals) | [`CoreTransportUseOriginalsArgs`] |
+//! | `ak.wwise.core.transport.create` | [`WwiseCoreTransportClient::create`](crate::api::blocking_clients::WwiseCoreTransportClient::create) | [`CoreTransportCreateArgs`], [`CoreTransportCreateResponse`] |
+//! | `ak.wwise.core.transport.destroy` | [`WwiseCoreTransportClient::destroy`](crate::api::blocking_clients::WwiseCoreTransportClient::destroy) | [`CoreTransportDestroyArgs`] |
+//! | `ak.wwise.core.transport.executeAction` | [`WwiseCoreTransportClient::execute_action`](crate::api::blocking_clients::WwiseCoreTransportClient::execute_action) | [`CoreTransportExecuteActionArgs`] |
+//! | `ak.wwise.core.transport.getList` | [`WwiseCoreTransportClient::get_list`](crate::api::blocking_clients::WwiseCoreTransportClient::get_list) | [`CoreTransportGetListResponse`] |
+//! | `ak.wwise.core.transport.getState` | [`WwiseCoreTransportClient::get_state`](crate::api::blocking_clients::WwiseCoreTransportClient::get_state) | [`CoreTransportGetStateArgs`], [`CoreTransportGetStateResponse`] |
+//! | `ak.wwise.core.transport.prepare` | [`WwiseCoreTransportClient::prepare`](crate::api::blocking_clients::WwiseCoreTransportClient::prepare) | [`CoreTransportPrepareArgs`] |
+//! | `ak.wwise.core.transport.stateChanged` | [`WwiseCoreTransportClient::subscribe_state_changed`](crate::api::blocking_clients::WwiseCoreTransportClient::subscribe_state_changed) | [`CoreTransportStateChangedPayload`], [`CoreTransportStateChangedOptions`] |
+//! | `ak.wwise.core.transport.useOriginals` | [`WwiseCoreTransportClient::use_originals`](crate::api::blocking_clients::WwiseCoreTransportClient::use_originals) | [`CoreTransportUseOriginalsArgs`] |
 
 mod create;
 pub use create::{CoreTransportCreateArgs, CoreTransportCreateResponse};

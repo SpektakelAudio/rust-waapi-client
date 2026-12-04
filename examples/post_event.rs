@@ -10,11 +10,10 @@
 use wwise_waapi::api::ak::soundengine::SoundenginePostEventArgs;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     let game_object = GameObjectRef::id(1122334);
 
@@ -29,13 +28,13 @@ async fn main() -> WaapiResult<()> {
     // ))
     // .game_object(game_object);
 
-    let response = client.soundengine().post_event(args).await?;
+    let response = client.soundengine().post_event(args)?;
 
     println!(
         "Posted the Event on game object {game_object:?}; playing ID = {}",
         response.playing_id
     );
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

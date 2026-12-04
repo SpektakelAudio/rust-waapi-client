@@ -9,11 +9,10 @@
 use wwise_waapi::api::ak::soundengine::SoundengineSetPositionArgs;
 use wwise_waapi::prelude::*;
 
-#[tokio::main]
-async fn main() -> WaapiResult<()> {
+fn main() -> WaapiResult<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect().await?;
+    let client = WaapiClient::connect()?;
 
     let args = SoundengineSetPositionArgs::new(
         GameObjectRef::id(1122334),
@@ -24,10 +23,10 @@ async fn main() -> WaapiResult<()> {
         ),
     );
 
-    client.soundengine().set_position(args).await?;
+    client.soundengine().set_position(args)?;
 
     println!("Set the position of game object 1122334 to (5, 10, 100).");
 
-    client.shutdown().await?;
+    client.shutdown()?;
     Ok(())
 }

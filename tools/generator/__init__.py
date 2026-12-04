@@ -5,6 +5,7 @@ from .client_emitter import (
     client_struct_name,
     emit_call_body,
     endpoint_call_shape,
+    gen_blocking_clients,
     gen_clients,
     use_path,
 )

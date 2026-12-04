@@ -6,22 +6,16 @@
 use log::{error, info};
 use wwise_waapi::{WaapiClient, WaapiFunction, json};
 
-#[tokio::main]
-async fn main() {
+fn main() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
-    let client = WaapiClient::connect()
-        .await
-        .expect("Failed to connect to WAAPI");
+    let client = WaapiClient::connect().expect("Failed to connect to WAAPI");
 
     // ========================================================================
     // Simple get info call with ak.wwise.core.getInfo
     // ========================================================================
     info!("Getting info:");
-    match client
-        .call(WaapiFunction::ak_wwise_core_getInfo, None, None)
-        .await
-    {
+    match client.call(WaapiFunction::ak_wwise_core_getInfo, None, None) {
         Ok(value) => info!("getinfo result: {value}"),
         Err(e) => error!("getInfo failed: {e}"),
     }
@@ -38,14 +32,11 @@ async fn main() {
         "return": ["id", "type", "name", "notes"]
     });
 
-    match client
-        .call(
-            WaapiFunction::ak_wwise_core_object_get,
-            Some(args),
-            Some(options),
-        )
-        .await
-    {
+    match client.call(
+        WaapiFunction::ak_wwise_core_object_get,
+        Some(args),
+        Some(options),
+    ) {
         Ok(value) => {
             if let Some(items) = value["return"].as_array() {
                 for obj in items {
@@ -64,5 +55,5 @@ async fn main() {
     }
     // ========================================================================
 
-    client.shutdown().await.unwrap();
+    client.shutdown().unwrap();
 }

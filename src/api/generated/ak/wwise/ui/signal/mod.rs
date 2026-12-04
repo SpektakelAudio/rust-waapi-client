@@ -3,15 +3,15 @@
 
 //! Typed bindings for the `ak.wwise.ui.signal` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseUiSignalClient`](crate::api::clients::WwiseUiSignalClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseUiSignalClient`](crate::api::blocking_clients::WwiseUiSignalClient) (blocking [`crate::WaapiClient`]) and [`WwiseUiSignalClient`](crate::api::clients::WwiseUiSignalClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.ui.signal`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.ui.signal.click` | [`WwiseUiSignalClient::subscribe_click`](crate::api::clients::WwiseUiSignalClient::subscribe_click) | [`UiSignalClickPayload`], [`UiSignalClickOptions`] |
-//! | `ak.wwise.ui.signal.emit` | [`WwiseUiSignalClient::emit`](crate::api::clients::WwiseUiSignalClient::emit) | [`UiSignalEmitArgs`] |
-//! | `ak.wwise.ui.signal.toggle` | [`WwiseUiSignalClient::subscribe_toggle`](crate::api::clients::WwiseUiSignalClient::subscribe_toggle) | [`UiSignalTogglePayload`], [`UiSignalToggleOptions`] |
+//! | `ak.wwise.ui.signal.click` | [`WwiseUiSignalClient::subscribe_click`](crate::api::blocking_clients::WwiseUiSignalClient::subscribe_click) | [`UiSignalClickPayload`], [`UiSignalClickOptions`] |
+//! | `ak.wwise.ui.signal.emit` | [`WwiseUiSignalClient::emit`](crate::api::blocking_clients::WwiseUiSignalClient::emit) | [`UiSignalEmitArgs`] |
+//! | `ak.wwise.ui.signal.toggle` | [`WwiseUiSignalClient::subscribe_toggle`](crate::api::blocking_clients::WwiseUiSignalClient::subscribe_toggle) | [`UiSignalTogglePayload`], [`UiSignalToggleOptions`] |
 
 mod click;
 pub use click::{UiSignalClickOptions, UiSignalClickPayload};

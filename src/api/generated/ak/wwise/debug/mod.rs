@@ -3,21 +3,21 @@
 
 //! Typed bindings for the `ak.wwise.debug` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseDebugClient`](crate::api::clients::WwiseDebugClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseDebugClient`](crate::api::blocking_clients::WwiseDebugClient) (blocking [`crate::WaapiClient`]) and [`WwiseDebugClient`](crate::api::clients::WwiseDebugClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.debug`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.debug.assertFailed` | [`WwiseDebugClient::subscribe_assert_failed`](crate::api::clients::WwiseDebugClient::subscribe_assert_failed) | [`DebugAssertFailedPayload`] |
-//! | `ak.wwise.debug.enableAsserts` | [`WwiseDebugClient::enable_asserts`](crate::api::clients::WwiseDebugClient::enable_asserts) | [`DebugEnableAssertsArgs`] |
-//! | `ak.wwise.debug.enableAutomationMode` | [`WwiseDebugClient::enable_automation_mode`](crate::api::clients::WwiseDebugClient::enable_automation_mode) | [`DebugEnableAutomationModeArgs`] |
-//! | `ak.wwise.debug.generateToneWAV` | [`WwiseDebugClient::generate_tone_wav`](crate::api::clients::WwiseDebugClient::generate_tone_wav) | [`DebugGenerateToneWavArgs`] |
-//! | `ak.wwise.debug.getWalTree` | [`WwiseDebugClient::get_wal_tree`](crate::api::clients::WwiseDebugClient::get_wal_tree) | [`DebugGetWalTreeResponse`] |
-//! | `ak.wwise.debug.restartWaapiServers` | [`WwiseDebugClient::restart_waapi_servers`](crate::api::clients::WwiseDebugClient::restart_waapi_servers) | `()` |
-//! | `ak.wwise.debug.testAssert` | [`WwiseDebugClient::test_assert`](crate::api::clients::WwiseDebugClient::test_assert) | `()` |
-//! | `ak.wwise.debug.testCrash` | [`WwiseDebugClient::test_crash`](crate::api::clients::WwiseDebugClient::test_crash) | `()` |
-//! | `ak.wwise.debug.validateCall` | [`WwiseDebugClient::validate_call`](crate::api::clients::WwiseDebugClient::validate_call) | [`DebugValidateCallArgs`] |
+//! | `ak.wwise.debug.assertFailed` | [`WwiseDebugClient::subscribe_assert_failed`](crate::api::blocking_clients::WwiseDebugClient::subscribe_assert_failed) | [`DebugAssertFailedPayload`] |
+//! | `ak.wwise.debug.enableAsserts` | [`WwiseDebugClient::enable_asserts`](crate::api::blocking_clients::WwiseDebugClient::enable_asserts) | [`DebugEnableAssertsArgs`] |
+//! | `ak.wwise.debug.enableAutomationMode` | [`WwiseDebugClient::enable_automation_mode`](crate::api::blocking_clients::WwiseDebugClient::enable_automation_mode) | [`DebugEnableAutomationModeArgs`] |
+//! | `ak.wwise.debug.generateToneWAV` | [`WwiseDebugClient::generate_tone_wav`](crate::api::blocking_clients::WwiseDebugClient::generate_tone_wav) | [`DebugGenerateToneWavArgs`] |
+//! | `ak.wwise.debug.getWalTree` | [`WwiseDebugClient::get_wal_tree`](crate::api::blocking_clients::WwiseDebugClient::get_wal_tree) | [`DebugGetWalTreeResponse`] |
+//! | `ak.wwise.debug.restartWaapiServers` | [`WwiseDebugClient::restart_waapi_servers`](crate::api::blocking_clients::WwiseDebugClient::restart_waapi_servers) | `()` |
+//! | `ak.wwise.debug.testAssert` | [`WwiseDebugClient::test_assert`](crate::api::blocking_clients::WwiseDebugClient::test_assert) | `()` |
+//! | `ak.wwise.debug.testCrash` | [`WwiseDebugClient::test_crash`](crate::api::blocking_clients::WwiseDebugClient::test_crash) | `()` |
+//! | `ak.wwise.debug.validateCall` | [`WwiseDebugClient::validate_call`](crate::api::blocking_clients::WwiseDebugClient::validate_call) | [`DebugValidateCallArgs`] |
 
 mod assert_failed;
 pub use assert_failed::DebugAssertFailedPayload;

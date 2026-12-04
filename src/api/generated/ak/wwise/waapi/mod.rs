@@ -3,15 +3,15 @@
 
 //! Typed bindings for the `ak.wwise.waapi` WAAPI namespace.
 //!
-//! Callable RPC and subscription methods for this namespace live on [`WwiseWaapiClient`](crate::api::clients::WwiseWaapiClient).
+//! Callable RPC and subscription methods for this namespace live on [`WwiseWaapiClient`](crate::api::blocking_clients::WwiseWaapiClient) (blocking [`crate::WaapiClient`]) and [`WwiseWaapiClient`](crate::api::clients::WwiseWaapiClient) (async [`crate::WaapiClientAsync`]).
 //!
 //! # Endpoints in `ak.wwise.waapi`
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
-//! | `ak.wwise.waapi.getFunctions` | [`WwiseWaapiClient::get_functions`](crate::api::clients::WwiseWaapiClient::get_functions) | [`WaapiGetFunctionsResponse`] |
-//! | `ak.wwise.waapi.getSchema` | [`WwiseWaapiClient::get_schema`](crate::api::clients::WwiseWaapiClient::get_schema) | [`WaapiGetSchemaArgs`], [`WaapiGetSchemaResponse`] |
-//! | `ak.wwise.waapi.getTopics` | [`WwiseWaapiClient::get_topics`](crate::api::clients::WwiseWaapiClient::get_topics) | [`WaapiGetTopicsResponse`] |
+//! | `ak.wwise.waapi.getFunctions` | [`WwiseWaapiClient::get_functions`](crate::api::blocking_clients::WwiseWaapiClient::get_functions) | [`WaapiGetFunctionsResponse`] |
+//! | `ak.wwise.waapi.getSchema` | [`WwiseWaapiClient::get_schema`](crate::api::blocking_clients::WwiseWaapiClient::get_schema) | [`WaapiGetSchemaArgs`], [`WaapiGetSchemaResponse`] |
+//! | `ak.wwise.waapi.getTopics` | [`WwiseWaapiClient::get_topics`](crate::api::blocking_clients::WwiseWaapiClient::get_topics) | [`WaapiGetTopicsResponse`] |
 
 mod get_functions;
 pub use get_functions::WaapiGetFunctionsResponse;
