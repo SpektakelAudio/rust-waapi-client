@@ -6,13 +6,14 @@
 //! Targets the Wwise 2025 hierarchy (`\Containers`). See `object_set_2024.rs`
 //! for the Wwise 2024 `\Actor-Mixer Hierarchy` variant.
 
+use log::{error, info};
 use wwise_waapi::api::ak::wwise::core::object::{
     CoreObjectSetArgs, CoreObjectSetItem, CoreObjectSetOptions,
 };
 use wwise_waapi::prelude::*;
 
 fn main() -> WaapiResult<()> {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     let client = WaapiClient::connect()?;
 
@@ -28,7 +29,7 @@ fn main() -> WaapiResult<()> {
     match client.object().set(set_args, options) {
         Ok(response) => {
             for obj in response.objects {
-                println!(
+                info!(
                     "Modified: id={:?}  name={:?}  children={}",
                     obj.id(),
                     obj.name(),
@@ -36,7 +37,7 @@ fn main() -> WaapiResult<()> {
                 );
             }
         }
-        Err(e) => eprintln!("Error: {e}"),
+        Err(e) => error!("Error: {e}"),
     }
 
     client.shutdown()?;

@@ -11,6 +11,7 @@
 //! The example modifies whatever object is currently selected in the Wwise
 //! authoring UI (sets its notes and Volume), so select something first.
 
+use log::{error, info};
 use wwise_waapi::api::ak::wwise::core::object::{
     CoreObjectGetArgs, CoreObjectGetOptions, CoreObjectSetArgs, CoreObjectSetItem,
     CoreObjectSetOptions,
@@ -19,7 +20,7 @@ use wwise_waapi::api::ak::wwise::ui::UiGetSelectedObjectsOptions;
 use wwise_waapi::prelude::*;
 
 fn main() -> WaapiResult<()> {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     let client = WaapiClient::connect()?;
 
@@ -36,7 +37,7 @@ fn main() -> WaapiResult<()> {
     let get = client.object().get(get_args, get_options)?;
 
     for obj in &get.objects {
-        println!(
+        info!(
             "get: {:?} ({:?}) has {:?} children",
             obj.name(),
             obj.id(),
@@ -54,7 +55,7 @@ fn main() -> WaapiResult<()> {
     let selected = client.ui().get_selected_objects(selected_options)?;
 
     if selected.objects.is_empty() {
-        println!("Nothing selected in Wwise - select an object and run again.");
+        info!("Nothing selected in Wwise - select an object and run again.");
         client.shutdown()?;
         return Ok(());
     }
@@ -62,7 +63,7 @@ fn main() -> WaapiResult<()> {
     let target = &selected.objects[0];
     let target_id = target.id().expect("requested id return field");
 
-    println!(
+    info!(
         "Selected: {:?} (type {:?})",
         target.name(),
         target.object_type()
@@ -83,7 +84,7 @@ fn main() -> WaapiResult<()> {
     match client.object().set(set_args, set_options) {
         Ok(response) => {
             for obj in &response.objects {
-                println!(
+                info!(
                     "set: {:?} ({:?}) @Volume is now {:?}",
                     obj.name(),
                     obj.id(),
@@ -91,7 +92,7 @@ fn main() -> WaapiResult<()> {
                 );
             }
         }
-        Err(e) => eprintln!("object.set failed (does this object have a Volume?): {e}"),
+        Err(e) => error!("object.set failed (does this object have a Volume?): {e}"),
     }
 
     client.shutdown()?;

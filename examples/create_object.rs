@@ -7,6 +7,7 @@
 //! Requires Wwise running with WAAPI enabled on 127.0.0.1:8080.
 //! Run with: cargo run --example create_object
 
+use log::info;
 use wwise_waapi::api::ak::wwise::core::object::CoreObjectCreateArgs;
 use wwise_waapi::prelude::*;
 
@@ -29,9 +30,9 @@ fn main() -> WaapiResult<()> {
 
     let response = client.object().create(args)?;
 
-    println!("Created: {:?} ({:?})", response.name(), response.id());
+    info!("Created: {:?} ({:?})", response.name(), response.id());
     for child in &response.children {
-        println!("  child: {:?} ({:?})", child.name(), child.id());
+        info!("  child: {:?} ({:?})", child.name(), child.id());
     }
 
     client.shutdown()?;

@@ -7,6 +7,7 @@
 //! Requires Wwise running with WAAPI enabled on 127.0.0.1:8080.
 //! Run with: cargo run --example post_event
 
+use log::info;
 use wwise_waapi::api::ak::soundengine::SoundenginePostEventArgs;
 use wwise_waapi::prelude::*;
 
@@ -30,7 +31,7 @@ fn main() -> WaapiResult<()> {
 
     let response = client.soundengine().post_event(args)?;
 
-    println!(
+    info!(
         "Posted the Event on game object {game_object:?}; playing ID = {}",
         response.playing_id
     );

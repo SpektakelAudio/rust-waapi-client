@@ -4,6 +4,7 @@
 //! named `Play_TestSound` in the current project.
 //! Run with: cargo run --example register_and_post_event
 
+use log::info;
 use wwise_waapi::api::ak::soundengine::{
     SoundenginePostEventArgs, SoundengineRegisterGameObjArgs, SoundengineSetDefaultListenersArgs,
     SoundengineSetPositionArgs, SoundengineUnregisterGameObjArgs,
@@ -50,8 +51,8 @@ fn main() -> WaapiResult<()> {
         SoundenginePostEventArgs::new(EventRef::name(EVENT_NAME)).game_object(emitter);
     let response = se.post_event(post_event_args)?;
 
-    println!("Posted {EVENT_NAME} on game object {EMITTER_ID}");
-    println!("Playing ID: {:?}", response.playing_id);
+    info!("Posted {EVENT_NAME} on game object {EMITTER_ID}");
+    info!("Playing ID: {:?}", response.playing_id);
 
     // Clean up.
     let unregister_emitter_args = SoundengineUnregisterGameObjArgs::new(emitter);

@@ -7,13 +7,14 @@
 //! Requires Wwise running with WAAPI enabled on 127.0.0.1:8080.
 //! Run with: cargo run --example object_set_2024
 
+use log::{error, info};
 use wwise_waapi::api::ak::wwise::core::object::{
     CoreObjectSetArgs, CoreObjectSetItem, CoreObjectSetOptions,
 };
 use wwise_waapi::prelude::*;
 
 fn main() -> WaapiResult<()> {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     let client = WaapiClient::connect()?;
 
@@ -31,7 +32,7 @@ fn main() -> WaapiResult<()> {
     match client.object().set(set_args, options) {
         Ok(response) => {
             for obj in response.objects {
-                println!(
+                info!(
                     "Modified: id={:?}  name={:?}  children={}",
                     obj.id(),
                     obj.name(),
@@ -39,7 +40,7 @@ fn main() -> WaapiResult<()> {
                 );
             }
         }
-        Err(e) => eprintln!("Error: {e}"),
+        Err(e) => error!("Error: {e}"),
     }
 
     client.shutdown()?;

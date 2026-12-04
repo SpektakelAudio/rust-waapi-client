@@ -6,6 +6,7 @@
 //! Requires Wwise running with WAAPI enabled on 127.0.0.1:8080.
 //! Run with: cargo run --example set_position
 
+use log::info;
 use wwise_waapi::api::ak::soundengine::SoundengineSetPositionArgs;
 use wwise_waapi::prelude::*;
 
@@ -25,7 +26,7 @@ fn main() -> WaapiResult<()> {
 
     client.soundengine().set_position(args)?;
 
-    println!("Set the position of game object 1122334 to (5, 10, 100).");
+    info!("Set the position of game object 1122334 to (5, 10, 100).");
 
     client.shutdown()?;
     Ok(())

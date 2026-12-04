@@ -29,14 +29,14 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-wwise-waapi = "0.2.0"
+wwise-waapi = "0.2.1"
 ```
 
 `wwise-waapi` is **blocking by default**: `WaapiClient` owns an internal multi-threaded `tokio` runtime, so you don't need `#[tokio::main]` or `.await` for the common case. If you want the asynchronous client instead (e.g. to drive concurrent calls on one connection or interleave with your own `tokio` runtime), use `WaapiClientAsync` — add `tokio` only then:
 
 ```toml
 [dependencies]
-wwise-waapi = "0.2.0"
+wwise-waapi = "0.2.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] } # or features = ["full"]
 ```
 

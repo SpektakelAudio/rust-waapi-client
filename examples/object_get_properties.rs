@@ -8,6 +8,7 @@
 //! Sound object in the current project.
 //! Run with: cargo run --example object_get_properties
 
+use log::info;
 use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGetOptions};
 use wwise_waapi::prelude::*;
 
@@ -29,7 +30,7 @@ fn main() -> WaapiResult<()> {
     let response = client.object().get(args, options)?;
 
     for obj in &response.objects {
-        println!(
+        info!(
             "{:?}: Volume = {:?}, OutputBus = {:?}",
             obj.name(),
             obj.property_f64(Property::Volume),

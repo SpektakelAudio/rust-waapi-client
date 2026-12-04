@@ -6,6 +6,7 @@
 //! Requires Wwise running with WAAPI enabled on 127.0.0.1:8080.
 //! Run with: cargo run --example query_project
 
+use log::info;
 use wwise_waapi::api::ak::wwise::core::object::{CoreObjectGetArgs, CoreObjectGetOptions};
 use wwise_waapi::prelude::*;
 
@@ -27,9 +28,9 @@ fn main() -> WaapiResult<()> {
     let response = client.object().get(args, options)?;
 
     for project in &response.objects {
-        println!("Project: {:?}", project.name());
-        println!("File:    {:?}", project.file_path);
-        println!("Dirty:   {:?}", project.workunit_is_dirty);
+        info!("Project: {:?}", project.name());
+        info!("File:    {:?}", project.file_path);
+        info!("Dirty:   {:?}", project.workunit_is_dirty);
     }
 
     client.shutdown()?;

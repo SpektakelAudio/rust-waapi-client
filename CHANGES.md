@@ -2,6 +2,23 @@
 
 All notable changes to `wwise-waapi` are documented in this file.
 
+## [0.2.1] - 2026-12-04
+
+Example and tooling polish. No API surface changes.
+
+### Added
+- **`scripts/bump-version.sh`** to bump the crate version (`major`/`minor`/
+  `patch`), update `Cargo.toml` and both `README.md` install snippets, and tag
+  the release with a bare version number (e.g. `0.2.1`).
+
+### Changed
+- **Examples use the logger consistently**: all 14 examples now emit output via
+  `log`/`env_logger` (`info!` / `error!`) instead of a mix of `println!` /
+  `eprintln!`, and all use an `info` default filter level.
+- **Examples and README/doc snippets separate args and options onto their own
+  lines** before the call, so the `args`, `options`, and the call itself are
+  visually distinct.
+
 ## [0.2.0] - 2026-12-04
 
 Blocking-by-default client, with the async engine still available as an opt-in
