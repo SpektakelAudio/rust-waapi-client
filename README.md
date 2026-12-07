@@ -5,7 +5,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Typed, blocking-by-default (with async opt-in) and compile-time checked Rust client for the Wwise Authoring API (WAAPI).
-- **API Documentation (Rustdoc):** https://spektakelaudio.github.io/rust-waapi-client/wwise_waapi/
 - **Wwise WAAPI Reference:** https://www.audiokinetic.com/en/public-library/2025.1.4_9062/?source=SDK&id=waapi.html
 
 ## Why `wwise-waapi`?
