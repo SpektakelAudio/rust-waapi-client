@@ -96,7 +96,7 @@ python tools/generate_typed_api.py
 ```
 
 **Output:**
-Overwrites `src/api/generated/` with typed argument, option, response, and topic payload structs for all discovered endpoints (currently 180 functions and 35 topics), the `ObjectType` (`object_types.rs`) and `Property` (`properties.rs`) enums (generated from the union of all `Definitions/WObjects.xml` files), shared primitives (`primitives.rs`), and chained namespace clients (`clients.rs`), and prints a summary of any schema fields that fell back to `serde_json::Value`.
+Overwrites `src/api/generated/` with typed argument, option, response, and topic payload structs for all discovered endpoints (currently 191 functions and 35 topics), the `ObjectType` (`object_types.rs`) and `Property` (`properties.rs`) enums (generated from the union of all `Definitions/WObjects.xml` files), shared primitives (`primitives.rs`), and chained namespace clients (`clients.rs`), and prints a summary of any schema fields that fell back to `serde_json::Value`.
 
 ## Workflow
 

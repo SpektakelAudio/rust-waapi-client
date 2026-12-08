@@ -1,7 +1,7 @@
 //! Rust client library for the Wwise Authoring API (WAAPI) over WAMP/WebSocket.
 //!
 //! `wwise-waapi` provides a compile-time typed, schema-driven Rust API for
-//! Audiokinetic Wwise's Authoring API (supporting Wwise 2024 and Wwise 2025+
+//! Audiokinetic Wwise's Authoring API (supporting Wwise 2024, 2025 and 2026
 //! via multi-version union generation), along with a raw JSON escape hatch.
 //!
 //! # Installation
@@ -123,7 +123,7 @@
 //!
 //! # WAAPI API Namespaces
 //!
-//! All 180 WAAPI functions and 35 subscription topics are organized by their WAAPI URI hierarchy
+//! All 191 WAAPI functions and 35 subscription topics are organized by their WAAPI URI hierarchy
 //! under [`api::ak`] (request/response/payload types), [`api::blocking_clients`] (synchronous client methods on [`WaapiClient`]),
 //! and [`api::clients`] (asynchronous client methods on [`WaapiClientAsync`]).
 //! Click any namespace below to view its full URI table, client methods, and types:

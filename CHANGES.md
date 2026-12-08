@@ -5,7 +5,7 @@ All notable changes to `wwise-waapi` are documented in this file.
 ## [0.3.0]
 
 Seal the public variants of reference/query/value enums so construction is
-forced through their named constructor functions.
+forced through their named constructor functions. Mainly adding support for Wwise 2026.
 
 ### Added
 - **`ObjectRef::as_str()`** and **`PlatformRef::as_str()`**: return the

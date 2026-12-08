@@ -12,8 +12,8 @@ Typed, blocking-by-default (with async opt-in) and compile-time checked Rust cli
 Previously I personally mostly wrote WAAPI Wwise automation and tooling in Python using raw JSON dictionaries. This creates problems where a misspelled URI, wrong arguments, invalid property names, or Wwise version rename only fails at runtime. Further more one has to refer to the schema constantly and run it to make sure things work. 
 `wwise-waapi` brings **compile-time verification** and **native performance** to Wwise tooling and companion apps:
 
-- **Compile-Time Checked & Type-Safe:** All 180 WAAPI functions, 35 subscription topics, 77 Wwise `ObjectType` variants, and 493 `Property` accessors are generated directly from Wwise's schemas and `WObjects.xml`. Invalid arguments, missing required fields, or mistyped property and object names are caught by the Rust compiler before your tool ever runs.
-- **Multi-Version Wwise 2024 & 2025+ Support:** Generated from the union of Wwise 2024 and 2025+ schemas so a single typed API works seamlessly across Wwise versions (including 2025 hierarchy and `ActorMixer` -> `PropertyContainer` renames).
+- **Compile-Time Checked & Type-Safe:** All 191 WAAPI functions, 35 subscription topics, 88 Wwise `ObjectType` variants, and 504 `Property` accessors are generated directly from Wwise's schemas and `WObjects.xml`. Invalid arguments, missing required fields, or mistyped property and object names are caught by the Rust compiler before your tool ever runs.
+- **Multi-Version Wwise 2024, 2025 & 2026 Support:** Generated from the union of the Wwise **2024.1.7**, **2025.1.12** and **2026.1.5** schemas so a single typed API works seamlessly across Wwise versions (including 2025 hierarchy and `ActorMixer` -> `PropertyContainer` renames). Tested against all three versions.
 - **Significantly Faster than Python (`waapi-client`):** Built on a lightweight, low-latency WAMP v2 transport with single-pass `serde` serialization and async request pipelining - delivering **~3x faster per-call roundtrips** (`1.99 ms` vs `5.88 ms` on a 186-object `object.get` query) and **~8.5x faster end-to-end CLI execution** (`9.2 ms` vs `77.4 ms` from process start to exit).
 
 ## Installation
@@ -235,20 +235,20 @@ println!("{}", wwise_waapi::serde_json::to_string_pretty(&response)?);
 
 ## API Overview
 
-All **180 WAAPI functions** and **35 subscription topics** across the union of Wwise 2024 and Wwise 2025+ schemas are generated into typed structs, chained call methods, and typed `subscribe_*` methods under `wwise_waapi::api::ak`:
+All **191 WAAPI functions** and **35 subscription topics** across the union of the Wwise 2024.1.7, 2025.1.12 and 2026.1.5 schemas are generated into typed structs, chained call methods, and typed `subscribe_*` methods under `wwise_waapi::api::ak`:
 
 - **Chained Namespace API:** Mirrors WAAPI URI dot-notation (`ak.wwise.core.object.get` -> `client.wwise().core().object().get(...)`, with shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`).
 - **Ergonomic Types & Builders:** Each endpoint module exports canonical `<Base>{Args,Options,Response,Payload}` types (`CoreObjectGetArgs`, `CoreObjectGetOptions`, `CoreObjectGetResponse`, `CoreObjectCreatedPayload`). Domain reference and query types (`ObjectRef::path/id/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`) use explicit named constructors matching the WAAPI specification.
 - **Strongly-Typed Wwise Schema Enums:**
   - `ObjectType` — All Wwise object types from `WObjects.xml` (`ObjectType::Sound`, `ObjectType::PropertyContainer` / `ObjectType::ActorMixer`, `ObjectType::Event`, etc.).
-  - `Property` — All 460+ Wwise object properties, references, and object lists (`Property::Volume`, `Property::Pitch`, `Property::OutputBus`, etc.).
+  - `Property` — All 500+ Wwise object properties, references, and object lists (`Property::Volume`, `Property::Pitch`, `Property::OutputBus`, etc.).
   - `ObjectReturnField` — Typed return-field selectors (`Id`, `Name`, `Type`, `Path`, `ObjectReturnField::Property(Property::Volume)`, etc.).
-- **Multi-Version Union (Wwise 2024 + 2025+):** A single unified API supports both Wwise 2024 and Wwise 2025+ (keeping renamed variants like `ObjectType::ActorMixer` and `ObjectType::PropertyContainer` as aliases sharing `class_id()` `524304`).
+- **Multi-Version Union (Wwise 2024 + 2025 + 2026):** A single unified API supports Wwise 2024, 2025 and 2026 (keeping renamed variants like `ObjectType::ActorMixer` and `ObjectType::PropertyContainer` as aliases sharing `class_id()` `524304`).
 - **Raw URI Constants & Escape Hatch:** Every URI is also available as a `WaapiFunction` / `WaapiTopic` enum variant and as a `&str` constant under `wwise_waapi::waapi_function_api::ak` and `wwise_waapi::waapi_topics_api::ak`.
 
 ### Intentionally Dynamic Payloads (`serde_json::Value`)
 
-All **180 WAAPI functions** and **35 subscription topics** have generated typed `Args`, `Options`, `Response`, and `Payload` wrappers and chained client methods (`0` endpoints are excluded). Within **10 endpoints**, specific payload fields are intentionally kept as `serde_json::Value` because Wwise's schema defines them as arbitrary, user-defined, or opaque JSON documents:
+All **191 WAAPI functions** and **35 subscription topics** have generated typed `Args`, `Options`, `Response`, and `Payload` wrappers and chained client methods (`0` endpoints are excluded). Within **10 endpoints**, specific payload fields are intentionally kept as `serde_json::Value` because Wwise's schema defines them as arbitrary, user-defined, or opaque JSON documents:
 
 - **Lua script execution** (`ak.wwise.core.executeLuaScript`, `ak.wwise.ui.cli.executeLuaScript`) — `result` returns whatever arbitrary value or table a user Lua script produces.
 - **Schema & call introspection** (`ak.wwise.waapi.getSchema`, `ak.wwise.debug.validateCall`, `ak.wwise.debug.getWalTree`) — raw JSON Schema documents, arbitrary call validation payloads, and internal Authoring Layer debug trees with no fixed schema properties.
@@ -271,9 +271,9 @@ Run any example in [`examples/`](examples/) with `cargo run --example <name>` (r
 | `cargo run --example query_project` | Query the project root with WAQL (`CoreObjectGetArgs::waql`) and print its name, file path, and dirty state. |
 | `cargo run --example object_get_properties` | Query all `Sound` objects with WAQL and read their `@Volume` property and `@OutputBus` reference. |
 | `cargo run --example create_object` | Create a `RandomSequenceContainer` with two `ChildObject` `Sound` children under `\Containers\Default Work Unit` (`ak.wwise.core.object.create`). |
-| `cargo run --example object_set` | Rename an object and set `@Volume` under `\Containers\Default Work Unit` (`ak.wwise.core.object.set`, Wwise 2025+). |
+| `cargo run --example object_set` | Rename an object and set `@Volume` under `\Containers\Default Work Unit` (`ak.wwise.core.object.set`, Wwise 2025/2026). |
 | `cargo run --example object_set_2024` | Wwise 2024 variant of `object_set` using `\Actor-Mixer Hierarchy\Default Work Unit`. |
-| `cargo run --example object_get_set` | Query `\Containers\Default Work Unit`, inspect the selected object in the Wwise UI, and update its notes and `@Volume` (Wwise 2025+). |
+| `cargo run --example object_get_set` | Query `\Containers\Default Work Unit`, inspect the selected object in the Wwise UI, and update its notes and `@Volume` (Wwise 2025/2026). |
 | `cargo run --example object_get_set_2024` | Wwise 2024 variant of `object_get_set` using `\Actor-Mixer Hierarchy\Default Work Unit`. |
 | `cargo run --example post_event` | Post an Event to the SoundEngine by name, Short ID, or GUID (`SoundEngineObjectRef::name/short_id/guid`). |
 | `cargo run --example set_position` | Set a game object's 3D position and orientation vectors (`SoundengineSetPositionArgs`, `Position::with_orientations`, `Vector3`). |
