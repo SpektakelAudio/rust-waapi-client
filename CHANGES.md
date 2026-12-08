@@ -2,7 +2,7 @@
 
 All notable changes to `wwise-waapi` are documented in this file.
 
-## [0.2.2] - 2026-12-06
+## [0.3.0]
 
 Seal the public variants of reference/query/value enums so construction is
 forced through their named constructor functions.
@@ -52,8 +52,17 @@ forced through their named constructor functions.
   `ObjectReturnOptions::from_return_fields([...])` (or `.basic()` for the
   `[Id, Name, Type, Path]` preset), with `platform(...)` / `language(...)` as the
   remaining chainable builders.
+- **Made the internal typed plumbing crate-private**: `call_typed`,
+  `call_typed_void`, and `subscribe_payload` on both `WaapiClient` and
+  `WaapiClientAsync` are now `pub(crate)` instead of `pub`. They were exposed as
+  implementation details used by the generated namespace clients; users should
+  call the namespace methods (`client.wwise().core().object().get(...)`,
+  `client.wwise().core().object().subscribe_created(...)`, etc.) or the raw
+  `call`/`call_raw`/`subscribe`/`subscribe_raw` escape hatches. `subscribe_typed`
+  remains public (it is a user-facing convenience, not used by the generated
+  code).
 
-## [0.2.1] - 2026-12-04
+## [0.2.1]
 
 Example and tooling polish. No API surface changes.
 
@@ -70,7 +79,7 @@ Example and tooling polish. No API surface changes.
   lines** before the call, so the `args`, `options`, and the call itself are
   visually distinct.
 
-## [0.2.0] - 2026-12-04
+## [0.2.0]
 
 Blocking-by-default client, with the async engine still available as an opt-in
 `WaapiClientAsync`. This is the headline change: the crate now works from plain
@@ -109,7 +118,7 @@ synchronous `fn main()` code without any user-side tokio setup.
 - `ak.wwise.locked` errors (string `reasons`) no longer fail to deserialize
   into `WaapiErrorDetails`; the whole `details` payload is now preserved.
 
-## [0.1.1] - 2026-11-27
+## [0.1.1]
 
 The first feature-complete release of the crate (renamed from `waapi-client` to
 `wwise-waapi`): a fully typed, schema-driven client covering every WAAPI
@@ -161,6 +170,6 @@ endpoint.
   `"return"` key) now deserialize correctly.
 - `ak.wwise.core.object.create` response `children` recursion typed correctly.
 
-## [0.1.0] - 2026-10-16
+## [0.1.0]
 
 Initial release: a minimal typed WAAPI client over WAMP/WebSocket.

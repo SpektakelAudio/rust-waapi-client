@@ -546,7 +546,7 @@ impl WaapiClientAsync {
     /// Serializes typed args/options directly into the outgoing WAMP frame and
     /// deserializes the response directly from the incoming JSON payload without
     /// intermediate `serde_json::Value` allocations.
-    pub async fn call_typed<Args, Options, Response>(
+    pub(crate) async fn call_typed<Args, Options, Response>(
         &self,
         uri: WaapiFunction,
         args: Option<Args>,
@@ -572,7 +572,7 @@ impl WaapiClientAsync {
     /// Type-safe WAAPI call that discards the response.
     ///
     /// Use for endpoints that return no useful data.
-    pub async fn call_typed_void<Args, Options>(
+    pub(crate) async fn call_typed_void<Args, Options>(
         &self,
         uri: WaapiFunction,
         args: Option<Args>,
@@ -653,7 +653,7 @@ impl WaapiClientAsync {
     /// deserialized directly from the raw JSON payload into `Payload` without an
     /// intermediate `serde_json::Value` tree. Events whose payload fails to
     /// deserialize are logged and skipped rather than propagated.
-    pub async fn subscribe_payload<Options, Payload>(
+    pub(crate) async fn subscribe_payload<Options, Payload>(
         &self,
         topic: WaapiTopic,
         options: Option<Options>,

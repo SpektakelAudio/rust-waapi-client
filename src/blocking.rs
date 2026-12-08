@@ -83,7 +83,7 @@ impl WaapiClient {
     }
 
     /// Type-safe WAAPI call.
-    pub fn call_typed<Args, Options, Response>(
+    pub(crate) fn call_typed<Args, Options, Response>(
         &self,
         uri: WaapiFunction,
         args: Option<Args>,
@@ -99,7 +99,7 @@ impl WaapiClient {
     }
 
     /// Type-safe WAAPI call that discards the response.
-    pub fn call_typed_void<Args, Options>(
+    pub(crate) fn call_typed_void<Args, Options>(
         &self,
         uri: WaapiFunction,
         args: Option<Args>,
@@ -153,7 +153,7 @@ impl WaapiClient {
     }
 
     /// Type-safe WAAPI subscription that deserializes each event into a typed payload.
-    pub fn subscribe_payload<Options, Payload>(
+    pub(crate) fn subscribe_payload<Options, Payload>(
         &self,
         topic: WaapiTopic,
         options: Option<Options>,
