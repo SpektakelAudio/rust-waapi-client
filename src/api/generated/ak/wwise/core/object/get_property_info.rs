@@ -21,25 +21,22 @@ pub struct CoreObjectGetPropertyInfoArgs {
 }
 
 impl CoreObjectGetPropertyInfoArgs {
-    /// Creates a new [`CoreObjectGetPropertyInfoArgs`] with the required fields.
-    pub fn new(property: Property) -> Self {
+    /// Creates a new [`CoreObjectGetPropertyInfoArgs`] with `object` set.
+    pub fn object(object: ObjectRef, property: Property) -> Self {
         Self {
-            property,
             class_id: None,
-            object: None,
+            object: Some(object),
+            property,
         }
     }
 
-    /// The ID (class ID) of the object to retrieve the property from.
-    pub fn class_id(mut self, class_id: u32) -> Self {
-        self.class_id = Some(class_id);
-        self
-    }
-
-    /// The ID (GUID), name, or path of the object to watch.
-    pub fn object(mut self, object: ObjectRef) -> Self {
-        self.object = Some(object);
-        self
+    /// Creates a new [`CoreObjectGetPropertyInfoArgs`] with `classId` set.
+    pub fn class_id(class_id: u32, property: Property) -> Self {
+        Self {
+            class_id: Some(class_id),
+            object: None,
+            property,
+        }
     }
 }
 

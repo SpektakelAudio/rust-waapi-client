@@ -10,9 +10,10 @@ use crate::api::generated::ObjectType;
 
 /// Identifies an existing Wwise object.
 #[derive(Debug, Clone)]
+#[non_exhaustive]
 pub enum ObjectRef {
-    /// A GUID, e.g. `"{FF59687C-48CF-4385-B1C5-CE84B0A63880}"`.
-    Guid(String),
+    /// An object ID (GUID), e.g. `"{FF59687C-48CF-4385-B1C5-CE84B0A63880}"`.
+    Id(String),
     /// A backslash-separated hierarchy path.
     Path(String),
     /// A unique qualified object name.
@@ -20,9 +21,9 @@ pub enum ObjectRef {
 }
 
 impl ObjectRef {
-    /// Creates an [`ObjectRef::Guid`] from a GUID string.
-    pub fn guid(s: impl Into<String>) -> Self {
-        ObjectRef::Guid(s.into())
+    /// Creates an [`ObjectRef::Id`] from an object ID (GUID) string.
+    pub fn id(s: impl Into<String>) -> Self {
+        ObjectRef::Id(s.into())
     }
     /// Creates an [`ObjectRef::Path`] from a backslash-separated hierarchy path.
     ///
@@ -40,9 +41,16 @@ impl ObjectRef {
         ObjectRef::Name(s.into())
     }
 
+    /// Returns the underlying string (ID, path, or name).
+    pub fn as_str(&self) -> &str {
+        match self {
+            ObjectRef::Id(s) | ObjectRef::Path(s) | ObjectRef::Name(s) => s,
+        }
+    }
+
     fn from_wire(s: String) -> Self {
         if s.starts_with('{') && s.ends_with('}') {
-            ObjectRef::Guid(s)
+            ObjectRef::Id(s)
         } else if s.starts_with('\\') {
             ObjectRef::Path(s)
         } else {
@@ -53,10 +61,7 @@ impl ObjectRef {
 
 impl Serialize for ObjectRef {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let s = match self {
-            ObjectRef::Guid(s) | ObjectRef::Path(s) | ObjectRef::Name(s) => s,
-        };
-        serializer.serialize_str(s)
+        serializer.serialize_str(self.as_str())
     }
 }
 
@@ -86,6 +91,7 @@ impl<'de> Deserialize<'de> for ObjectRef {
 
 /// Identifies a Wwise platform for platform-specific property overrides.
 #[derive(Debug, Clone)]
+#[non_exhaustive]
 pub enum PlatformRef {
     /// Platform GUID (`{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}`).
     Guid(String),
@@ -103,6 +109,13 @@ impl PlatformRef {
         PlatformRef::Name(s.into())
     }
 
+    /// Returns the underlying string (GUID or name).
+    pub fn as_str(&self) -> &str {
+        match self {
+            PlatformRef::Guid(s) | PlatformRef::Name(s) => s,
+        }
+    }
+
     fn from_wire(s: String) -> Self {
         if s.starts_with('{') && s.ends_with('}') {
             PlatformRef::Guid(s)
@@ -114,10 +127,7 @@ impl PlatformRef {
 
 impl Serialize for PlatformRef {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let s = match self {
-            PlatformRef::Guid(s) | PlatformRef::Name(s) => s,
-        };
-        serializer.serialize_str(s)
+        serializer.serialize_str(self.as_str())
     }
 }
 
@@ -513,6 +523,7 @@ impl ChildObject {
 
 /// The value of a Wwise property or reference, set via an `@`-prefixed field.
 #[derive(Debug, Clone)]
+#[non_exhaustive]
 pub enum PropertyValue {
     /// A numeric property (WAAPI accepts both float and integer).
     Number(f64),

@@ -93,7 +93,7 @@ async fn object_events_subscription_sequence() {
         .object()
         .create(
             CoreObjectCreateArgs::new(
-                ObjectRef::guid(mixer_id.as_str()),
+                ObjectRef::id(mixer_id.as_str()),
                 ObjectType::Sound,
                 SUB_INITIAL_NAME.to_string(),
             )
@@ -127,7 +127,7 @@ async fn object_events_subscription_sequence() {
         .object()
         .set(
             CoreObjectSetArgs::new(vec![
-                CoreObjectSetItem::new(ObjectRef::guid(sound_id.as_str()))
+                CoreObjectSetItem::new(ObjectRef::id(sound_id.as_str()))
                     .name(SUB_RENAMED_NAME)
                     .property(Property::Volume, -9.0),
             ]),
@@ -152,9 +152,7 @@ async fn object_events_subscription_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            sound_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(sound_id.as_str())))
         .await
         .expect("Failed to delete test Sound");
 
@@ -185,9 +183,7 @@ async fn object_events_subscription_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            mixer_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(mixer_id.as_str())))
         .await
         .expect("Failed to delete parent ActorMixer for subscription sequence");
 

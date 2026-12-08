@@ -17,7 +17,7 @@ fn main() -> WaapiResult<()> {
 
     // The WAQL query `"\""` (a string containing a single backslash) selects the
     // project root itself, rather than any object inside it.
-    let args = CoreObjectGetArgs::from_waql(r#""\""#);
+    let args = CoreObjectGetArgs::waql(r#""\""#);
 
     let options = CoreObjectGetOptions::new().return_fields([
         ObjectReturnField::Name,

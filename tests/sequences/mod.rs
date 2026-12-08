@@ -33,7 +33,7 @@ pub async fn master_audio_bus(client: &mut WaapiClientAsync) -> (String, String)
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::path(
+            CoreObjectGetArgs::from(ObjectQuery::path(
                 r"\Master-Mixer Hierarchy\Default Work Unit",
             ))
             .transform(vec![Transform::Select {

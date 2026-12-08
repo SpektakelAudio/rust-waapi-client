@@ -2,6 +2,47 @@
 
 All notable changes to `wwise-waapi` are documented in this file.
 
+## [0.2.2] - 2026-12-06
+
+Seal the public variants of reference/query/value enums so construction is
+forced through their named constructor functions.
+
+### Added
+- **`ObjectRef::as_str()`** and **`PlatformRef::as_str()`**: return the
+  underlying string value of a reference without exposing its variants.
+
+### Changed
+- **Sealed the variants of 7 reference/query/value enums** with
+  `#[non_exhaustive]`: `ObjectQuery`, `ObjectRef`, `PlatformRef`, `PropertyValue`
+  (hand-written) and `SoundEngineObjectRef`, `GameObjectRef`, `LanguageRef`
+  (generated). Their variants can no longer be constructed or matched
+  externally, so callers must use the named constructors (`ObjectQuery::path(...)`,
+  `ObjectRef::id(...)`, `GameObjectRef::id(...)`, etc.). The generator now emits
+  `#[non_exhaustive]` for these types, so the seal survives regeneration.
+- **Renamed `ObjectRef::Guid` -> `Id`** and the `ObjectRef::guid()` constructor
+  -> `ObjectRef::id()`, matching the `Id` naming used elsewhere for object IDs.
+- **Collapsed `GameObjectRef` to a single `id()` constructor**: removed the
+  redundant `new()` and `game_object()` constructors, which all produced the
+  same `GameObjectRef::Id(u64)` value. Callers now use `GameObjectRef::id(...)`.
+- **Collapsed `CoreObjectGetArgs` to one constructor per query source**: removed
+  the redundant `new()`/`from()` pair and `from_waql()`/`waql()` pair. The
+  mutually-exclusive query source is now set exactly once via a constructor -
+  `CoreObjectGetArgs::waql(...)` (WAQL string) or `CoreObjectGetArgs::from(...)`
+  (structured `ObjectQuery`) - with `transform(...)` as the only chainable
+  builder. This makes overwriting the source (e.g.
+  `new(s).from(u).waql(...)`) impossible.
+- **Turned mutually-exclusive `oneOf` argument groups into per-option
+  constructors**: `SoundengineSeekOnEventArgs` (`position` XOR `percent`),
+  `CoreObjectGetPropertyAndReferenceNamesArgs` (`object` XOR `classId`), and
+  `CoreObjectGetPropertyInfoArgs` (`object` XOR `classId`) previously exposed
+  `new()` plus chainable builders that let callers set both alternatives at once.
+  They now expose one constructor per alternative (e.g.
+  `SoundengineSeekOnEventArgs::position(...)` / `::percent(...)`,
+  `CoreObjectGetPropertyInfoArgs::object(...)` / `::class_id(...)`), each taking
+  the fields required by that alternative. The generator detects top-level
+  `oneOf` argument schemas and emits these constructors, so the fix survives
+  regeneration.
+
 ## [0.2.1] - 2026-12-04
 
 Example and tooling polish. No API surface changes.

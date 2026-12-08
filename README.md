@@ -60,8 +60,8 @@ fn main() -> WaapiResult<()> {
     let info = client.core().get_info()?;
     println!("Connected to {} ({})", info.display_name, info.version.display_name);
 
-    // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::from_waql
-    let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+    // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::waql
+    let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
     let get_options = CoreObjectGetOptions::new().return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
@@ -139,12 +139,12 @@ WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.obje
   use wwise_waapi::prelude::*;
 
   // 1. Query by hierarchy path, GUID, type, or search text using ObjectQuery:
-  let by_path = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"))
+  let by_path = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"))
       .transform(vec![Transform::select(TransformSelect::Children)]);
-  let by_type = CoreObjectGetArgs::new(ObjectQuery::of_type(ObjectType::Sound));
+  let by_type = CoreObjectGetArgs::from(ObjectQuery::of_type(ObjectType::Sound));
 
   // 2. Or query with a WAQL expression:
-  let by_waql = CoreObjectGetArgs::from_waql("$ from type Sound where Volume < 0");
+  let by_waql = CoreObjectGetArgs::waql("$ from type Sound where Volume < 0");
 
   let options = CoreObjectGetOptions::basic();
 
@@ -153,7 +153,7 @@ WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.obje
 - **`ObjectRef`** identifies a specific single Wwise object by GUID, path, or qualified name:
   ```rust
   let by_path = ObjectRef::path(r"\Containers\Default Work Unit");
-  let by_guid = ObjectRef::guid("{F546017D-201A-49BD-8D4E-0A28F5DBB28D}");
+  let by_id = ObjectRef::id("{F546017D-201A-49BD-8D4E-0A28F5DBB28D}");
   let by_name = ObjectRef::name("Sound:MySound");
   ```
 
@@ -238,7 +238,7 @@ println!("{}", wwise_waapi::serde_json::to_string_pretty(&response)?);
 All **180 WAAPI functions** and **35 subscription topics** across the union of Wwise 2024 and Wwise 2025+ schemas are generated into typed structs, chained call methods, and typed `subscribe_*` methods under `wwise_waapi::api::ak`:
 
 - **Chained Namespace API:** Mirrors WAAPI URI dot-notation (`ak.wwise.core.object.get` -> `client.wwise().core().object().get(...)`, with shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`).
-- **Ergonomic Types & Builders:** Each endpoint module exports canonical `<Base>{Args,Options,Response,Payload}` types (`CoreObjectGetArgs`, `CoreObjectGetOptions`, `CoreObjectGetResponse`, `CoreObjectCreatedPayload`). Domain reference and query types (`ObjectRef::path/guid/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::from_waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`) use explicit named constructors matching the WAAPI specification.
+- **Ergonomic Types & Builders:** Each endpoint module exports canonical `<Base>{Args,Options,Response,Payload}` types (`CoreObjectGetArgs`, `CoreObjectGetOptions`, `CoreObjectGetResponse`, `CoreObjectCreatedPayload`). Domain reference and query types (`ObjectRef::path/id/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`) use explicit named constructors matching the WAAPI specification.
 - **Strongly-Typed Wwise Schema Enums:**
   - `ObjectType` — All Wwise object types from `WObjects.xml` (`ObjectType::Sound`, `ObjectType::PropertyContainer` / `ObjectType::ActorMixer`, `ObjectType::Event`, etc.).
   - `Property` — All 460+ Wwise object properties, references, and object lists (`Property::Volume`, `Property::Pitch`, `Property::OutputBus`, etc.).
@@ -268,7 +268,7 @@ Run any example in [`examples/`](examples/) with `cargo run --example <name>` (r
 |---|---|
 | `cargo run --example get_info` | Connect to WAAPI and print Wwise version, platform, and install directory (`ak.wwise.core.getInfo`). |
 | `cargo run --example chained_api` | Query objects under `\Containers` and inspect the currently selected UI objects (`client.ak().wwise()...`, `client.object()`, `client.ui()`). |
-| `cargo run --example query_project` | Query the project root with WAQL (`CoreObjectGetArgs::from_waql`) and print its name, file path, and dirty state. |
+| `cargo run --example query_project` | Query the project root with WAQL (`CoreObjectGetArgs::waql`) and print its name, file path, and dirty state. |
 | `cargo run --example object_get_properties` | Query all `Sound` objects with WAQL and read their `@Volume` property and `@OutputBus` reference. |
 | `cargo run --example create_object` | Create a `RandomSequenceContainer` with two `ChildObject` `Sound` children under `\Containers\Default Work Unit` (`ak.wwise.core.object.create`). |
 | `cargo run --example object_set` | Rename an object and set `@Volume` under `\Containers\Default Work Unit` (`ak.wwise.core.object.set`, Wwise 2025+). |

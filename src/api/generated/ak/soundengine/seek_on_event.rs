@@ -30,32 +30,39 @@ pub struct SoundengineSeekOnEventArgs {
 }
 
 impl SoundengineSeekOnEventArgs {
-    /// Creates a new [`SoundengineSeekOnEventArgs`] with the required fields.
-    pub fn new(
+    /// Creates a new [`SoundengineSeekOnEventArgs`] with `position` set.
+    pub fn position(
+        position: i32,
         event: SoundEngineObjectRef,
         game_object: GameObjectRef,
         seek_to_nearest_marker: bool,
         playing_id: u32,
     ) -> Self {
         Self {
-            event,
+            position: Some(position),
             game_object,
-            seek_to_nearest_marker,
+            event,
             playing_id,
-            position: None,
             percent: None,
+            seek_to_nearest_marker,
         }
     }
 
-    /// Desired position where playback should restart, in milliseconds.
-    pub fn position(mut self, position: i32) -> Self {
-        self.position = Some(position);
-        self
-    }
-
-    /// Desired position where playback should restart, expressed in a percentage of the file's total duration, between 0 and 1.f. See note above about infinite looping sounds.
-    pub fn percent(mut self, percent: f64) -> Self {
-        self.percent = Some(percent);
-        self
+    /// Creates a new [`SoundengineSeekOnEventArgs`] with `percent` set.
+    pub fn percent(
+        percent: f64,
+        event: SoundEngineObjectRef,
+        game_object: GameObjectRef,
+        seek_to_nearest_marker: bool,
+        playing_id: u32,
+    ) -> Self {
+        Self {
+            position: None,
+            game_object,
+            event,
+            playing_id,
+            percent: Some(percent),
+            seek_to_nearest_marker,
+        }
     }
 }

@@ -36,7 +36,7 @@ For example:
 - `ak.wwise.ui.getSelectedObjects` -> `UiGetSelectedObjectsOptions`, `UiGetSelectedObjectsResponse`
 - `ak.soundengine.setRTPCValue` -> `SoundengineSetRtpcValueArgs`
 
-Constructors (`Args::new(...)`) take concrete domain types (`ObjectRef`, `GameObjectRef`, `SoundEngineObjectRef`, `PlatformRef`, `LanguageRef`, `ObjectQuery`) and `impl Into<String>` / `impl Into<PropertyValue>` for string and property-value fields. Domain reference and query types provide explicit named constructors (`ObjectRef::path/guid/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::from_waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`).
+Constructors (`Args::new(...)`) take concrete domain types (`ObjectRef`, `GameObjectRef`, `SoundEngineObjectRef`, `PlatformRef`, `LanguageRef`, `ObjectQuery`) and `impl Into<String>` / `impl Into<PropertyValue>` for string and property-value fields. Domain reference and query types provide explicit named constructors (`ObjectRef::path/id/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`).
 
 ---
 
@@ -79,7 +79,7 @@ Typed endpoint and topic `Options` structs provide a `.return_fields(...)` build
 let res = client
     .object()
     .get(
-        CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit")),
+        CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit")),
         ObjectReturnOptions::basic(),
     )?;
 ```

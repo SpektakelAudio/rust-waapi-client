@@ -97,7 +97,7 @@ async fn typed_topic_payload_sequence() {
         .core()
         .object()
         .set_name(CoreObjectSetNameArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
+            ObjectRef::id(mixer_id.as_str()),
             mixer_renamed.clone(),
         ))
         .await
@@ -115,7 +115,7 @@ async fn typed_topic_payload_sequence() {
         .object()
         .subscribe_property_changed(Some(
             CoreObjectPropertyChangedOptions::new(
-                ObjectRef::guid(mixer_id.as_str()),
+                ObjectRef::id(mixer_id.as_str()),
                 Property::Volume,
             )
             .return_(id_name.clone()),
@@ -128,7 +128,7 @@ async fn typed_topic_payload_sequence() {
         .core()
         .object()
         .set_property(CoreObjectSetPropertyArgs::new(
-            ObjectRef::guid(&mixer_id),
+            ObjectRef::id(&mixer_id),
             Property::Volume,
             -3.0,
         ))
@@ -145,9 +145,7 @@ async fn typed_topic_payload_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            mixer_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(mixer_id.as_str())))
         .await
         .expect("delete mixer");
 

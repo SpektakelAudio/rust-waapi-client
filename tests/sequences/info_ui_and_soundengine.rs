@@ -97,8 +97,8 @@ async fn info_ui_soundengine_and_raw_call_sequence() {
     let event_id = created_event.id.expect("Created Event missing id");
 
     // Register listener and emitter game objects, set default listeners and 3D positions
-    let listener = GameObjectRef::game_object(1001);
-    let emitter = GameObjectRef::game_object(1002);
+    let listener = GameObjectRef::id(1001);
+    let emitter = GameObjectRef::id(1002);
 
     client
         .soundengine()
@@ -208,7 +208,7 @@ async fn info_ui_soundengine_and_raw_call_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(rtpc_id.as_str())))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(rtpc_id.as_str())))
         .await
         .expect("Failed to delete temporary GameParameter");
 
@@ -216,9 +216,7 @@ async fn info_ui_soundengine_and_raw_call_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            event_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(event_id.as_str())))
         .await
         .expect("Failed to delete temporary Event");
 

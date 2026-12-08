@@ -792,7 +792,7 @@ mod tests {
             .core()
             .object()
             .get(
-                crate::api::ak::wwise::core::object::CoreObjectGetArgs::new(
+                crate::api::ak::wwise::core::object::CoreObjectGetArgs::from(
                     crate::api::ObjectQuery::id("{1234}"),
                 ),
                 crate::api::ak::wwise::core::object::CoreObjectGetOptions::new(),

@@ -77,7 +77,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_name(CoreObjectSetNameArgs::new(
-            ObjectRef::guid(&source_id),
+            ObjectRef::id(&source_id),
             "ConfiguredSound",
         ))
         .await
@@ -88,7 +88,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_notes(CoreObjectSetNotesArgs::new(
-            ObjectRef::guid(&source_id),
+            ObjectRef::id(&source_id),
             "Pack 1 helper notes",
         ))
         .await
@@ -99,7 +99,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_property(CoreObjectSetPropertyArgs::new(
-            ObjectRef::guid(&source_id),
+            ObjectRef::id(&source_id),
             Property::Volume,
             -9.0,
         ))
@@ -111,7 +111,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_property(CoreObjectSetPropertyArgs::new(
-            ObjectRef::guid(&source_id),
+            ObjectRef::id(&source_id),
             Property::Pitch,
             250,
         ))
@@ -123,9 +123,9 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_reference(CoreObjectSetReferenceArgs::new(
-            ObjectRef::guid(&source_id),
+            ObjectRef::id(&source_id),
             Property::OutputBus,
-            ObjectRef::guid(&master_bus_id),
+            ObjectRef::id(&master_bus_id),
         ))
         .await
         .expect("set_reference OutputBus failed");
@@ -135,7 +135,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_randomizer(
-            CoreObjectSetRandomizerArgs::new(ObjectRef::guid(&source_id), Property::Volume)
+            CoreObjectSetRandomizerArgs::new(ObjectRef::id(&source_id), Property::Volume)
                 .enabled(true)
                 .min(-3.0)
                 .max(3.0),
@@ -157,7 +157,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(source_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(source_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -180,7 +180,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .copy(
-            CoreObjectCopyArgs::new(ObjectRef::guid(&source_id), ObjectRef::guid(&folder_a_id))
+            CoreObjectCopyArgs::new(ObjectRef::id(&source_id), ObjectRef::id(&folder_a_id))
                 .on_name_conflict(OnNameConflict::Rename),
             CoreObjectCopyOptions::new().return_fields([
                 ObjectReturnField::Id,
@@ -198,7 +198,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(copied_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(copied_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -216,7 +216,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .move_(
-            CoreObjectMoveArgs::new(ObjectRef::guid(&copied_id), ObjectRef::guid(&folder_b_id))
+            CoreObjectMoveArgs::new(ObjectRef::id(&copied_id), ObjectRef::id(&folder_b_id))
                 .on_name_conflict(OnNameConflict::Rename),
         )
         .await
@@ -228,7 +228,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(copied_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(copied_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -247,8 +247,8 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .diff(CoreObjectDiffArgs::new(
-            ObjectRef::guid(&source_id),
-            ObjectRef::guid(&target_id),
+            ObjectRef::id(&source_id),
+            ObjectRef::id(&target_id),
         ))
         .await
         .expect("object.diff before paste failed");
@@ -261,8 +261,8 @@ async fn undo_and_object_helpers_sequence() {
         .object()
         .paste_properties(
             CoreObjectPastePropertiesArgs::new(
-                ObjectRef::guid(&source_id),
-                vec![ObjectRef::guid(&target_id)],
+                ObjectRef::id(&source_id),
+                vec![ObjectRef::id(&target_id)],
             )
             .paste_mode(PasteMode::ReplaceEntire)
             .inclusion(vec![Property::Volume, Property::Pitch]),
@@ -275,7 +275,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(target_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(target_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -306,7 +306,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_property(CoreObjectSetPropertyArgs::new(
-            ObjectRef::guid(&target_id),
+            ObjectRef::id(&target_id),
             Property::Volume,
             -18.0,
         ))
@@ -325,7 +325,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(target_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(target_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -350,7 +350,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .set_property(CoreObjectSetPropertyArgs::new(
-            ObjectRef::guid(&target_id),
+            ObjectRef::id(&target_id),
             Property::Volume,
             -15.0,
         ))
@@ -377,7 +377,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(target_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(target_id.as_str())),
             get_opts.clone(),
         )
         .await
@@ -402,7 +402,7 @@ async fn undo_and_object_helpers_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(target_id.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::id(target_id.as_str())),
             get_opts,
         )
         .await
@@ -419,7 +419,7 @@ async fn undo_and_object_helpers_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(root_id)))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(root_id)))
         .await
         .expect("delete WaapiPack1WorkflowRoot failed");
 
@@ -533,7 +533,7 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .object()
         .set_attenuation_curve(CoreObjectSetAttenuationCurveArgs::new(
-            ObjectRef::guid(&atten_id),
+            ObjectRef::id(&atten_id),
             AttenuationCurveType::VolumeDryUsage,
             AttenuationCurveUse::Custom,
             points.clone(),
@@ -546,7 +546,7 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .object()
         .get_attenuation_curve(CoreObjectGetAttenuationCurveArgs::new(
-            ObjectRef::guid(&atten_id),
+            ObjectRef::id(&atten_id),
             AttenuationCurveType::VolumeDryUsage,
         ))
         .await
@@ -561,9 +561,9 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .object()
         .set_reference(CoreObjectSetReferenceArgs::new(
-            ObjectRef::guid(&switch_container_id),
+            ObjectRef::id(&switch_container_id),
             Property::SwitchGroupOrStateGroup,
-            ObjectRef::guid(&switch_group_id),
+            ObjectRef::id(&switch_group_id),
         ))
         .await
         .expect("set_reference SwitchGroupOrStateGroup failed");
@@ -573,8 +573,8 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .switch_container()
         .add_assignment(CoreSwitchContainerAddAssignmentArgs::new(
-            ObjectRef::guid(&sound_wood_id),
-            ObjectRef::guid(&switch_wood_id),
+            ObjectRef::id(&sound_wood_id),
+            ObjectRef::id(&switch_wood_id),
         ))
         .await
         .expect("add_assignment wood failed");
@@ -584,8 +584,8 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .switch_container()
         .add_assignment(CoreSwitchContainerAddAssignmentArgs::new(
-            ObjectRef::guid(&sound_stone_id),
-            ObjectRef::guid(&switch_stone_id),
+            ObjectRef::id(&sound_stone_id),
+            ObjectRef::id(&switch_stone_id),
         ))
         .await
         .expect("add_assignment stone failed");
@@ -594,7 +594,7 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .wwise()
         .core()
         .switch_container()
-        .get_assignments(CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::guid(
+        .get_assignments(CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::id(
             &switch_container_id,
         )))
         .await
@@ -622,8 +622,8 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .core()
         .switch_container()
         .remove_assignment(CoreSwitchContainerRemoveAssignmentArgs::new(
-            ObjectRef::guid(&sound_wood_id),
-            ObjectRef::guid(&switch_wood_id),
+            ObjectRef::id(&sound_wood_id),
+            ObjectRef::id(&switch_wood_id),
         ))
         .await
         .expect("remove_assignment wood failed");
@@ -632,7 +632,7 @@ async fn attenuation_curves_and_switch_container_sequence() {
         .wwise()
         .core()
         .switch_container()
-        .get_assignments(CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::guid(
+        .get_assignments(CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::id(
             switch_container_id,
         )))
         .await
@@ -651,7 +651,7 @@ async fn attenuation_curves_and_switch_container_sequence() {
             .wwise()
             .core()
             .object()
-            .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(id)))
+            .delete(CoreObjectDeleteArgs::new(ObjectRef::id(id)))
             .await
             .expect("cleanup delete failed");
     }
@@ -720,7 +720,7 @@ async fn transport_project_info_and_ui_commands_sequence() {
         .commands()
         .execute(
             UiCommandsExecuteArgs::new("FindInProjectExplorerSyncGroup1")
-                .objects(vec![ObjectRef::guid(&sound_id)]),
+                .objects(vec![ObjectRef::id(&sound_id)]),
         )
         .await
         .expect("ui.commands.execute failed");
@@ -738,7 +738,7 @@ async fn transport_project_info_and_ui_commands_sequence() {
         .wwise()
         .core()
         .transport()
-        .prepare(CoreTransportPrepareArgs::new(ObjectRef::guid(&sound_id)))
+        .prepare(CoreTransportPrepareArgs::new(ObjectRef::id(&sound_id)))
         .await
         .expect("transport.prepare failed");
 
@@ -746,7 +746,7 @@ async fn transport_project_info_and_ui_commands_sequence() {
         .wwise()
         .core()
         .transport()
-        .create(CoreTransportCreateArgs::new(ObjectRef::guid(&sound_id)))
+        .create(CoreTransportCreateArgs::new(ObjectRef::id(&sound_id)))
         .await
         .expect("transport.create failed");
     let transport_id = transport_created.transport;
@@ -815,7 +815,7 @@ async fn transport_project_info_and_ui_commands_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(sound_id)))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(sound_id)))
         .await
         .expect("delete WaapiPack1TransportSound failed");
 

@@ -18,7 +18,7 @@ fn main() -> WaapiResult<()> {
     let client = WaapiClient::connect()?;
 
     // `$ from type Sound` returns every Sound object in the project.
-    let args = CoreObjectGetArgs::from_waql("$ from type Sound");
+    let args = CoreObjectGetArgs::waql("$ from type Sound");
 
     // Request the name, @Volume property, and @OutputBus reference for each result.
     let options = CoreObjectGetOptions::new().return_fields([

@@ -25,7 +25,7 @@ fn main() -> WaapiResult<()> {
     let client = WaapiClient::connect()?;
 
     // 1. Get an object by path. The Default Work Unit exists in every project.
-    let get_args = CoreObjectGetArgs::new(ObjectQuery::path(
+    let get_args = CoreObjectGetArgs::from(ObjectQuery::path(
         r"\Actor-Mixer Hierarchy\Default Work Unit",
     ));
     let get_options = CoreObjectGetOptions::new().return_fields([
@@ -70,7 +70,7 @@ fn main() -> WaapiResult<()> {
     );
 
     // 3. Modify it: set notes and the Volume property.
-    let item = CoreObjectSetItem::new(ObjectRef::guid(target_id))
+    let item = CoreObjectSetItem::new(ObjectRef::id(target_id))
         .notes("Modified by the wwise-waapi object_get_set_2024 example.")
         .property(Property::Volume, -3.0);
 

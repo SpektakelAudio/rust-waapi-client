@@ -19,21 +19,20 @@ pub struct CoreObjectGetPropertyAndReferenceNamesArgs {
 }
 
 impl CoreObjectGetPropertyAndReferenceNamesArgs {
-    /// Creates a new [`CoreObjectGetPropertyAndReferenceNamesArgs`] with all fields unset.
-    pub fn new() -> Self {
-        Self::default()
+    /// Creates a new [`CoreObjectGetPropertyAndReferenceNamesArgs`] with `object` set.
+    pub fn object(object: ObjectRef) -> Self {
+        Self {
+            class_id: None,
+            object: Some(object),
+        }
     }
 
-    /// The ID (class ID) of the object to retrieve the property and reference names from.
-    pub fn class_id(mut self, class_id: u32) -> Self {
-        self.class_id = Some(class_id);
-        self
-    }
-
-    /// The ID (GUID), name, or path of the object to watch.
-    pub fn object(mut self, object: ObjectRef) -> Self {
-        self.object = Some(object);
-        self
+    /// Creates a new [`CoreObjectGetPropertyAndReferenceNamesArgs`] with `classId` set.
+    pub fn class_id(class_id: u32) -> Self {
+        Self {
+            class_id: Some(class_id),
+            object: None,
+        }
     }
 }
 

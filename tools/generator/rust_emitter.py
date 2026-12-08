@@ -110,7 +110,7 @@ def emit_flat_map_deserialize(struct_name, fields):
     return lines
 
 
-def emit_struct(kind, struct_name, doc, fields, ctx, ctor_order=None, required_order=None, extra_flatten=False):
+def emit_struct(kind, struct_name, doc, fields, ctx, ctor_order=None, required_order=None, extra_flatten=False, one_of=None):
     """Emit an Args/Options (Serialize) or Response (Serialize+Deserialize) struct."""
     lines = doc_lines(doc) or [f"/// `{ctx.uri}` {kind}."]
     if kind == "response":
@@ -134,6 +134,18 @@ def emit_struct(kind, struct_name, doc, fields, ctx, ctor_order=None, required_o
 
     required = [f for f in fields if not f.optional]
     optional = [f for f in fields if f.optional]
+    common_wires = set()
+    common_order = []
+    exclusive_wires = set()
+    if one_of:
+        common_wires = set(one_of[0])
+        for branch in one_of[1:]:
+            common_wires &= set(branch)
+        common_order = [w for w in one_of[0] if w in common_wires]
+        for branch in one_of:
+            for w in branch:
+                if w not in common_wires:
+                    exclusive_wires.add(w)
     if kind == "response":
         has_opt_id = any(f.rust_name == "id" and f.ty == "String" and f.optional for f in fields)
         has_opt_name = any(f.rust_name == "name" and f.ty == "String" and f.optional for f in fields)
@@ -195,7 +207,39 @@ def emit_struct(kind, struct_name, doc, fields, ctx, ctor_order=None, required_o
 
     ctor_fields = []
     lines.append(f"impl {struct_name} {{")
-    if required:
+    if one_of:
+        by_wire = {f.wire: f for f in fields}
+        for idx, branch in enumerate(one_of):
+            excl = [w for w in branch if w not in common_wires]
+            ex_field = by_wire[excl[0]]
+            ctor_name = ex_field.rust_name
+            params = [ex_field] + [by_wire[w] for w in common_order if w in by_wire]
+            param_str = ", ".join(
+                f"{f.rust_name}: impl Into<{f.ty}>"
+                if (f.ty in INTO_CTOR_TYPES or f.ty.startswith("Vec<"))
+                else f"{f.rust_name}: {f.ty}"
+                for f in params
+            )
+            if idx:
+                lines.append("")
+            lines.append(f"    /// Creates a new [`{struct_name}`] with `{ex_field.wire}` set.")
+            lines.append(f"    pub fn {ctor_name}({param_str}) -> Self {{")
+            lines.append("        Self {")
+            for f in fields:
+                if f.wire in common_wires:
+                    lines.append(f"            {f.rust_name},")
+                elif f.wire == ex_field.wire:
+                    if f.ty in INTO_CTOR_TYPES or f.ty.startswith("Vec<"):
+                        lines.append(f"            {f.rust_name}: Some({f.rust_name}.into()),")
+                    else:
+                        lines.append(f"            {f.rust_name}: Some({f.rust_name}),")
+                else:
+                    lines.append(f"            {f.rust_name}: None,")
+            if extra_flatten:
+                lines.append("            extra: std::collections::HashMap::new(),")
+            lines.append("        }")
+            lines.append("    }")
+    elif required:
         order = ctor_order or required_order or [f.wire for f in required]
         by_wire = {f.wire: f for f in required}
         ctor_fields = [by_wire[w] for w in order if w in by_wire]
@@ -229,6 +273,8 @@ def emit_struct(kind, struct_name, doc, fields, ctx, ctor_order=None, required_o
         lines.append("    }")
     if kind != "response":
         for f in optional:
+            if one_of and f.wire in exclusive_wires:
+                continue
             lines.append("")
             lines += doc_lines(f.doc, "    ") or [f"    /// Sets `{f.wire}`."]
             if f.rust_name == "return_fields" and f.ty.startswith("Vec<") and f.ty.endswith(">"):
@@ -907,6 +953,7 @@ def gen_object_query(ctx):
         variants.append((prop, pascal_case(prop), item_ty, schema_description(ctx, sub)))
     lines = ["/// Argument to the `from` field of `object.get`."]
     lines.append("#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]")
+    lines.append("#[non_exhaustive]")
     lines.append("pub enum ObjectQuery {")
     for wire, variant, item_ty, vdoc in variants:
         lines += doc_lines(vdoc, "    ") or [f"    /// `{wire}`."]
@@ -2595,6 +2642,7 @@ HEADER = """// Shared primitives referenced by generated typed bindings.
 STATIC_REFS = """/// Object reference accepted by soundengine endpoints: name, GUID, or Short ID.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum SoundEngineObjectRef {
     /// Object name.
     Name(String),
@@ -2635,6 +2683,7 @@ pub type RtpcRef = SoundEngineObjectRef;
 /// Game object reference accepted by soundengine calls.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum GameObjectRef {
     /// Numeric 64-bit game object ID.
     Id(u64),
@@ -2642,17 +2691,7 @@ pub enum GameObjectRef {
 
 impl GameObjectRef {
     /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
-    pub fn new(id: u64) -> Self {
-        GameObjectRef::Id(id)
-    }
-
-    /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
     pub fn id(id: u64) -> Self {
-        GameObjectRef::Id(id)
-    }
-
-    /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
-    pub fn game_object(id: u64) -> Self {
         GameObjectRef::Id(id)
     }
 }
@@ -2660,6 +2699,7 @@ impl GameObjectRef {
 /// Language reference used in return options.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum LanguageRef {
     /// Language name.
     Name(String),
@@ -2938,6 +2978,16 @@ def gen_endpoint_file(ctx):
             fields = collect_fields(ctx, args_schema, "args", name)
             ctx.local_root = None
             extra_flatten = bool(args_schema.get("patternProperties"))
+            one_of = None
+            of_branches = args_schema.get("oneOf")
+            if of_branches:
+                branches = [
+                    b.get("required", [])
+                    for b in of_branches
+                    if isinstance(b, dict) and b.get("required")
+                ]
+                if len(branches) >= 2:
+                    one_of = branches
             args_doc = _compose_struct_doc(
                 f"Arguments for `{ctx.uri}`.",
                 schema_description(ctx, args_schema) or endpoint_desc,
@@ -2945,7 +2995,8 @@ def gen_endpoint_file(ctx):
             sections.append(emit_struct("args", name, args_doc,
                                         fields, ctx, ctor_order=CTOR_ORDER.get(ctx.uri),
                                         required_order=schema_required(args_schema),
-                                        extra_flatten=extra_flatten))
+                                        extra_flatten=extra_flatten,
+                                        one_of=one_of))
     if has_options:
         name = f"{base}Options"
         exports.append(name)
@@ -3051,17 +3102,8 @@ pub struct {name} {{
 }}
 
 impl {name} {{
-    /// Creates a new [`{name}`] starting from a `from` [`ObjectQuery`].
-    pub fn new(from: ObjectQuery) -> Self {{
-        Self {{
-            waql: None,
-            from: Some(from),
-            transform: None,
-        }}
-    }}
-
     /// Creates a new [`{name}`] from a WAQL query string.
-    pub fn from_waql(waql: impl Into<String>) -> Self {{
+    pub fn waql(waql: impl Into<String>) -> Self {{
         Self {{
             waql: Some(waql.into()),
             from: None,
@@ -3069,16 +3111,13 @@ impl {name} {{
         }}
     }}
 
-    /// Specifies a query in the WAQL language.
-    pub fn waql(mut self, waql: impl Into<String>) -> Self {{
-        self.waql = Some(waql.into());
-        self
-    }}
-
-    /// Sets the query starting point (`from`).
-    pub fn from(mut self, from: ObjectQuery) -> Self {{
-        self.from = Some(from);
-        self
+    /// Creates a new [`{name}`] from a `from` [`ObjectQuery`].
+    pub fn from(from: ObjectQuery) -> Self {{
+        Self {{
+            waql: None,
+            from: Some(from),
+            transform: None,
+        }}
     }}
 
     /// Sets the sequential transformations applied to the object list returned by `from`.

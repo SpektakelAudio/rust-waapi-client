@@ -60,10 +60,9 @@ async fn object_introspection_sequence() {
         .wwise()
         .core()
         .object()
-        .get_property_and_reference_names(
-            CoreObjectGetPropertyAndReferenceNamesArgs::new()
-                .object(ObjectRef::guid(mixer_id.as_str())),
-        )
+        .get_property_and_reference_names(CoreObjectGetPropertyAndReferenceNamesArgs::object(
+            ObjectRef::id(mixer_id.as_str()),
+        ))
         .await
         .expect("get property and reference names");
     assert!(
@@ -76,10 +75,10 @@ async fn object_introspection_sequence() {
         .wwise()
         .core()
         .object()
-        .get_property_info(
-            CoreObjectGetPropertyInfoArgs::new(Property::Volume)
-                .object(ObjectRef::guid(mixer_id.as_str())),
-        )
+        .get_property_info(CoreObjectGetPropertyInfoArgs::object(
+            ObjectRef::id(mixer_id.as_str()),
+            Property::Volume,
+        ))
         .await
         .expect("get property info");
     assert_eq!(prop_info.name.as_deref(), Some("Volume"));
@@ -91,7 +90,7 @@ async fn object_introspection_sequence() {
         .core()
         .object()
         .set_linked(CoreObjectSetLinkedArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
+            ObjectRef::id(mixer_id.as_str()),
             Property::Volume,
             platform.clone(),
             false,
@@ -103,7 +102,7 @@ async fn object_introspection_sequence() {
         .core()
         .object()
         .is_linked(CoreObjectIsLinkedArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
+            ObjectRef::id(mixer_id.as_str()),
             Property::Volume,
             platform.clone(),
         ))
@@ -117,7 +116,7 @@ async fn object_introspection_sequence() {
         .core()
         .object()
         .is_property_enabled(CoreObjectIsPropertyEnabledArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
+            ObjectRef::id(mixer_id.as_str()),
             platform.clone(),
             Property::Volume,
         ))
@@ -147,8 +146,8 @@ async fn object_introspection_sequence() {
         .core()
         .object()
         .set_state_groups(CoreObjectSetStateGroupsArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
-            vec![ObjectRef::guid(state_group_id.as_str())],
+            ObjectRef::id(mixer_id.as_str()),
+            vec![ObjectRef::id(state_group_id.as_str())],
         ))
         .await
         .expect("set state groups");
@@ -157,7 +156,7 @@ async fn object_introspection_sequence() {
         .core()
         .object()
         .set_state_properties(CoreObjectSetStatePropertiesArgs::new(
-            ObjectRef::guid(mixer_id.as_str()),
+            ObjectRef::id(mixer_id.as_str()),
             vec!["Volume".to_string(), "Pitch".to_string()],
         ))
         .await
@@ -168,16 +167,14 @@ async fn object_introspection_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            mixer_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(mixer_id.as_str())))
         .await
         .expect("delete mixer");
     client
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(
             state_group_id.as_str(),
         )))
         .await

@@ -39,8 +39,8 @@
 //!     let info = client.core().get_info()?;
 //!     println!("Connected to {} {}", info.display_name, info.version.display_name);
 //!
-//!     // Query objects with an explicit CoreObjectGetArgs (`CoreObjectGetArgs::new(ObjectQuery)` or `CoreObjectGetArgs::from_waql(...)`):
-//!     let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+//!     // Query objects with an explicit CoreObjectGetArgs (`CoreObjectGetArgs::from(ObjectQuery)` or `CoreObjectGetArgs::waql(...)`):
+//!     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
 //!     let get_options = CoreObjectGetOptions::new().return_fields([
 //!         ObjectReturnField::Id,
 //!         ObjectReturnField::Name,

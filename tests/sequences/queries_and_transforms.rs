@@ -78,10 +78,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::Path(vec![
-                alpha_path.clone(),
-                beta_path.clone(),
-            ])),
+            CoreObjectGetArgs::from(ObjectQuery::paths([alpha_path.clone(), beta_path.clone()])),
             return_opts.clone(),
         )
         .await
@@ -116,7 +113,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()])),
+            CoreObjectGetArgs::from(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()])),
             return_opts.clone(),
         )
         .await
@@ -155,7 +152,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::name(qualified_name.as_str())),
+            CoreObjectGetArgs::from(ObjectQuery::name(qualified_name.as_str())),
             return_opts.clone(),
         )
         .await
@@ -173,7 +170,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::Search(vec!["WaapiQuerySound".to_string()])),
+            CoreObjectGetArgs::from(ObjectQuery::search("WaapiQuerySound")),
             return_opts.clone(),
         )
         .await
@@ -186,7 +183,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::of_types(vec![
+            CoreObjectGetArgs::from(ObjectQuery::of_types(vec![
                 ObjectType::SwitchContainer,
                 ObjectType::RandomSequenceContainer,
             ])),
@@ -209,13 +206,13 @@ async fn object_get_queries_and_transforms_sequence() {
                 && o.object_type == Some(ObjectType::RandomSequenceContainer))
     );
 
-    // 7. Query by WAQL (`CoreObjectGetArgs::from_waql`)
+    // 7. Query by WAQL (`CoreObjectGetArgs::waql`)
     let waql_resp = client
         .wwise()
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::from_waql(r#"$ from type Sound where name : "WaapiQuerySound""#),
+            CoreObjectGetArgs::waql(r#"$ from type Sound where name : "WaapiQuerySound""#),
             return_opts.clone(),
         )
         .await
@@ -228,7 +225,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str()))
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str()))
                 .transform(vec![Transform::select(TransformSelect::Children)]),
             return_opts.clone(),
         )
@@ -241,7 +238,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(alpha_id.as_str()))
+            CoreObjectGetArgs::from(ObjectQuery::id(alpha_id.as_str()))
                 .transform(vec![Transform::select(TransformSelect::Parent)]),
             return_opts.clone(),
         )
@@ -258,7 +255,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(alpha_id.as_str()))
+            CoreObjectGetArgs::from(ObjectQuery::id(alpha_id.as_str()))
                 .transform(vec![Transform::select(TransformSelect::Ancestors)]),
             return_opts.clone(),
         )
@@ -276,7 +273,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(alpha_id.as_str()))
+            CoreObjectGetArgs::from(ObjectQuery::id(alpha_id.as_str()))
                 .transform(vec![Transform::select(TransformSelect::ReferencesTo)]),
             return_opts.clone(),
         )
@@ -297,7 +294,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()]))
+            CoreObjectGetArgs::from(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()]))
                 .transform(vec![Transform::select(TransformSelect::Parent)]),
             return_opts.clone(),
         )
@@ -310,7 +307,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()]))
+            CoreObjectGetArgs::from(ObjectQuery::ids(vec![alpha_id.clone(), beta_id.clone()]))
                 .transform(vec![
                     Transform::select(TransformSelect::Parent),
                     Transform::distinct(),
@@ -331,7 +328,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::range(0, 2),
             ]),
@@ -346,7 +343,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::range(2, 2),
             ]),
@@ -363,7 +360,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::where_name_contains("Sound"),
             ]),
@@ -378,7 +375,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::where_name_matches(".*Alpha$"),
             ]),
@@ -397,7 +394,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::where_type_is_in([
                     ObjectType::SwitchContainer,
@@ -421,7 +418,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(mixer_id.as_str())).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(mixer_id.as_str())).transform(vec![
                 Transform::select(TransformSelect::Descendants),
                 Transform::where_type_is_in([ObjectType::Sound]),
                 Transform::where_name_contains("Beta"),
@@ -442,9 +439,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            event_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(event_id.as_str())))
         .await
         .expect("Failed to delete temporary query Event");
 
@@ -452,9 +447,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            mixer_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(mixer_id.as_str())))
         .await
         .expect("Failed to delete test query ActorMixer");
 

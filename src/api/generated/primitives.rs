@@ -12,6 +12,7 @@ pub use crate::api::primitives::{
 /// Object reference accepted by soundengine endpoints: name, GUID, or Short ID.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum SoundEngineObjectRef {
     /// Object name.
     Name(String),
@@ -52,6 +53,7 @@ pub type RtpcRef = SoundEngineObjectRef;
 /// Game object reference accepted by soundengine calls.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum GameObjectRef {
     /// Numeric 64-bit game object ID.
     Id(u64),
@@ -59,17 +61,7 @@ pub enum GameObjectRef {
 
 impl GameObjectRef {
     /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
-    pub fn new(id: u64) -> Self {
-        GameObjectRef::Id(id)
-    }
-
-    /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
     pub fn id(id: u64) -> Self {
-        GameObjectRef::Id(id)
-    }
-
-    /// Creates a [`GameObjectRef`] from a 64-bit game object ID.
-    pub fn game_object(id: u64) -> Self {
         GameObjectRef::Id(id)
     }
 }
@@ -77,6 +69,7 @@ impl GameObjectRef {
 /// Language reference used in return options.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(untagged)]
+#[non_exhaustive]
 pub enum LanguageRef {
     /// Language name.
     Name(String),
@@ -1364,6 +1357,7 @@ impl WwiseObjectRef {
 
 /// Argument to the `from` field of `object.get`.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+#[non_exhaustive]
 pub enum ObjectQuery {
     /// An array of object IDs, either GUID or Short ID (uint32).
     #[serde(rename = "id")]

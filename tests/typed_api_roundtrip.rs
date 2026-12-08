@@ -26,7 +26,7 @@ use wwise_waapi::{ObjectType, Property};
 
 #[test]
 fn object_get_args_serializes_to_expected_shape() {
-    let args = CoreObjectGetArgs::new(ObjectQuery::path(
+    let args = CoreObjectGetArgs::from(ObjectQuery::path(
         r"\Actor-Mixer Hierarchy\Default Work Unit",
     ))
     .transform(vec![
@@ -98,7 +98,7 @@ fn object_create_args_serializes_required_and_optional_fields() {
     .on_name_conflict(OnNameConflict::Rename)
     .children(vec![
         ChildObject::new(ObjectType::Sound, "MySound")
-            .property(Property::Volume, PropertyValue::Number(-3.0)),
+            .property(Property::Volume, PropertyValue::number(-3.0)),
     ]);
 
     let value = serde_json::to_value(&args).unwrap();
@@ -113,7 +113,7 @@ fn object_create_args_serializes_required_and_optional_fields() {
 
 #[test]
 fn object_delete_args_serializes_object_ref() {
-    let args = CoreObjectDeleteArgs::new(ObjectRef::guid("{00000000-0000-0000-0000-000000000001}"));
+    let args = CoreObjectDeleteArgs::new(ObjectRef::id("{00000000-0000-0000-0000-000000000001}"));
 
     let value = serde_json::to_value(&args).unwrap();
     assert_eq!(value["object"], "{00000000-0000-0000-0000-000000000001}");
@@ -150,14 +150,14 @@ fn soundengine_register_position_and_listeners_serialize() {
     assert_eq!(reg, json!({ "gameObject": 1, "name": "Listener" }));
 
     let listeners = serde_json::to_value(SoundengineSetDefaultListenersArgs::new(vec![
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
     ]))
     .unwrap();
     assert_eq!(listeners, json!({ "listeners": [1] }));
 
     let pos_val = Vector3::forward * -2.0 + Vector3::right * 2.0;
     let set_pos = serde_json::to_value(SoundengineSetPositionArgs::new(
-        GameObjectRef::game_object(2),
+        GameObjectRef::id(2),
         Position::new(pos_val),
     ))
     .unwrap();
@@ -174,7 +174,7 @@ fn soundengine_register_position_and_listeners_serialize() {
     );
 
     let unreg = serde_json::to_value(SoundengineUnregisterGameObjArgs::new(
-        GameObjectRef::game_object(2),
+        GameObjectRef::id(2),
     ))
     .unwrap();
     assert_eq!(unreg, json!({ "gameObject": 2 }));
@@ -499,8 +499,8 @@ fn transport_args_and_responses_roundtrip() {
     use wwise_waapi::api::generated::primitives::{GameObjectRef, TransportAction, TransportState};
 
     let create =
-        CoreTransportCreateArgs::new(ObjectRef::guid("{00000000-0000-0000-0000-000000000001}"))
-            .game_object(GameObjectRef::game_object(100));
+        CoreTransportCreateArgs::new(ObjectRef::id("{00000000-0000-0000-0000-000000000001}"))
+            .game_object(GameObjectRef::id(100));
     assert_eq!(
         serde_json::to_value(create).unwrap(),
         json!({
@@ -576,7 +576,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
         PasteMode, PropertyValue,
     };
 
-    let mv = CoreObjectMoveArgs::new(ObjectRef::guid("{OBJ-1}"), ObjectRef::guid("{PARENT-2}"))
+    let mv = CoreObjectMoveArgs::new(ObjectRef::id("{OBJ-1}"), ObjectRef::id("{PARENT-2}"))
         .on_name_conflict(OnNameConflict::Rename);
     assert_eq!(
         serde_json::to_value(mv).unwrap(),
@@ -587,7 +587,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
         })
     );
 
-    let cp = CoreObjectCopyArgs::new(ObjectRef::guid("{OBJ-1}"), ObjectRef::guid("{PARENT-2}"))
+    let cp = CoreObjectCopyArgs::new(ObjectRef::id("{OBJ-1}"), ObjectRef::id("{PARENT-2}"))
         .on_name_conflict(OnNameConflict::Replace);
     assert_eq!(
         serde_json::to_value(cp).unwrap(),
@@ -598,20 +598,20 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
         })
     );
 
-    let set_name = CoreObjectSetNameArgs::new(ObjectRef::guid("{OBJ-1}"), "Renamed".to_string());
+    let set_name = CoreObjectSetNameArgs::new(ObjectRef::id("{OBJ-1}"), "Renamed".to_string());
     assert_eq!(
         serde_json::to_value(set_name).unwrap(),
         json!({"object": "{OBJ-1}", "value": "Renamed"})
     );
 
-    let set_notes = CoreObjectSetNotesArgs::new(ObjectRef::guid("{OBJ-1}"), "Notes".to_string());
+    let set_notes = CoreObjectSetNotesArgs::new(ObjectRef::id("{OBJ-1}"), "Notes".to_string());
     assert_eq!(
         serde_json::to_value(set_notes).unwrap(),
         json!({"object": "{OBJ-1}", "value": "Notes"})
     );
 
     let set_prop = CoreObjectSetPropertyArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
+        ObjectRef::id("{OBJ-1}"),
         Property::Volume,
         PropertyValue::from(-6.0),
     );
@@ -621,7 +621,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
     );
 
     let set_ref = CoreObjectSetReferenceArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
+        ObjectRef::id("{OBJ-1}"),
         Property::OutputBus,
         ObjectRef::path(r"\Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus"),
     );
@@ -634,7 +634,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
         })
     );
 
-    let rand_args = CoreObjectSetRandomizerArgs::new(ObjectRef::guid("{OBJ-1}"), Property::Volume)
+    let rand_args = CoreObjectSetRandomizerArgs::new(ObjectRef::id("{OBJ-1}"), Property::Volume)
         .enabled(true)
         .min(-3.0)
         .max(3.0);
@@ -655,7 +655,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
         CurvePoint2D::new(100.0, -200.0, CurveShape::Constant),
     ];
     let set_curve = CoreObjectSetAttenuationCurveArgs::new(
-        ObjectRef::guid("{ATTEN-1}"),
+        ObjectRef::id("{ATTEN-1}"),
         AttenuationCurveType::VolumeDryUsage,
         AttenuationCurveUse::Custom,
         points.clone(),
@@ -667,7 +667,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
     assert_eq!(set_curve_json["points"][1]["shape"], "Log2");
 
     let get_curve = CoreObjectGetAttenuationCurveArgs::new(
-        ObjectRef::guid("{ATTEN-1}"),
+        ObjectRef::id("{ATTEN-1}"),
         AttenuationCurveType::VolumeDryUsage,
     );
     assert_eq!(
@@ -689,7 +689,7 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
     assert_eq!(curve_resp.use_, AttenuationCurveUse::Custom);
     assert_eq!(curve_resp.points, points);
 
-    let diff = CoreObjectDiffArgs::new(ObjectRef::guid("{SRC}"), ObjectRef::guid("{DST}"));
+    let diff = CoreObjectDiffArgs::new(ObjectRef::id("{SRC}"), ObjectRef::id("{DST}"));
     assert_eq!(
         serde_json::to_value(diff).unwrap(),
         json!({"source": "{SRC}", "target": "{DST}"})
@@ -702,12 +702,10 @@ fn object_helpers_and_attenuation_curve_roundtrip() {
     assert_eq!(diff_resp.properties, vec!["Volume", "Pitch"]);
     assert!(diff_resp.lists.is_empty());
 
-    let paste = CoreObjectPastePropertiesArgs::new(
-        ObjectRef::guid("{SRC}"),
-        vec![ObjectRef::guid("{DST}")],
-    )
-    .paste_mode(PasteMode::ReplaceEntire)
-    .inclusion(vec![Property::Volume, Property::Pitch]);
+    let paste =
+        CoreObjectPastePropertiesArgs::new(ObjectRef::id("{SRC}"), vec![ObjectRef::id("{DST}")])
+            .paste_mode(PasteMode::ReplaceEntire)
+            .inclusion(vec![Property::Volume, Property::Pitch]);
     assert_eq!(
         serde_json::to_value(paste).unwrap(),
         json!({
@@ -728,8 +726,8 @@ fn switch_container_assignments_roundtrip() {
     use wwise_waapi::api::generated::primitives::SwitchContainerAssignment;
 
     let add = CoreSwitchContainerAddAssignmentArgs::new(
-        ObjectRef::guid("{CHILD-1}"),
-        ObjectRef::guid("{SWITCH-1}"),
+        ObjectRef::id("{CHILD-1}"),
+        ObjectRef::id("{SWITCH-1}"),
     );
     assert_eq!(
         serde_json::to_value(add).unwrap(),
@@ -737,15 +735,15 @@ fn switch_container_assignments_roundtrip() {
     );
 
     let rem = CoreSwitchContainerRemoveAssignmentArgs::new(
-        ObjectRef::guid("{CHILD-1}"),
-        ObjectRef::guid("{SWITCH-1}"),
+        ObjectRef::id("{CHILD-1}"),
+        ObjectRef::id("{SWITCH-1}"),
     );
     assert_eq!(
         serde_json::to_value(rem).unwrap(),
         json!({"child": "{CHILD-1}", "stateOrSwitch": "{SWITCH-1}"})
     );
 
-    let get = CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::guid("{CONTAINER-1}"));
+    let get = CoreSwitchContainerGetAssignmentsArgs::new(ObjectRef::id("{CONTAINER-1}"));
     assert_eq!(
         serde_json::to_value(get).unwrap(),
         json!({"id": "{CONTAINER-1}"})
@@ -826,7 +824,7 @@ fn project_info_and_ui_commands_roundtrip() {
     assert_eq!(proj.directories.root, "/Projects/WwiseProject");
 
     let exec = UiCommandsExecuteArgs::new("FindInProjectExplorerSyncGroup1".to_string())
-        .objects(vec![ObjectRef::guid("{OBJ-1}")]);
+        .objects(vec![ObjectRef::id("{OBJ-1}")]);
     assert_eq!(
         serde_json::to_value(exec).unwrap(),
         json!({
@@ -913,7 +911,7 @@ fn soundengine_switch_and_state_roundtrip() {
         SoundEngineObjectRef::name("MySwitchGroup"),
         SoundEngineObjectRef::name("On"),
     )
-    .game_object(GameObjectRef::game_object(7));
+    .game_object(GameObjectRef::id(7));
     assert_eq!(
         serde_json::to_value(set_switch).unwrap(),
         json!({"switchGroup": "MySwitchGroup", "switchState": "On", "gameObject": 7})
@@ -929,15 +927,15 @@ fn soundengine_switch_and_state_roundtrip() {
     );
 
     let get_switch =
-        SoundengineGetSwitchArgs::new(ObjectRef::guid("{00000000-0000-0000-0000-0000000000AA}"))
-            .game_object(GameObjectRef::game_object(7));
+        SoundengineGetSwitchArgs::new(ObjectRef::id("{00000000-0000-0000-0000-0000000000AA}"))
+            .game_object(GameObjectRef::id(7));
     assert_eq!(
         serde_json::to_value(get_switch).unwrap(),
         json!({"switchGroup": "{00000000-0000-0000-0000-0000000000AA}", "gameObject": 7})
     );
 
     let get_state =
-        SoundengineGetStateArgs::new(ObjectRef::guid("{00000000-0000-0000-0000-0000000000BB}"));
+        SoundengineGetStateArgs::new(ObjectRef::id("{00000000-0000-0000-0000-0000000000BB}"));
     assert_eq!(
         serde_json::to_value(get_state).unwrap(),
         json!({"stateGroup": "{00000000-0000-0000-0000-0000000000BB}"})
@@ -957,7 +955,7 @@ fn soundengine_actions_seek_and_events_roundtrip() {
     let exec = SoundengineExecuteActionOnEventArgs::new(
         SoundEngineObjectRef::name("Play_Test"),
         ActionOnEventType::Stop,
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
         500,
         AkCurveInterpolation::Linear,
     );
@@ -978,14 +976,13 @@ fn soundengine_actions_seek_and_events_roundtrip() {
         json!({"playingId": 42, "transitionDuration": 100, "fadeCurve": 5})
     );
 
-    let seek = SoundengineSeekOnEventArgs::new(
+    let seek = SoundengineSeekOnEventArgs::position(
+        1000,
         SoundEngineObjectRef::name("Play_Test"),
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
         true,
         42,
-    )
-    .position(1000)
-    .percent(50.0);
+    );
     assert_eq!(
         serde_json::to_value(seek).unwrap(),
         json!({
@@ -993,13 +990,30 @@ fn soundengine_actions_seek_and_events_roundtrip() {
             "gameObject": 1,
             "seekToNearestMarker": true,
             "playingId": 42,
-            "position": 1000,
+            "position": 1000
+        })
+    );
+
+    let seek_pct = SoundengineSeekOnEventArgs::percent(
+        50.0,
+        SoundEngineObjectRef::name("Play_Test"),
+        GameObjectRef::id(1),
+        true,
+        42,
+    );
+    assert_eq!(
+        serde_json::to_value(seek_pct).unwrap(),
+        json!({
+            "event": "Play_Test",
+            "gameObject": 1,
+            "seekToNearestMarker": true,
+            "playingId": 42,
             "percent": 50.0
         })
     );
 
     let trigger = SoundenginePostTriggerArgs::new(SoundEngineObjectRef::name("MyTrigger"))
-        .game_object(GameObjectRef::game_object(3));
+        .game_object(GameObjectRef::id(3));
     assert_eq!(
         serde_json::to_value(trigger).unwrap(),
         json!({"trigger": "MyTrigger", "gameObject": 3})
@@ -1020,7 +1034,7 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     };
 
     let aux = SoundengineSetGameObjectAuxSendValuesArgs::new(
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
         vec![AuxSendValue::new(
             GameObjectRef::id(1),
             SoundEngineObjectRef::name("MyAuxBus"),
@@ -1036,7 +1050,7 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     );
 
     let positions = SoundengineSetMultiplePositionsArgs::new(
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
         vec![Position::origin().into()],
         MultiPositionType::MultiSources,
     );
@@ -1056,8 +1070,8 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     );
 
     let listeners = SoundengineSetListenersArgs::new(
-        GameObjectRef::game_object(1),
-        vec![GameObjectRef::game_object(2)],
+        GameObjectRef::id(1),
+        vec![GameObjectRef::id(2)],
     );
     assert_eq!(
         serde_json::to_value(listeners).unwrap(),
@@ -1065,7 +1079,7 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     );
 
     let spatial = SoundengineSetListenerSpatializationArgs::new(
-        GameObjectRef::game_object(1),
+        GameObjectRef::id(1),
         true,
         1,
         vec![0.0, -6.0],
@@ -1076,8 +1090,8 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     );
 
     let occ = SoundengineSetObjectObstructionAndOcclusionArgs::new(
-        GameObjectRef::game_object(1),
-        GameObjectRef::game_object(2),
+        GameObjectRef::id(1),
+        GameObjectRef::id(2),
         0.5,
         0.25,
     );
@@ -1086,15 +1100,15 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
         json!({"emitter": 1, "listener": 2, "obstructionLevel": 0.5, "occlusionLevel": 0.25})
     );
 
-    let scaling = SoundengineSetScalingFactorArgs::new(GameObjectRef::game_object(1), 0.75);
+    let scaling = SoundengineSetScalingFactorArgs::new(GameObjectRef::id(1), 0.75);
     assert_eq!(
         serde_json::to_value(scaling).unwrap(),
         json!({"gameObject": 1, "attenuationScalingFactor": 0.75})
     );
 
     let bus_vol = SoundengineSetGameObjectOutputBusVolumeArgs::new(
-        GameObjectRef::game_object(1),
-        GameObjectRef::game_object(2),
+        GameObjectRef::id(1),
+        GameObjectRef::id(2),
         -6.0,
     );
     assert_eq!(
@@ -1103,7 +1117,7 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
     );
 
     let reset = SoundengineResetRtpcValueArgs::new(SoundEngineObjectRef::name("Volume"))
-        .game_object(GameObjectRef::game_object(1));
+        .game_object(GameObjectRef::id(1));
     assert_eq!(
         serde_json::to_value(reset).unwrap(),
         json!({"rtpc": "Volume", "gameObject": 1})
@@ -1121,7 +1135,7 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
         json!({"soundBank": "Init"})
     );
 
-    let stop_all = SoundengineStopAllArgs::new().game_object(GameObjectRef::game_object(1));
+    let stop_all = SoundengineStopAllArgs::new().game_object(GameObjectRef::id(1));
     assert_eq!(
         serde_json::to_value(stop_all).unwrap(),
         json!({"gameObject": 1})
@@ -1158,8 +1172,7 @@ fn object_introspection_roundtrip() {
     assert_eq!(types.types[0].class_id, 65552);
     assert_eq!(types.types[1].object_type, "ActorMixer");
 
-    let names_args =
-        CoreObjectGetPropertyAndReferenceNamesArgs::new().object(ObjectRef::guid("{OBJ-1}"));
+    let names_args = CoreObjectGetPropertyAndReferenceNamesArgs::object(ObjectRef::id("{OBJ-1}"));
     assert_eq!(
         serde_json::to_value(names_args).unwrap(),
         json!({"object": "{OBJ-1}"})
@@ -1171,7 +1184,7 @@ fn object_introspection_roundtrip() {
     assert_eq!(names.names, vec!["Volume", "OutputBus"]);
 
     let info_args =
-        CoreObjectGetPropertyInfoArgs::new(Property::Volume).object(ObjectRef::guid("{OBJ-1}"));
+        CoreObjectGetPropertyInfoArgs::object(ObjectRef::id("{OBJ-1}"), Property::Volume);
     assert_eq!(
         serde_json::to_value(info_args).unwrap(),
         json!({"object": "{OBJ-1}", "property": "Volume"})
@@ -1194,9 +1207,9 @@ fn object_introspection_roundtrip() {
     assert_eq!(supports.unlink, Some(false));
 
     let is_linked = CoreObjectIsLinkedArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
+        ObjectRef::id("{OBJ-1}"),
         Property::Volume,
-        PlatformRef::Name("Windows".to_string()),
+        PlatformRef::name("Windows"),
     );
     assert_eq!(
         serde_json::to_value(is_linked).unwrap(),
@@ -1207,8 +1220,8 @@ fn object_introspection_roundtrip() {
     assert_eq!(linked_resp.linked, Some(true));
 
     let is_enabled = CoreObjectIsPropertyEnabledArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
-        PlatformRef::Name("Windows".to_string()),
+        ObjectRef::id("{OBJ-1}"),
+        PlatformRef::name("Windows"),
         Property::Volume,
     );
     assert_eq!(
@@ -1220,9 +1233,9 @@ fn object_introspection_roundtrip() {
     assert_eq!(enabled_resp.enabled, Some(false));
 
     let set_linked = CoreObjectSetLinkedArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
+        ObjectRef::id("{OBJ-1}"),
         Property::Volume,
-        PlatformRef::Name("Windows".to_string()),
+        PlatformRef::name("Windows"),
         true,
     );
     assert_eq!(
@@ -1231,8 +1244,8 @@ fn object_introspection_roundtrip() {
     );
 
     let set_groups = CoreObjectSetStateGroupsArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
-        vec![ObjectRef::guid("{STATE-GROUP-1}")],
+        ObjectRef::id("{OBJ-1}"),
+        vec![ObjectRef::id("{STATE-GROUP-1}")],
     );
     assert_eq!(
         serde_json::to_value(set_groups).unwrap(),
@@ -1240,7 +1253,7 @@ fn object_introspection_roundtrip() {
     );
 
     let set_props = CoreObjectSetStatePropertiesArgs::new(
-        ObjectRef::guid("{OBJ-1}"),
+        ObjectRef::id("{OBJ-1}"),
         vec!["Volume".to_string(), "Pitch".to_string()],
     );
     assert_eq!(
@@ -1256,18 +1269,16 @@ fn singles_roundtrip() {
     use wwise_waapi::api::generated::ak::wwise::core::sound::CoreSoundSetActiveSourceArgs;
     use wwise_waapi::api::generated::primitives::OnCurveUpdate;
 
-    let active = CoreSoundSetActiveSourceArgs::new(
-        ObjectRef::guid("{SOUND-1}"),
-        ObjectRef::guid("{SOURCE-1}"),
-    )
-    .platform(PlatformRef::Name("Windows".to_string()));
+    let active =
+        CoreSoundSetActiveSourceArgs::new(ObjectRef::id("{SOUND-1}"), ObjectRef::id("{SOURCE-1}"))
+            .platform(PlatformRef::name("Windows"));
     assert_eq!(
         serde_json::to_value(active).unwrap(),
         json!({"sound": "{SOUND-1}", "source": "{SOURCE-1}", "platform": "Windows"})
     );
 
     let range = CoreGameParameterSetRangeArgs::new(
-        ObjectRef::guid("{GAMEPARAM-1}"),
+        ObjectRef::id("{GAMEPARAM-1}"),
         -100.0,
         0.0,
         OnCurveUpdate::Stretch,
@@ -1277,7 +1288,7 @@ fn singles_roundtrip() {
         json!({"object": "{GAMEPARAM-1}", "min": -100.0, "max": 0.0, "onCurveUpdate": "stretch"})
     );
     let preserve = CoreGameParameterSetRangeArgs::new(
-        ObjectRef::guid("{GAMEPARAM-1}"),
+        ObjectRef::id("{GAMEPARAM-1}"),
         0.0,
         100.0,
         OnCurveUpdate::PreserveX,
@@ -1303,7 +1314,7 @@ fn blend_container_roundtrip() {
 
     let add = CoreBlendContainerAddAssignmentArgs::new(
         "{TRACK-1}".to_string(),
-        ObjectRef::guid("{CHILD-1}"),
+        ObjectRef::id("{CHILD-1}"),
     )
     .index(0)
     .edges(vec![BlendEdge {
@@ -1332,7 +1343,7 @@ fn blend_container_roundtrip() {
     assert_eq!(add_resp.edges.len(), 1);
 
     let add_track =
-        CoreBlendContainerAddTrackArgs::new(ObjectRef::guid("{BLEND-1}"), "Track A".to_string());
+        CoreBlendContainerAddTrackArgs::new(ObjectRef::id("{BLEND-1}"), "Track A".to_string());
     assert_eq!(
         serde_json::to_value(add_track).unwrap(),
         json!({"object": "{BLEND-1}", "name": "Track A"})
@@ -1367,7 +1378,7 @@ fn blend_container_roundtrip() {
 
     let remove = CoreBlendContainerRemoveAssignmentArgs::new(
         "{TRACK-1}".to_string(),
-        ObjectRef::guid("{CHILD-1}"),
+        ObjectRef::id("{CHILD-1}"),
     );
     assert_eq!(
         serde_json::to_value(remove).unwrap(),
@@ -1397,7 +1408,7 @@ fn soundbank_roundtrip() {
                     SoundBankInclusionType::Event,
                     SoundBankInclusionType::Structure,
                 ])
-                .events(vec![ObjectRef::guid("{EVENT-1}")])
+                .events(vec![ObjectRef::id("{EVENT-1}")])
                 .rebuild(true),
         ])
         .skip_languages(false)
@@ -1425,7 +1436,7 @@ fn soundbank_roundtrip() {
     assert_eq!(gen_resp.logs[0].severity, LogSeverity::Message);
     assert_eq!(gen_resp.logs[0].message_id, "SB-1");
 
-    let get_inc = CoreSoundbankGetInclusionsArgs::new(ObjectRef::guid("{BANK-1}"));
+    let get_inc = CoreSoundbankGetInclusionsArgs::new(ObjectRef::id("{BANK-1}"));
     assert_eq!(
         serde_json::to_value(get_inc).unwrap(),
         json!({"soundbank": "{BANK-1}"})
@@ -1444,9 +1455,9 @@ fn soundbank_roundtrip() {
     );
 
     let set_inc = CoreSoundbankSetInclusionsArgs::new(
-        ObjectRef::guid("{BANK-1}"),
+        ObjectRef::id("{BANK-1}"),
         vec![
-            SoundBankInclusion::new(ObjectRef::guid("{OBJ-1}"))
+            SoundBankInclusion::new(ObjectRef::id("{OBJ-1}"))
                 .filter(SoundBankInclusionFilter::Events),
         ],
         SoundBankInclusionOperation::Add,
@@ -1467,11 +1478,8 @@ fn soundbank_roundtrip() {
     );
 
     let convert = CoreSoundbankConvertExternalSourcesArgs::new(vec![
-        ExternalSourceInfo::new(
-            PlatformRef::Name("Mac".to_string()),
-            "/in/file.wem".to_string(),
-        )
-        .output("/out/file.wem".to_string()),
+        ExternalSourceInfo::new(PlatformRef::name("Mac"), "/in/file.wem".to_string())
+            .output("/out/file.wem".to_string()),
     ]);
     assert_eq!(
         serde_json::to_value(convert).unwrap(),
@@ -1489,21 +1497,21 @@ fn audio_mute_convert_and_import_roundtrip() {
     };
     use wwise_waapi::api::generated::primitives::LogSeverity;
 
-    let mute = CoreAudioMuteArgs::new(vec![ObjectRef::guid("{OBJ-1}")], true);
+    let mute = CoreAudioMuteArgs::new(vec![ObjectRef::id("{OBJ-1}")], true);
     assert_eq!(
         serde_json::to_value(mute).unwrap(),
         json!({"objects": ["{OBJ-1}"], "value": true})
     );
 
-    let solo = CoreAudioSoloArgs::new(vec![ObjectRef::guid("{OBJ-1}")], false);
+    let solo = CoreAudioSoloArgs::new(vec![ObjectRef::id("{OBJ-1}")], false);
     assert_eq!(
         serde_json::to_value(solo).unwrap(),
         json!({"objects": ["{OBJ-1}"], "value": false})
     );
 
     let convert = CoreAudioConvertArgs::new(
-        vec![ObjectRef::guid("{OBJ-1}")],
-        vec![PlatformRef::Name("Mac".to_string())],
+        vec![ObjectRef::id("{OBJ-1}")],
+        vec![PlatformRef::name("Mac")],
         vec![wwise_waapi::api::LanguageRef::name("English(US)")],
     );
     assert_eq!(
@@ -1522,7 +1530,7 @@ fn audio_mute_convert_and_import_roundtrip() {
         "createNew".to_string(),
         "/tmp/import.tsv".to_string(),
     )
-    .import_location(ObjectRef::guid("{LOC-1}"))
+    .import_location(ObjectRef::id("{LOC-1}"))
     .auto_add_to_source_control(false);
     assert_eq!(
         serde_json::to_value(import).unwrap(),
@@ -1536,8 +1544,8 @@ fn audio_mute_convert_and_import_roundtrip() {
     );
 
     let set_plugin = CoreAudioSetConversionPluginArgs::new(
-        ObjectRef::guid("{CONV-1}"),
-        PlatformRef::Name("Mac".to_string()),
+        ObjectRef::id("{CONV-1}"),
+        PlatformRef::name("Mac"),
         "PCM".to_string(),
     );
     assert_eq!(
@@ -1842,7 +1850,7 @@ fn remaining_topic_payloads_deserialize() {
     }))
     .unwrap();
     assert_eq!(registered.time, 10);
-    assert!(matches!(registered.game_object_id, GameObjectRef::Id(1001)));
+    assert_eq!(registered.game_object_id, GameObjectRef::id(1001));
     assert_eq!(registered.game_object_name, "Emitter");
     let unregistered: CoreProfilerGameObjectUnregisteredPayload = serde_json::from_value(json!({
         "time": 11,
@@ -1850,10 +1858,7 @@ fn remaining_topic_payloads_deserialize() {
         "gameObjectName": "Listener"
     }))
     .unwrap();
-    assert!(matches!(
-        unregistered.game_object_id,
-        GameObjectRef::Id(1002)
-    ));
+    assert_eq!(unregistered.game_object_id, GameObjectRef::id(1002));
 
     // profiler.gameObjectReset (empty)
     let _reset: CoreProfilerGameObjectResetPayload = serde_json::from_value(json!({})).unwrap();
@@ -1900,10 +1905,7 @@ fn remaining_topic_payloads_deserialize() {
     );
     assert_eq!(capture_log.object_name.as_deref(), Some("MyObj"));
     assert_eq!(capture_log.time, 20);
-    assert!(matches!(
-        capture_log.game_object_id,
-        Some(GameObjectRef::Id(1001))
-    ));
+    assert_eq!(capture_log.game_object_id, Some(GameObjectRef::id(1001)));
     assert_eq!(capture_log.game_object_name.as_deref(), Some("Emitter"));
     assert_eq!(capture_log.playing_id, Some(7));
     assert_eq!(capture_log.description, "desc");
@@ -1942,10 +1944,8 @@ fn remaining_topic_payloads_deserialize() {
     }))
     .unwrap();
     assert_eq!(commands.platforms.len(), 2);
-    assert!(
-        matches!(&commands.platforms[0], wwise_waapi::api::PlatformRef::Guid(s) if s == "{GUID1}")
-    );
-    assert!(matches!(&commands.platforms[1], wwise_waapi::api::PlatformRef::Name(s) if s == "Mac"));
+    assert_eq!(commands.platforms[0].as_str(), "{GUID1}");
+    assert_eq!(commands.platforms[1].as_str(), "Mac");
     assert_eq!(commands.command, "Run");
     assert_eq!(commands.objects[0].id.as_deref(), Some("{C}"));
 
@@ -2071,7 +2071,7 @@ fn new_2025_endpoints_roundtrip() {
 
     // mediaPool.get: args, options, and wrapped "return" response.
     let media_get = CoreMediaPoolGetArgs::new()
-        .databases(vec![ObjectRef::guid("{DB-1}")])
+        .databases(vec![ObjectRef::id("{DB-1}")])
         .search_text("footsteps")
         .max_results(10);
     assert_eq!(
@@ -2127,12 +2127,12 @@ fn new_2025_endpoints_roundtrip() {
     assert_eq!(set_resp.time, 1234);
 
     // workUnit.load / unload
-    let load = CoreWorkUnitLoadArgs::new(ObjectRef::guid("{WU-1}"));
+    let load = CoreWorkUnitLoadArgs::new(ObjectRef::id("{WU-1}"));
     assert_eq!(
         serde_json::to_value(load).unwrap(),
         json!({"object": "{WU-1}"})
     );
-    let unload = CoreWorkUnitUnloadArgs::new(ObjectRef::guid("{WU-1}"));
+    let unload = CoreWorkUnitUnloadArgs::new(ObjectRef::id("{WU-1}"));
     assert_eq!(
         serde_json::to_value(unload).unwrap(),
         json!({"object": "{WU-1}"})
@@ -2306,13 +2306,9 @@ fn schema_discovered_endpoints_roundtrip() {
     );
 
     // audioSourcePeaks.getMinMaxPeaksInRegion
-    let peaks_args = CoreAudioSourcePeaksGetMinMaxPeaksInRegionArgs::new(
-        ObjectRef::guid("{SRC-1}"),
-        0.0,
-        1.5,
-        10,
-    )
-    .get_cross_channel_peaks(true);
+    let peaks_args =
+        CoreAudioSourcePeaksGetMinMaxPeaksInRegionArgs::new(ObjectRef::id("{SRC-1}"), 0.0, 1.5, 10)
+            .get_cross_channel_peaks(true);
     assert_eq!(
         serde_json::to_value(peaks_args).unwrap(),
         json!({
@@ -2355,8 +2351,7 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
 
     // 1. Canonical types + explicit domain constructors in Args::new(...)
     let parent_guid = String::from("{11111111-1111-1111-1111-111111111111}");
-    let create =
-        CoreObjectCreateArgs::new(ObjectRef::guid(&parent_guid), ObjectType::Sound, "Laser");
+    let create = CoreObjectCreateArgs::new(ObjectRef::id(&parent_guid), ObjectType::Sound, "Laser");
     assert_eq!(
         serde_json::to_value(create).unwrap(),
         json!({
@@ -2372,13 +2367,13 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
         serde_json::to_value(delete_path).unwrap(),
         json!({"object": r"\Containers\Default Work Unit\Laser"})
     );
-    let delete_guid = CoreObjectDeleteArgs::new(ObjectRef::guid(&parent_guid));
+    let delete_guid = CoreObjectDeleteArgs::new(ObjectRef::id(&parent_guid));
     assert_eq!(
         serde_json::to_value(delete_guid).unwrap(),
         json!({"object": "{11111111-1111-1111-1111-111111111111}"})
     );
 
-    let rename = CoreObjectSetNameArgs::new(ObjectRef::guid(&parent_guid), "LaserRenamed");
+    let rename = CoreObjectSetNameArgs::new(ObjectRef::id(&parent_guid), "LaserRenamed");
     assert_eq!(
         serde_json::to_value(rename).unwrap(),
         json!({
@@ -2387,7 +2382,7 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
         })
     );
     let set_prop =
-        CoreObjectSetPropertyArgs::new(ObjectRef::guid(&parent_guid), Property::Volume, -4.5);
+        CoreObjectSetPropertyArgs::new(ObjectRef::id(&parent_guid), Property::Volume, -4.5);
     assert_eq!(
         serde_json::to_value(set_prop).unwrap(),
         json!({
@@ -2397,18 +2392,18 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
         })
     );
 
-    // CoreObjectGetArgs::new(ObjectQuery) and CoreObjectGetArgs::from_waql
-    let get_path = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers\Default Work Unit"));
+    // CoreObjectGetArgs::from(ObjectQuery) and CoreObjectGetArgs::waql
+    let get_path = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
     assert_eq!(
         serde_json::to_value(get_path).unwrap(),
         json!({"from": {"path": [r"\Containers\Default Work Unit"]}})
     );
-    let get_id = CoreObjectGetArgs::new(ObjectQuery::id(&parent_guid));
+    let get_id = CoreObjectGetArgs::from(ObjectQuery::id(&parent_guid));
     assert_eq!(
         serde_json::to_value(get_id).unwrap(),
         json!({"from": {"id": ["{11111111-1111-1111-1111-111111111111}"]}})
     );
-    let get_type = CoreObjectGetArgs::new(ObjectQuery::of_type(ObjectType::Sound));
+    let get_type = CoreObjectGetArgs::from(ObjectQuery::of_type(ObjectType::Sound));
     assert_eq!(
         serde_json::to_value(get_type).unwrap(),
         json!({"from": {"ofType": ["Sound"]}})
@@ -2417,7 +2412,7 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
         CoreObjectGetOptions::new().return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
 
     // CoreObjectSetArgs::from_item(CoreObjectSetItem)
-    let item = CoreObjectSetItem::new(ObjectRef::guid(&parent_guid))
+    let item = CoreObjectSetItem::new(ObjectRef::id(&parent_guid))
         .name("LaserV2")
         .property(Property::Volume, -6.0);
     let set_from_item = CoreObjectSetArgs::from_item(item);
@@ -2495,7 +2490,7 @@ fn unified_return_fields_options_accessors_and_errors_roundtrip() {
     );
 
     let prop_changed_opts =
-        CoreObjectPropertyChangedOptions::new(ObjectRef::guid("{OBJ-1}"), Property::Volume)
+        CoreObjectPropertyChangedOptions::new(ObjectRef::id("{OBJ-1}"), Property::Volume)
             .return_fields([ObjectReturnField::Id, ObjectReturnField::custom("path")]);
     assert_eq!(
         serde_json::to_value(prop_changed_opts).unwrap(),
@@ -2690,18 +2685,10 @@ fn into_constructor_helpers_roundtrip() {
         json!("{LANG-1}")
     );
 
-    // GameObjectRef::new / id / game_object
+    // GameObjectRef::id
     assert_eq!(
-        serde_json::to_value(GameObjectRef::new(1001)).unwrap(),
+        serde_json::to_value(GameObjectRef::id(1001)).unwrap(),
         json!(1001)
-    );
-    assert_eq!(
-        serde_json::to_value(GameObjectRef::id(1002)).unwrap(),
-        json!(1002)
-    );
-    assert_eq!(
-        serde_json::to_value(GameObjectRef::game_object(1003)).unwrap(),
-        json!(1003)
     );
 
     // ObjectQuery constructor helpers
@@ -3709,7 +3696,7 @@ fn audio_peaks_and_log_add_item_roundtrip() {
     use wwise_waapi::prelude::*;
 
     let peaks_args = CoreAudioSourcePeaksGetMinMaxPeaksInTrimmedRegionArgs::new(
-        ObjectRef::guid("{SRC-PEAK-1}"),
+        ObjectRef::id("{SRC-PEAK-1}"),
         250,
     )
     .get_cross_channel_peaks(true);
@@ -3768,7 +3755,7 @@ fn profiler_meters_and_save_capture_roundtrip() {
         json!({"object": r"\Busses\Default Work Unit\Main Audio Bus"})
     );
 
-    let unreg_meter = CoreProfilerUnregisterMeterArgs::new(ObjectRef::guid("{BUS-1}"));
+    let unreg_meter = CoreProfilerUnregisterMeterArgs::new(ObjectRef::id("{BUS-1}"));
     assert_eq!(
         serde_json::to_value(unreg_meter).unwrap(),
         json!({"object": "{BUS-1}"})

@@ -29,7 +29,7 @@ async fn get_sound_fields(
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(id)),
+            CoreObjectGetArgs::from(ObjectQuery::id(id)),
             ObjectReturnOptions::new().return_fields(fields),
         )
         .await
@@ -102,9 +102,9 @@ async fn soundbank_and_audio_sequence() {
         .core()
         .soundbank()
         .set_inclusions(CoreSoundbankSetInclusionsArgs::new(
-            ObjectRef::guid(soundbank_id.as_str()),
+            ObjectRef::id(soundbank_id.as_str()),
             vec![
-                SoundBankInclusion::new(ObjectRef::guid(sound_id.as_str()))
+                SoundBankInclusion::new(ObjectRef::id(sound_id.as_str()))
                     .filter(SoundBankInclusionFilter::Structures)
                     .filter(SoundBankInclusionFilter::Media),
             ],
@@ -117,16 +117,13 @@ async fn soundbank_and_audio_sequence() {
         .wwise()
         .core()
         .soundbank()
-        .get_inclusions(CoreSoundbankGetInclusionsArgs::new(ObjectRef::guid(
+        .get_inclusions(CoreSoundbankGetInclusionsArgs::new(ObjectRef::id(
             soundbank_id.as_str(),
         )))
         .await
         .expect("get inclusions");
     assert_eq!(inclusions.inclusions.len(), 1);
-    match &inclusions.inclusions[0].object {
-        ObjectRef::Guid(g) => assert_eq!(g, &sound_id),
-        other => panic!("expected inclusion object GUID, got {other:?}"),
-    }
+    assert_eq!(inclusions.inclusions[0].object.as_str(), sound_id.as_str());
 
     // 2. generate (in-memory, writeToDisk false).
     let gen_resp = client
@@ -155,7 +152,7 @@ async fn soundbank_and_audio_sequence() {
         .core()
         .audio()
         .mute(CoreAudioMuteArgs::new(
-            vec![ObjectRef::guid(sound_id.as_str())],
+            vec![ObjectRef::id(sound_id.as_str())],
             true,
         ))
         .await
@@ -188,7 +185,7 @@ async fn soundbank_and_audio_sequence() {
         .core()
         .audio()
         .solo(CoreAudioSoloArgs::new(
-            vec![ObjectRef::guid(sound_id.as_str())],
+            vec![ObjectRef::id(sound_id.as_str())],
             true,
         ))
         .await
@@ -221,7 +218,7 @@ async fn soundbank_and_audio_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(
             soundbank_id.as_str(),
         )))
         .await
@@ -230,9 +227,7 @@ async fn soundbank_and_audio_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            sound_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(sound_id.as_str())))
         .await
         .expect("delete sound");
 

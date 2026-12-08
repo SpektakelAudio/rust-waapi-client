@@ -21,17 +21,8 @@ pub struct CoreObjectGetArgs {
 }
 
 impl CoreObjectGetArgs {
-    /// Creates a new [`CoreObjectGetArgs`] starting from a `from` [`ObjectQuery`].
-    pub fn new(from: ObjectQuery) -> Self {
-        Self {
-            waql: None,
-            from: Some(from),
-            transform: None,
-        }
-    }
-
     /// Creates a new [`CoreObjectGetArgs`] from a WAQL query string.
-    pub fn from_waql(waql: impl Into<String>) -> Self {
+    pub fn waql(waql: impl Into<String>) -> Self {
         Self {
             waql: Some(waql.into()),
             from: None,
@@ -39,16 +30,13 @@ impl CoreObjectGetArgs {
         }
     }
 
-    /// Specifies a query in the WAQL language.
-    pub fn waql(mut self, waql: impl Into<String>) -> Self {
-        self.waql = Some(waql.into());
-        self
-    }
-
-    /// Sets the query starting point (`from`).
-    pub fn from(mut self, from: ObjectQuery) -> Self {
-        self.from = Some(from);
-        self
+    /// Creates a new [`CoreObjectGetArgs`] from a `from` [`ObjectQuery`].
+    pub fn from(from: ObjectQuery) -> Self {
+        Self {
+            waql: None,
+            from: Some(from),
+            transform: None,
+        }
     }
 
     /// Sets the sequential transformations applied to the object list returned by `from`.

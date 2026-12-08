@@ -46,8 +46,8 @@ async fn soundengine_extended_sequence() {
     let rtpc_name = format!("WaapiSeqTestRtpc_{suffix}");
     let event_name = format!("WaapiSeqTestEvent_{suffix}");
 
-    let listener = GameObjectRef::game_object(2101);
-    let emitter = GameObjectRef::game_object(2102);
+    let listener = GameObjectRef::id(2101);
+    let emitter = GameObjectRef::id(2102);
     client
         .soundengine()
         .register_game_obj(SoundengineRegisterGameObjArgs::new(
@@ -87,7 +87,7 @@ async fn soundengine_extended_sequence() {
         .object()
         .create(
             CoreObjectCreateArgs::new(
-                ObjectRef::guid(switch_group_id.as_str()),
+                ObjectRef::id(switch_group_id.as_str()),
                 ObjectType::Switch,
                 switch_name.clone(),
             )
@@ -118,7 +118,7 @@ async fn soundengine_extended_sequence() {
         .object()
         .create(
             CoreObjectCreateArgs::new(
-                ObjectRef::guid(state_group_id.as_str()),
+                ObjectRef::id(state_group_id.as_str()),
                 ObjectType::State,
                 state_name.clone(),
             )
@@ -137,7 +137,7 @@ async fn soundengine_extended_sequence() {
         .object()
         .create(
             CoreObjectCreateArgs::new(
-                ObjectRef::guid(master_bus_id.as_str()),
+                ObjectRef::id(master_bus_id.as_str()),
                 ObjectType::AuxBus,
                 aux_bus_name.clone(),
             )
@@ -219,7 +219,7 @@ async fn soundengine_extended_sequence() {
     let got_switch = client
         .soundengine()
         .get_switch(
-            SoundengineGetSwitchArgs::new(ObjectRef::guid(switch_group_id.as_str()))
+            SoundengineGetSwitchArgs::new(ObjectRef::id(switch_group_id.as_str()))
                 .game_object(emitter),
             id_name.clone(),
         )
@@ -238,7 +238,7 @@ async fn soundengine_extended_sequence() {
     let got_state = client
         .soundengine()
         .get_state(
-            SoundengineGetStateArgs::new(ObjectRef::guid(state_group_id.as_str())),
+            SoundengineGetStateArgs::new(ObjectRef::id(state_group_id.as_str())),
             ObjectReturnOptions::new()
                 .return_fields(vec![ObjectReturnField::Id, ObjectReturnField::Type]),
         )
@@ -386,7 +386,7 @@ async fn soundengine_extended_sequence() {
             .wwise()
             .core()
             .object()
-            .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(id.as_str())))
+            .delete(CoreObjectDeleteArgs::new(ObjectRef::id(id.as_str())))
             .await
             .expect("delete created object");
     }

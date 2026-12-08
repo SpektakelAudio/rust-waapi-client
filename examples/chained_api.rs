@@ -19,7 +19,7 @@ fn main() -> WaapiResult<()> {
         info.display_name, info.version.display_name
     );
 
-    let get_args = CoreObjectGetArgs::new(ObjectQuery::path(r"\Containers"));
+    let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers"));
     let get_options = CoreObjectGetOptions::new().return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,

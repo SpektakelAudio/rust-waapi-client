@@ -152,7 +152,7 @@ async fn audio_import_base64_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(imported_sound_id)).transform(vec![
+            CoreObjectGetArgs::from(ObjectQuery::id(imported_sound_id)).transform(vec![
                 Transform::Select {
                     select: vec![TransformSelect::Children],
                 },
@@ -182,7 +182,7 @@ async fn audio_import_base64_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::path(DEFAULT_WORK_UNIT_PATH)),
+            CoreObjectGetArgs::from(ObjectQuery::path(DEFAULT_WORK_UNIT_PATH)),
             CoreObjectGetOptions::new().return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
@@ -206,7 +206,7 @@ async fn audio_import_base64_sequence() {
         .core()
         .object()
         .get(
-            CoreObjectGetArgs::new(ObjectQuery::id(imported_sound_id)),
+            CoreObjectGetArgs::from(ObjectQuery::id(imported_sound_id)),
             CoreObjectGetOptions::new().return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
@@ -282,9 +282,7 @@ async fn audio_import_base64_sequence() {
         .wwise()
         .core()
         .object()
-        .delete(CoreObjectDeleteArgs::new(ObjectRef::guid(
-            mixer_id.as_str(),
-        )))
+        .delete(CoreObjectDeleteArgs::new(ObjectRef::id(mixer_id.as_str())))
         .await
         .expect("Failed to delete import test ActorMixer");
 
