@@ -108,7 +108,7 @@ async fn audio_import_base64_sequence() {
     .import_operation(ImportOperation::ReplaceExisting)
     .default(ImportDefaults::new().object_type(ObjectType::Sound));
 
-    let import_opts = CoreAudioImportOptions::new().return_fields(vec![
+    let import_opts = CoreAudioImportOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -157,7 +157,7 @@ async fn audio_import_base64_sequence() {
                     select: vec![TransformSelect::Children],
                 },
             ]),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -183,7 +183,7 @@ async fn audio_import_base64_sequence() {
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::path(DEFAULT_WORK_UNIT_PATH)),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -207,7 +207,7 @@ async fn audio_import_base64_sequence() {
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::id(imported_sound_id)),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Notes,

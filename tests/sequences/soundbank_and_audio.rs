@@ -30,7 +30,7 @@ async fn get_sound_fields(
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::id(id)),
-            ObjectReturnOptions::new().return_fields(fields),
+            ObjectReturnOptions::from_return_fields(fields),
         )
         .await
         .expect("get sound");
@@ -64,7 +64,7 @@ async fn soundbank_and_audio_sequence() {
             ])
             .import_operation(ImportOperation::ReplaceExisting)
             .default(ImportDefaults::new().object_type(ObjectType::Sound)),
-            CoreAudioImportOptions::new().return_fields(vec![
+            CoreAudioImportOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,

@@ -21,7 +21,7 @@ fn main() -> WaapiResult<()> {
     let args = CoreObjectGetArgs::waql("$ from type Sound");
 
     // Request the name, @Volume property, and @OutputBus reference for each result.
-    let options = CoreObjectGetOptions::new().return_fields([
+    let options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Name,
         ObjectReturnField::property(Property::Volume),
         ObjectReturnField::property(Property::OutputBus),

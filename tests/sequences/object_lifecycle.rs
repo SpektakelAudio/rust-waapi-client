@@ -20,7 +20,7 @@ async fn actor_mixer_and_container_lifecycle_sequence() {
         .await
         .expect("Failed to connect to Wwise WAAPI on ws://127.0.0.1:8080/waapi");
 
-    let base_return_opts = CoreObjectGetOptions::new().return_fields(vec![
+    let base_return_opts = CoreObjectGetOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -141,13 +141,13 @@ async fn actor_mixer_and_container_lifecycle_sequence() {
         .wwise()
         .core()
         .object()
-        .set(set_args, CoreObjectSetOptions::new())
+        .set(set_args, CoreObjectSetOptions::default())
         .await
         .expect("Failed to rename container and set volume");
 
     // 6. Get the container again with the new name to check naming and volume
     let renamed_container_path = format!(r"{}\{}", actor_mixer_path, RENAMED_CONTAINER_NAME);
-    let get_with_volume_opts = CoreObjectGetOptions::new().return_fields(vec![
+    let get_with_volume_opts = CoreObjectGetOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -275,7 +275,7 @@ async fn nested_hierarchy_and_batch_set_sequence() {
     assert_eq!(created_root.children.len(), 1);
 
     // 2. Query descendants and verify types, class_ids, notes, and initial properties
-    let detail_opts = CoreObjectGetOptions::new().return_fields(vec![
+    let detail_opts = CoreObjectGetOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Notes,
@@ -376,7 +376,7 @@ async fn nested_hierarchy_and_batch_set_sequence() {
         .object()
         .set(
             set_args,
-            CoreObjectSetOptions::new().return_fields(vec![
+            CoreObjectSetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -497,8 +497,10 @@ async fn nested_hierarchy_and_batch_set_sequence() {
                     select: vec![TransformSelect::Children],
                 },
             ]),
-            CoreObjectGetOptions::new()
-                .return_fields(vec![ObjectReturnField::Id, ObjectReturnField::Name]),
+            CoreObjectGetOptions::from_return_fields(vec![
+                ObjectReturnField::Id,
+                ObjectReturnField::Name,
+            ]),
         )
         .await
         .expect("Failed to query Default Work Unit children");

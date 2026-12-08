@@ -905,6 +905,19 @@ def gen_wwise_object(ctx):
     lines.append("        self.notes.as_deref()")
     lines.append("    }")
     lines.append("")
+    lines.append("    /// Returns an [`ObjectRef`] identifying this object, preferring `Id`, then `Path`, then `Name`.")
+    lines.append("    pub fn object_ref(&self) -> Option<ObjectRef> {")
+    lines.append("        if let Some(id) = self.id.as_deref() {")
+    lines.append("            Some(ObjectRef::id(id))")
+    lines.append("        } else if let Some(path) = self.path.as_deref() {")
+    lines.append("            Some(ObjectRef::path(path))")
+    lines.append("        } else if let Some(name) = self.name.as_deref() {")
+    lines.append("            Some(ObjectRef::name(name))")
+    lines.append("        } else {")
+    lines.append("            None")
+    lines.append("        }")
+    lines.append("    }")
+    lines.append("")
     lines.append("    /// Look up a property value in `extra` (checks `\"@Property\"` first, then `\"Property\"`).")
     lines.append("    pub fn property(&self, prop: Property) -> Option<&serde_json::Value> {")
     lines.append("        self.extra")
@@ -2734,15 +2747,10 @@ pub struct ObjectReturnOptions {
 }
 
 impl ObjectReturnOptions {
-    /// Creates a new [`ObjectReturnOptions`] with default settings.
-    pub fn new() -> Self {
-        Self::default()
-    }
-
     /// Creates an [`ObjectReturnOptions`] requesting the four standard object fields
     /// (`Id`, `Name`, `Type`, and `Path`).
     pub fn basic() -> Self {
-        Self::new().return_fields([
+        Self::from_return_fields([
             ObjectReturnField::Id,
             ObjectReturnField::Name,
             ObjectReturnField::Type,
@@ -2750,15 +2758,14 @@ impl ObjectReturnOptions {
         ])
     }
 
-    /// Specifies the fields or `@Property` expressions to return for each object.
-    pub fn return_fields(mut self, fields: impl Into<Vec<ObjectReturnField>>) -> Self {
-        self.return_fields = Some(fields.into());
-        self
-    }
-
-    /// Alias for [`Self::return_fields`].
-    pub fn return_(self, fields: impl Into<Vec<ObjectReturnField>>) -> Self {
-        self.return_fields(fields)
+    /// Creates an [`ObjectReturnOptions`] requesting the given fields or
+    /// `@Property` expressions for each object.
+    pub fn from_return_fields(fields: impl Into<Vec<ObjectReturnField>>) -> Self {
+        Self {
+            return_fields: Some(fields.into()),
+            platform: None,
+            language: None,
+        }
     }
 
     /// Specifies the platform to use when querying properties.

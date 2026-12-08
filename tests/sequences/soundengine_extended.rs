@@ -202,8 +202,10 @@ async fn soundengine_extended_sequence() {
         .await
         .expect("set default listeners");
 
-    let id_name = ObjectReturnOptions::new()
-        .return_fields(vec![ObjectReturnField::Id, ObjectReturnField::Name]);
+    let id_name = ObjectReturnOptions::from_return_fields(vec![
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+    ]);
 
     client
         .soundengine()
@@ -239,8 +241,10 @@ async fn soundengine_extended_sequence() {
         .soundengine()
         .get_state(
             SoundengineGetStateArgs::new(ObjectRef::id(state_group_id.as_str())),
-            ObjectReturnOptions::new()
-                .return_fields(vec![ObjectReturnField::Id, ObjectReturnField::Type]),
+            ObjectReturnOptions::from_return_fields(vec![
+                ObjectReturnField::Id,
+                ObjectReturnField::Type,
+            ]),
         )
         .await
         .expect("get state");

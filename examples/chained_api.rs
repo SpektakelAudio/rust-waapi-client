@@ -20,7 +20,7 @@ fn main() -> WaapiResult<()> {
     );
 
     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers"));
-    let get_options = CoreObjectGetOptions::new().return_fields([
+    let get_options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -30,8 +30,10 @@ fn main() -> WaapiResult<()> {
 
     info!("object.get returned {} objects", get_objects.objects.len());
 
-    let selected_options = UiGetSelectedObjectsOptions::new()
-        .return_fields([ObjectReturnField::Name, ObjectReturnField::Type]);
+    let selected_options = UiGetSelectedObjectsOptions::from_return_fields([
+        ObjectReturnField::Name,
+        ObjectReturnField::Type,
+    ]);
 
     let selected = client.ui().get_selected_objects(selected_options)?;
     info!("{} objects selected in the UI", selected.objects.len());

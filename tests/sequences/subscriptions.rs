@@ -57,7 +57,7 @@ async fn object_events_subscription_sequence() {
 
     let mixer_id = mixer_created.id.expect("Created ActorMixer missing id");
 
-    let sub_opts = ObjectReturnOptions::new().return_fields(vec![
+    let sub_opts = ObjectReturnOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -131,7 +131,7 @@ async fn object_events_subscription_sequence() {
                     .name(SUB_RENAMED_NAME)
                     .property(Property::Volume, -9.0),
             ]),
-            CoreObjectSetOptions::new(),
+            CoreObjectSetOptions::default(),
         )
         .await
         .expect("Failed to rename test Sound");

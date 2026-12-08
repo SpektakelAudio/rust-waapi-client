@@ -67,9 +67,9 @@ fn object_get_args_serializes_to_expected_shape() {
 
 #[test]
 fn object_get_options_serializes_return_keyword() {
-    let options = CoreObjectGetOptions::new()
-        .return_fields([ObjectReturnField::Id, ObjectReturnField::Name])
-        .platform(PlatformRef::name("Windows"));
+    let options =
+        CoreObjectGetOptions::from_return_fields([ObjectReturnField::Id, ObjectReturnField::Name])
+            .platform(PlatformRef::name("Windows"));
 
     let value = serde_json::to_value(&options).unwrap();
     assert_eq!(value["return"], json![["id", "name"]]);
@@ -78,7 +78,7 @@ fn object_get_options_serializes_return_keyword() {
 
 #[test]
 fn object_return_options_accept_typed_fields() {
-    let options = CoreObjectGetOptions::new().return_fields([
+    let options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Property(Property::Volume),
@@ -173,10 +173,8 @@ fn soundengine_register_position_and_listeners_serialize() {
         })
     );
 
-    let unreg = serde_json::to_value(SoundengineUnregisterGameObjArgs::new(
-        GameObjectRef::id(2),
-    ))
-    .unwrap();
+    let unreg =
+        serde_json::to_value(SoundengineUnregisterGameObjArgs::new(GameObjectRef::id(2))).unwrap();
     assert_eq!(unreg, json!({ "gameObject": 2 }));
 }
 
@@ -206,9 +204,11 @@ fn audio_import_args_serializes_imports_and_defaults() {
 
 #[test]
 fn audio_import_options_serializes_return_and_platform() {
-    let options = CoreAudioImportOptions::new()
-        .return_fields([ObjectReturnField::Id, ObjectReturnField::Name])
-        .platform(PlatformRef::guid("{GUID}"));
+    let options = CoreAudioImportOptions::from_return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+    ])
+    .platform(PlatformRef::guid("{GUID}"));
 
     let value = serde_json::to_value(&options).unwrap();
     assert_eq!(value["return"], json![["id", "name"]]);
@@ -224,7 +224,7 @@ fn project_save_args_serializes_empty_args() {
 
 #[test]
 fn ui_get_selected_objects_options_serializes() {
-    let options = UiGetSelectedObjectsOptions::new().return_fields([ObjectReturnField::Id]);
+    let options = UiGetSelectedObjectsOptions::from_return_fields([ObjectReturnField::Id]);
     let value = serde_json::to_value(&options).unwrap();
     assert_eq!(value["return"], json![["id"]]);
 }
@@ -1069,10 +1069,8 @@ fn soundengine_positions_volume_and_listeners_roundtrip() {
         })
     );
 
-    let listeners = SoundengineSetListenersArgs::new(
-        GameObjectRef::id(1),
-        vec![GameObjectRef::id(2)],
-    );
+    let listeners =
+        SoundengineSetListenersArgs::new(GameObjectRef::id(1), vec![GameObjectRef::id(2)]);
     assert_eq!(
         serde_json::to_value(listeners).unwrap(),
         json!({"emitter": 1, "listeners": [2]})
@@ -2409,7 +2407,7 @@ fn ergonomic_constructors_aliases_and_from_roundtrip() {
         json!({"from": {"ofType": ["Sound"]}})
     );
     let _opts =
-        CoreObjectGetOptions::new().return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
+        CoreObjectGetOptions::from_return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
 
     // CoreObjectSetArgs::from_item(CoreObjectSetItem)
     let item = CoreObjectSetItem::new(ObjectRef::id(&parent_guid))
@@ -3761,8 +3759,10 @@ fn profiler_meters_and_save_capture_roundtrip() {
         json!({"object": "{BUS-1}"})
     );
 
-    let meter_opts = CoreProfilerGetMetersOptions::new()
-        .return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
+    let meter_opts = CoreProfilerGetMetersOptions::from_return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+    ]);
     assert_eq!(
         serde_json::to_value(meter_opts).unwrap(),
         json!({"return": ["id", "name"]})
@@ -4238,7 +4238,7 @@ fn remaining_companion_options_and_responses_roundtrip() {
     assert_eq!(post_event_resp.playing_id, 99);
 
     // Audio & Object companion options/responses
-    let tab_opts = CoreAudioImportTabDelimitedOptions::new().return_fields([ObjectReturnField::Id]);
+    let tab_opts = CoreAudioImportTabDelimitedOptions::from_return_fields([ObjectReturnField::Id]);
     assert_eq!(
         serde_json::to_value(tab_opts).unwrap(),
         json!({"return": ["id"]})
@@ -4247,7 +4247,7 @@ fn remaining_companion_options_and_responses_roundtrip() {
         serde_json::from_value(json!({"objects": [{"id": "{IMP-1}"}]})).unwrap();
     assert_eq!(tab_resp.objects[0].id(), Some("{IMP-1}"));
 
-    let copy_opts = CoreObjectCopyOptions::new().return_fields([ObjectReturnField::Id]);
+    let copy_opts = CoreObjectCopyOptions::from_return_fields([ObjectReturnField::Id]);
     assert_eq!(
         serde_json::to_value(copy_opts).unwrap(),
         json!({"return": ["id"]})
@@ -4260,7 +4260,7 @@ fn remaining_companion_options_and_responses_roundtrip() {
         serde_json::from_value(json!({"id": "{MOVE-1}", "name": "Moved"})).unwrap();
     assert_eq!(move_resp.id(), Some("{MOVE-1}"));
 
-    let set_opts = CoreObjectSetOptions::new().return_fields([ObjectReturnField::Id]);
+    let set_opts = CoreObjectSetOptions::from_return_fields([ObjectReturnField::Id]);
     assert_eq!(
         serde_json::to_value(set_opts).unwrap(),
         json!({"return": ["id"]})
@@ -4409,16 +4409,16 @@ fn remaining_companion_options_and_responses_roundtrip() {
         json!({"transport": 7})
     );
     assert_eq!(
-        serde_json::to_value(
-            UiCommandsExecutedOptions::new().return_fields([ObjectReturnField::Id])
-        )
+        serde_json::to_value(UiCommandsExecutedOptions::from_return_fields([
+            ObjectReturnField::Id
+        ]))
         .unwrap(),
         json!({"return": ["id"]})
     );
     assert_eq!(
-        serde_json::to_value(
-            UiSelectionChangedOptions::new().return_fields([ObjectReturnField::Id])
-        )
+        serde_json::to_value(UiSelectionChangedOptions::from_return_fields([
+            ObjectReturnField::Id
+        ]))
         .unwrap(),
         json!({"return": ["id"]})
     );

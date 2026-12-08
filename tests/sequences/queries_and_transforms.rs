@@ -23,7 +23,7 @@ async fn object_get_queries_and_transforms_sequence() {
         .await
         .expect("Failed to connect to Wwise WAAPI on ws://127.0.0.1:8080/waapi");
 
-    let return_opts = CoreObjectGetOptions::new().return_fields(vec![
+    let return_opts = CoreObjectGetOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,

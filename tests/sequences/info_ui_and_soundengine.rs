@@ -49,7 +49,7 @@ async fn info_ui_soundengine_and_raw_call_sequence() {
     let selected = client
         .wwise()
         .ui()
-        .get_selected_objects(UiGetSelectedObjectsOptions::new().return_fields(vec![
+        .get_selected_objects(UiGetSelectedObjectsOptions::from_return_fields(vec![
             ObjectReturnField::Id,
             ObjectReturnField::Name,
             ObjectReturnField::Type,

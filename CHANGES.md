@@ -10,6 +10,10 @@ forced through their named constructor functions.
 ### Added
 - **`ObjectRef::as_str()`** and **`PlatformRef::as_str()`**: return the
   underlying string value of a reference without exposing its variants.
+- **`WwiseObject::object_ref()`**: returns an `Option<ObjectRef>` identifying the
+  object (preferring `Id`, then `Path`, then `Name`), so a returned object can be
+  passed straight back into object references without manually rebuilding an
+  `ObjectRef` from its `id`/`path`/`name` strings.
 
 ### Changed
 - **Sealed the variants of 7 reference/query/value enums** with
@@ -42,6 +46,12 @@ forced through their named constructor functions.
   the fields required by that alternative. The generator detects top-level
   `oneOf` argument schemas and emits these constructors, so the fix survives
   regeneration.
+- **`ObjectReturnOptions` now uses a `from_return_fields(...)` constructor**:
+  removed the redundant `new()` and the chainable `return_fields(...)` /
+  `return_()` builders. The return fields are now set once via
+  `ObjectReturnOptions::from_return_fields([...])` (or `.basic()` for the
+  `[Id, Name, Type, Path]` preset), with `platform(...)` / `language(...)` as the
+  remaining chainable builders.
 
 ## [0.2.1] - 2026-12-04
 

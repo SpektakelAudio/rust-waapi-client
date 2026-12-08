@@ -41,7 +41,7 @@
 //!
 //!     // Query objects with an explicit CoreObjectGetArgs (`CoreObjectGetArgs::from(ObjectQuery)` or `CoreObjectGetArgs::waql(...)`):
 //!     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
-//!     let get_options = CoreObjectGetOptions::new().return_fields([
+//!     let get_options = CoreObjectGetOptions::from_return_fields([
 //!         ObjectReturnField::Id,
 //!         ObjectReturnField::Name,
 //!         ObjectReturnField::Type,

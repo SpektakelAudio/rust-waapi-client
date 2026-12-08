@@ -39,7 +39,7 @@ pub async fn master_audio_bus(client: &mut WaapiClientAsync) -> (String, String)
             .transform(vec![Transform::Select {
                 select: vec![TransformSelect::Children],
             }]),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,

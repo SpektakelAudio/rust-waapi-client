@@ -19,7 +19,7 @@ fn main() -> WaapiResult<()> {
     // project root itself, rather than any object inside it.
     let args = CoreObjectGetArgs::waql(r#""\""#);
 
-    let options = CoreObjectGetOptions::new().return_fields([
+    let options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Name,
         ObjectReturnField::FilePath,
         ObjectReturnField::WorkunitIsDirty,

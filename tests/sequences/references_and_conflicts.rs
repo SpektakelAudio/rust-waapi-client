@@ -83,7 +83,7 @@ async fn object_references_and_event_wiring_sequence() {
         .wwise()
         .core()
         .object()
-        .set(set_refs_args, CoreObjectSetOptions::new())
+        .set(set_refs_args, CoreObjectSetOptions::default())
         .await
         .expect("Failed to set OutputBus and Attenuation references on Sound");
 
@@ -120,7 +120,7 @@ async fn object_references_and_event_wiring_sequence() {
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::id(sound_id.as_str())),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Property(Property::OutputBus),
@@ -160,7 +160,7 @@ async fn object_references_and_event_wiring_sequence() {
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::id(action_id.as_str())),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Type,
                 ObjectReturnField::Property(Property::Target),
@@ -195,7 +195,7 @@ async fn object_references_and_event_wiring_sequence() {
                     select: vec![TransformSelect::ReferencesTo],
                 },
             ]),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -223,7 +223,7 @@ async fn object_references_and_event_wiring_sequence() {
                     select: vec![TransformSelect::ReferencesTo],
                 },
             ]),
-            CoreObjectGetOptions::new().return_fields(vec![
+            CoreObjectGetOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -271,7 +271,7 @@ async fn conflict_strategies_and_list_modes_sequence() {
     const MERGE_CHILD_A: &str = "MergeChildA";
     const MERGE_CHILD_B: &str = "MergeChildB";
 
-    let base_opts = CoreObjectGetOptions::new().return_fields(vec![
+    let base_opts = CoreObjectGetOptions::from_return_fields(vec![
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -440,7 +440,7 @@ async fn conflict_strategies_and_list_modes_sequence() {
                         vec![ChildObject::new(ObjectType::EffectSlot, "")],
                     ),
             ]),
-            CoreObjectSetOptions::new(),
+            CoreObjectSetOptions::default(),
         )
         .await
         .expect("Failed to set initial @Effects list with ListMode::ReplaceAll");
@@ -458,7 +458,7 @@ async fn conflict_strategies_and_list_modes_sequence() {
                         vec![ChildObject::new(ObjectType::EffectSlot, "")],
                     ),
             ]),
-            CoreObjectSetOptions::new(),
+            CoreObjectSetOptions::default(),
         )
         .await
         .expect("Failed to append to @Effects list with ListMode::Append");
@@ -491,7 +491,7 @@ async fn conflict_strategies_and_list_modes_sequence() {
                 ),
             ])
             .list_mode(ListMode::ReplaceAll),
-            CoreObjectSetOptions::new(),
+            CoreObjectSetOptions::default(),
         )
         .await
         .expect("Failed to replace @Effects list with top-level ListMode::ReplaceAll");

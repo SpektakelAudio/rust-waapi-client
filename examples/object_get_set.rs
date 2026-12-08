@@ -25,7 +25,7 @@ fn main() -> WaapiResult<()> {
 
     // 1. Get an object by path. The Default Work Unit exists in every project.
     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
-    let get_options = CoreObjectGetOptions::new().return_fields([
+    let get_options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::ChildrenCount,
@@ -43,7 +43,7 @@ fn main() -> WaapiResult<()> {
     }
 
     // 2. See what is selected in the Wwise UI.
-    let selected_options = UiGetSelectedObjectsOptions::new().return_fields([
+    let selected_options = UiGetSelectedObjectsOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -72,7 +72,7 @@ fn main() -> WaapiResult<()> {
         .property(Property::Volume, -3.0);
 
     let set_args = CoreObjectSetArgs::from_item(item);
-    let set_options = CoreObjectSetOptions::new().return_fields([
+    let set_options = CoreObjectSetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Property(Property::Volume),

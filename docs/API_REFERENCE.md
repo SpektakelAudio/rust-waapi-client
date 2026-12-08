@@ -47,7 +47,7 @@ Each `tools/waapi_schemas/<version>/ak.*.json` file contains either RPC function
 | JSON Schema Section | Rust Output | Rules |
 |---|---|---|
 | `argsSchema` | `<Base>Args` (`#[derive(Serialize)]`) | **Required properties** (`required` array) become positional parameters on `<Base>Args::new(...)`. **Optional properties** become `Option<T>` fields with `#[serde(skip_serializing_if = "Option::is_none")]` and chainable builder methods `.field(val)`. If `argsSchema` has no properties, no `<Base>Args` type is emitted and the client method takes no `args` parameter. |
-| `optionsSchema` | `<Base>Options` (`#[derive(Serialize)]`) | Generated with `::new()` (`Default`) and chainable builder methods. When `optionsSchema` is `{"$ref": "waapi_definitions.json#/definitions/objectReturnOptions"}`, `<Base>Options` is emitted as `pub type <Base>Options = ObjectReturnOptions;`. If `optionsSchema` is empty, no `<Base>Options` type is emitted and the client method takes no `options` parameter. |
+| `optionsSchema` | `<Base>Options` (`#[derive(Serialize)]`) | Generated with `::new()` (`Default`) and chainable builder methods. When `optionsSchema` is `{"$ref": "waapi_definitions.json#/definitions/objectReturnOptions"}`, `<Base>Options` is emitted as `pub type <Base>Options = ObjectReturnOptions;` (built with `ObjectReturnOptions::from_return_fields(...)` or `ObjectReturnOptions::basic()`, then `.platform(...)` / `.language(...)`). If `optionsSchema` is empty, no `<Base>Options` type is emitted and the client method takes no `options` parameter. |
 | `resultSchema` | `<Base>Response` (`#[derive(Serialize, Deserialize)]`) | Response fields are generated from `resultSchema.properties`. When present, the chained method calls `WaapiClient::call_typed` and returns `WaapiResult<<Base>Response>`. When `resultSchema` has no properties, no `<Base>Response` is emitted and the method calls `WaapiClient::call_typed_void`, returning `WaapiResult<()>`. |
 | `publishSchema` | `WaapiTopic` + `<Base>Payload` | Identifies the schema file as a **subscription topic** (35 topics) rather than an RPC function (180 functions). `tools/generate_waapi_uri.py` emits it into `WaapiTopic` (`src/waapi_topics_api.rs`), and `tools/generate_typed_api.py` emits `<Base>Payload` and `subscribe_*` methods on the namespace client. |
 
@@ -73,7 +73,7 @@ Each `tools/waapi_schemas/<version>/ak.*.json` file contains either RPC function
 
 ### Specifying Return Fields
 
-Typed endpoint and topic `Options` structs provide a `.return_fields(...)` builder that accepts any iterable (such as an array `[ObjectReturnField::Id, ObjectReturnField::Name]` or `Vec`). `ObjectReturnOptions::basic()` returns the common `[Id, Name, Type, Path]` preset:
+`ObjectReturnOptions` (the shared type behind `CoreObjectGetOptions`, `CoreObjectSetOptions`, and the other `$ref` aliases) is built with the `from_return_fields(...)` constructor, which accepts any iterable (such as an array `[ObjectReturnField::Id, ObjectReturnField::Name]` or `Vec`), followed by optional `.platform(...)` / `.language(...)`. `ObjectReturnOptions::basic()` returns the common `[Id, Name, Type, Path]` preset. Topic `Options` structs (e.g. `CoreObjectCreatedOptions`) instead expose a `.return_fields(...)` chainable builder.
 
 ```rust
 let res = client

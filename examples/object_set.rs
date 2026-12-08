@@ -24,7 +24,7 @@ fn main() -> WaapiResult<()> {
 
     let set_args = CoreObjectSetArgs::from_item(item);
     let options =
-        CoreObjectSetOptions::new().return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
+        CoreObjectSetOptions::from_return_fields([ObjectReturnField::Id, ObjectReturnField::Name]);
 
     match client.object().set(set_args, options) {
         Ok(response) => {

@@ -144,7 +144,7 @@ async fn undo_and_object_helpers_sequence() {
         .expect("set_randomizer Volume failed");
 
     // Verify ConfiguredSound properties via object.get.
-    let get_opts = CoreObjectGetOptions::new().return_fields([
+    let get_opts = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Notes,
@@ -182,7 +182,7 @@ async fn undo_and_object_helpers_sequence() {
         .copy(
             CoreObjectCopyArgs::new(ObjectRef::id(&source_id), ObjectRef::id(&folder_a_id))
                 .on_name_conflict(OnNameConflict::Rename),
-            CoreObjectCopyOptions::new().return_fields([
+            CoreObjectCopyOptions::from_return_fields([
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Parent,

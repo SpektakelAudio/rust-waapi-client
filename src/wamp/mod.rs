@@ -795,7 +795,7 @@ mod tests {
                 crate::api::ak::wwise::core::object::CoreObjectGetArgs::from(
                     crate::api::ObjectQuery::id("{1234}"),
                 ),
-                crate::api::ak::wwise::core::object::CoreObjectGetOptions::new(),
+                crate::api::ak::wwise::core::object::CoreObjectGetOptions::default(),
             )
             .await
             .expect("Session should recover cleanly after WaapiError::Call");

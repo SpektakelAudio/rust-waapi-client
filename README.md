@@ -62,7 +62,7 @@ fn main() -> WaapiResult<()> {
 
     // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::waql
     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
-    let get_options = CoreObjectGetOptions::new().return_fields([
+    let get_options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
         ObjectReturnField::Type,
@@ -117,7 +117,7 @@ let item = CoreObjectSetItem::new(ObjectRef::path(r"\Containers\Default Work Uni
     .name("MyRenamedSound")
     .property(Property::Volume, -6.0);
 
-let options = CoreObjectSetOptions::new().return_fields([
+let options = CoreObjectSetOptions::from_return_fields([
     ObjectReturnField::Id,
     ObjectReturnField::Name,
     ObjectReturnField::Property(Property::Volume),

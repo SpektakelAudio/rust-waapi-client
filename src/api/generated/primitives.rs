@@ -369,15 +369,10 @@ pub struct ObjectReturnOptions {
 }
 
 impl ObjectReturnOptions {
-    /// Creates a new [`ObjectReturnOptions`] with default settings.
-    pub fn new() -> Self {
-        Self::default()
-    }
-
     /// Creates an [`ObjectReturnOptions`] requesting the four standard object fields
     /// (`Id`, `Name`, `Type`, and `Path`).
     pub fn basic() -> Self {
-        Self::new().return_fields([
+        Self::from_return_fields([
             ObjectReturnField::Id,
             ObjectReturnField::Name,
             ObjectReturnField::Type,
@@ -385,15 +380,14 @@ impl ObjectReturnOptions {
         ])
     }
 
-    /// Specifies the fields or `@Property` expressions to return for each object.
-    pub fn return_fields(mut self, fields: impl Into<Vec<ObjectReturnField>>) -> Self {
-        self.return_fields = Some(fields.into());
-        self
-    }
-
-    /// Alias for [`Self::return_fields`].
-    pub fn return_(self, fields: impl Into<Vec<ObjectReturnField>>) -> Self {
-        self.return_fields(fields)
+    /// Creates an [`ObjectReturnOptions`] requesting the given fields or
+    /// `@Property` expressions for each object.
+    pub fn from_return_fields(fields: impl Into<Vec<ObjectReturnField>>) -> Self {
+        Self {
+            return_fields: Some(fields.into()),
+            platform: None,
+            language: None,
+        }
     }
 
     /// Specifies the platform to use when querying properties.
@@ -942,6 +936,19 @@ impl WwiseObject {
     /// Returns the object notes (`notes`), if present in the response.
     pub fn notes(&self) -> Option<&str> {
         self.notes.as_deref()
+    }
+
+    /// Returns an [`ObjectRef`] identifying this object, preferring `Id`, then `Path`, then `Name`.
+    pub fn object_ref(&self) -> Option<ObjectRef> {
+        if let Some(id) = self.id.as_deref() {
+            Some(ObjectRef::id(id))
+        } else if let Some(path) = self.path.as_deref() {
+            Some(ObjectRef::path(path))
+        } else if let Some(name) = self.name.as_deref() {
+            Some(ObjectRef::name(name))
+        } else {
+            None
+        }
     }
 
     /// Look up a property value in `extra` (checks `"@Property"` first, then `"Property"`).

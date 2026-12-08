@@ -40,7 +40,7 @@ async fn set_active_source_set_range_and_ping_sequence() {
             ])
             .import_operation(ImportOperation::ReplaceExisting)
             .default(ImportDefaults::new().object_type(ObjectType::Sound)),
-            CoreAudioImportOptions::new().return_fields(vec![
+            CoreAudioImportOptions::from_return_fields(vec![
                 ObjectReturnField::Id,
                 ObjectReturnField::Name,
                 ObjectReturnField::Type,
@@ -66,8 +66,10 @@ async fn set_active_source_set_range_and_ping_sequence() {
                     select: vec![TransformSelect::Children],
                 },
             ]),
-            ObjectReturnOptions::new()
-                .return_fields(vec![ObjectReturnField::Id, ObjectReturnField::Type]),
+            ObjectReturnOptions::from_return_fields(vec![
+                ObjectReturnField::Id,
+                ObjectReturnField::Type,
+            ]),
         )
         .await
         .expect("query sound children");
@@ -130,7 +132,7 @@ async fn set_active_source_set_range_and_ping_sequence() {
         .object()
         .get(
             CoreObjectGetArgs::from(ObjectQuery::id(game_param_id.as_str())),
-            ObjectReturnOptions::new().return_fields(vec![
+            ObjectReturnOptions::from_return_fields(vec![
                 ObjectReturnField::Property(Property::Min),
                 ObjectReturnField::Property(Property::Max),
             ]),
