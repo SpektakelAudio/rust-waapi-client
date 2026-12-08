@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the game objects at a specific profiler capture time.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetGameObjectsArgs {
-    /// The time in milliseconds to query for game objects.
+    /// Time in milliseconds or cursor name to query for game objects.
     pub time: CursorTime,
 }
 

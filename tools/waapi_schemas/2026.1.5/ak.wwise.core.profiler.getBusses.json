@@ -1,0 +1,71 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for busses.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      },
+      "busPipelineID": {
+        "description": "The pipeline ID of a single bus instance to get.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Members to return for each bus. Defaults to Pipeline ID, Game Object ID, and Object GUID.",
+        "$ref": "waapi_definitions.json#/definitions/busReturnOptions"
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of busses.",
+        "type": "array",
+        "items": {
+          "description": "Bus item.",
+          "$ref": "waapi_definitions.json#/definitions/busReturn"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the busses at a specific profiler capture time.",
+  "examples": [
+    {
+      "args": {
+        "time": 30000
+      },
+      "options": {
+        "return": [
+          "objectName"
+        ]
+      },
+      "description": "Queries the bus in the current capture session at 30 secs (30,000 milliseconds).",
+      "title": "Querying the bus names at a point in time",
+      "result": {
+        "return": [
+          {
+            "objectName": "Main Audio Bus"
+          },
+          {
+            "objectName": "My Aux Bus"
+          }
+        ]
+      }
+    }
+  ]
+}

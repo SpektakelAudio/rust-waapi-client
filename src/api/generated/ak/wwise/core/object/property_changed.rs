@@ -27,9 +27,6 @@ pub struct CoreObjectPropertyChangedPayload {
 /// Sent when the watched property of an object changes.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectPropertyChangedOptions {
-    /// Data to be returned for every change on "property" of "object". See the Wwise Objects Reference for more information on the properties available.
-    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
-    pub return_fields: Option<Vec<ObjectReturnField>>,
     /// The ID (GUID), name, or path of the object to watch.
     pub object: ObjectRef,
     /// The property of the watched object to watch.
@@ -37,6 +34,9 @@ pub struct CoreObjectPropertyChangedOptions {
     /// The ID (GUID) of the platform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
+    /// Data to be returned for every change on "property" of "object". See the Wwise Objects Reference for more information on the properties available.
+    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
+    pub return_fields: Option<Vec<ObjectReturnField>>,
 }
 
 impl CoreObjectPropertyChangedOptions {
@@ -45,9 +45,15 @@ impl CoreObjectPropertyChangedOptions {
         Self {
             object,
             property,
-            return_fields: None,
             platform: None,
+            return_fields: None,
         }
+    }
+
+    /// The ID (GUID) of the platform.
+    pub fn platform(mut self, platform: impl Into<String>) -> Self {
+        self.platform = Some(platform.into());
+        self
     }
 
     /// Data to be returned for every change on "property" of "object". See the Wwise Objects Reference for more information on the properties available.
@@ -59,11 +65,5 @@ impl CoreObjectPropertyChangedOptions {
     /// Alias for [`Self::return_fields`].
     pub fn return_(self, return_fields: impl Into<Vec<ObjectReturnField>>) -> Self {
         self.return_fields(return_fields)
-    }
-
-    /// The ID (GUID) of the platform.
-    pub fn platform(mut self, platform: impl Into<String>) -> Self {
-        self.platform = Some(platform.into());
-        self
     }
 }

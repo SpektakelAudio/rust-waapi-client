@@ -1,0 +1,46 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "Platform ID (GUID) or name. This is an optional argument. When not specified, the current platform is used.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "sound": {
+        "description": "Sound ID (GUID), name, or path.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "source": {
+        "description": "Source ID (GUID), name, or path. The source must be a child of the sound.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "sound",
+      "source"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets which version of the source is being used for the specified sound. Use \\ref ak_wwise_core_object_get with the 'activeSource' return option to get the active source of a sound.",
+  "examples": [
+    {
+      "args": {
+        "sound": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "source": "{66666666-7777-8888-9999-AAAAAAAAAAAA}"
+      },
+      "description": "Setting the active source for a Sound Voice. The Sound has a main source and an alternate source.",
+      "title": "Setting the active source for a Sound Voice.",
+      "result": {}
+    }
+  ]
+}

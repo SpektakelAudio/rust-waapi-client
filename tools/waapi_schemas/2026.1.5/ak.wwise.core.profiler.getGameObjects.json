@@ -1,0 +1,83 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for game objects.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "An array of objects containing game object data.",
+        "type": "array",
+        "items": {
+          "description": "The game object and its registration data.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "The ID of the game object.",
+              "$ref": "common_definitions.json#/definitions/id64bits"
+            },
+            "name": {
+              "description": "The name of the game object.",
+              "type": "string"
+            },
+            "registerTime": {
+              "description": "The time at which the game object was registered.",
+              "$ref": "common_definitions.json#/definitions/int32"
+            },
+            "unregisterTime": {
+              "description": "The time at which the game object was unregistered.",
+              "$ref": "common_definitions.json#/definitions/int32"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "registerTime",
+            "unregisterTime"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the game objects at a specific profiler capture time.",
+  "examples": [
+    {
+      "args": {
+        "time": 60000
+      },
+      "options": {},
+      "description": "Gets game objects where the registration time was 60,000 milliseconds or earlier.",
+      "title": "Query game objects registered at or before 1 minute.",
+      "result": {
+        "return": [
+          {
+            "id": 18446744073709551614,
+            "name": "Transport/Soundcaster",
+            "registerTime": 50000,
+            "unregisterTime": 75000
+          }
+        ]
+      }
+    }
+  ]
+}

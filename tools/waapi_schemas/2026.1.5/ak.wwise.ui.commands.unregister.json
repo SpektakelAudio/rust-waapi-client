@@ -1,0 +1,44 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "commands": {
+        "description": "An array of commands to unregister.",
+        "type": "array",
+        "items": {
+          "description": "A command ID.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "commands"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Unregisters an array of add-on UI commands.",
+  "examples": [
+    {
+      "args": {
+        "commands": [
+          "sample.programlessregistration",
+          "ak.edit_in_vscode",
+          "ak.open_in_wavosaur"
+        ]
+      },
+      "description": "Unregisters everything from the ak.wwise.ui.commands.register examples.",
+      "title": "Unregistering a list of commands",
+      "result": {}
+    }
+  ]
+}

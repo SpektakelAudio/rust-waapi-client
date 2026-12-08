@@ -1,0 +1,58 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the Game Parameter.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "min": {
+        "description": "The minimum value of the Game Parameter.",
+        "type": "number"
+      },
+      "max": {
+        "description": "The maximum value of the Game Parameter.",
+        "type": "number"
+      },
+      "onCurveUpdate": {
+        "description": "Modifying the Min or Max value of a Game Parameter affects the RTPC curves and blend tracks that use that Game Parameter for their X axis. Two actions are possible:\nstretch: All items are kept but their X positions might change as the curve/blend track is stretched or compressed to match the new range in X. Values of Set Game Parameter actions are also scaled.\npreserve_x: Maintains the X position of all the items, but those that fall outside the new range are deleted. Values of Set Game Parameter actions are clamped.",
+        "type": "string",
+        "enum": [
+          "stretch",
+          "preserveX"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "min",
+      "max",
+      "onCurveUpdate"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the Min and Max properties on a Game Parameter. Modifies the RTPC curves and blend tracks that use this Game Parameter for their X axis.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Game Parameters\\Default Work Unit\\MyGameParam",
+        "min": 10,
+        "max": 100,
+        "onCurveUpdate": "stretch"
+      },
+      "description": "Equivalent to clicking the Edit button for Min or Max and setting the range of a Game Parameter.",
+      "title": "Set Game Parameter range",
+      "result": {}
+    }
+  ]
+}

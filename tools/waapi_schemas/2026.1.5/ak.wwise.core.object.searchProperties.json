@@ -1,0 +1,243 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of a specific object in the project to retrieve properties for.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "classId": {
+        "description": "The class ID of the object to retrieve the properties from.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "objectType": {
+        "description": "The object or plugin type name returned by \\ref ak_wwise_core_object_gettypes, for example 'Sound' or 'Wwise Flanger'. Case-insensitive. Unknown names return suggestions.",
+        "type": "string"
+      },
+      "keywords": {
+        "description": "Optional space-separated keywords in english. A property is returned if any of the words appears (case-insensitive) in its name, displayName, shortName, or documentation. If omitted, all properties are returned.",
+        "type": "string"
+      },
+      "maxResults": {
+        "description": "The maximum number of properties to return. Defaults to 30.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      }
+    },
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "required": [
+          "classId"
+        ]
+      },
+      {
+        "required": [
+          "objectType"
+        ]
+      },
+      {
+        "required": [
+          "object"
+        ]
+      }
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "List of fields to return for each matched property. Defaults to ['name', 'type'].",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "name",
+            "type",
+            "displayName",
+            "shortName",
+            "documentation",
+            "default",
+            "restriction"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The list of properties matching the search criteria.",
+        "type": "array",
+        "items": {
+          "description": "A property or reference matching the search criteria.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "The name of the property.",
+              "type": "string"
+            },
+            "documentation": {
+              "description": "The documentation of the property in markdown format.",
+              "type": "string"
+            },
+            "displayName": {
+              "description": "The full display name of the property.",
+              "type": "string"
+            },
+            "type": {
+              "description": "The type of the property.",
+              "type": "string"
+            },
+            "shortName": {
+              "description": "The short display name of the property.",
+              "type": "string"
+            },
+            "restriction": {
+              "description": "Restrictions on the value or references of the property.",
+              "type": "object"
+            },
+            "default": {
+              "description": "The default value of the property.",
+              "$ref": "common_definitions.json#/definitions/propertyValue"
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Searches for properties and references of a specific Wwise object type using keywords in english. Searches within the property name, display name, short name, and documentation. Returns a focused list of properties with requested fields.",
+  "examples": [
+    {
+      "args": {
+        "objectType": "RandomSequenceContainer",
+        "keywords": "shuffle repeat"
+      },
+      "description": "Searches a Wwise object type for the properties related to some behavior, when the property name is not known. Here, what controls repetition on a Random Container. The reply gives the property names to then inspect with ak.wwise.core.object.getPropertyInfo, which returns their allowed values and dependencies.",
+      "title": "Finding which property controls a behavior",
+      "result": {
+        "return": [
+          {
+            "name": "GlobalOrPerObject",
+            "type": "int16"
+          },
+          {
+            "name": "NormalOrShuffle",
+            "type": "int16"
+          },
+          {
+            "name": "PlayMechanismInfiniteOrNumberOfLoops",
+            "type": "int16"
+          },
+          {
+            "name": "RandomAvoidRepeating",
+            "type": "bool"
+          },
+          {
+            "name": "RandomAvoidRepeatingCount",
+            "type": "int32"
+          },
+          {
+            "name": "RandomOrSequence",
+            "type": "int16"
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objectType": "Sound",
+        "keywords": "loop"
+      },
+      "options": {
+        "return": [
+          "name",
+          "type",
+          "displayName"
+        ]
+      },
+      "description": "Returns the display names alongside the property names, which is how to map what a user calls something to the property that carries it. Note that the property name and the display name often differ: the Loop Infinite checkbox is IsLoopingInfinite, and No. of Loops is LoopCount.",
+      "title": "Matching the name shown in the Wwise interface",
+      "result": {
+        "return": [
+          {
+            "name": "IsLoopingEnabled",
+            "displayName": "Loop",
+            "type": "bool"
+          },
+          {
+            "name": "IsLoopingInfinite",
+            "displayName": "Loop Infinite",
+            "type": "bool"
+          },
+          {
+            "name": "LoopCount",
+            "displayName": "No. of Loops",
+            "type": "int32"
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objectType": "RandomSequenceContainer",
+        "keywords": "random type",
+        "maxResults": 3
+      },
+      "options": {
+        "return": [
+          "name",
+          "type",
+          "default",
+          "restriction"
+        ]
+      },
+      "description": "Adds 'default' and 'restriction' to the returned fields, so an enum property comes back with its permitted values and their display names in the same call. Use this to avoid a separate lookup per property, and note that the numeric value rarely matches the property name.",
+      "title": "Getting the allowed values along with the search results",
+      "result": {
+        "return": [
+          {
+            "name": "Color",
+            "type": "int16",
+            "restriction": {
+              "type": "range",
+              "min": 0,
+              "max": 26
+            },
+            "default": 0
+          },
+          {
+            "name": "GlobalOrPerObject",
+            "type": "int16",
+            "restriction": {
+              "type": "enum",
+              "values": [
+                {
+                  "displayName": "Game object",
+                  "value": 0
+                },
+                {
+                  "displayName": "Global",
+                  "value": 1
+                }
+              ]
+            },
+            "default": 1
+          },
+          {
+            "name": "ListenerRelativeRouting",
+            "type": "bool",
+            "default": true
+          }
+        ]
+      }
+    }
+  ]
+}

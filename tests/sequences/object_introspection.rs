@@ -1,8 +1,9 @@
 use super::{connect_client, sequence_lock};
 use wwise_waapi::api::ak::wwise::core::object::{
     CoreObjectCreateArgs, CoreObjectDeleteArgs, CoreObjectGetPropertyAndReferenceNamesArgs,
-    CoreObjectGetPropertyInfoArgs, CoreObjectIsLinkedArgs, CoreObjectIsPropertyEnabledArgs,
-    CoreObjectSetLinkedArgs, CoreObjectSetStateGroupsArgs, CoreObjectSetStatePropertiesArgs,
+    CoreObjectGetPropertyInfoArgs, CoreObjectGetPropertyInfoOptions, CoreObjectIsLinkedArgs,
+    CoreObjectIsPropertyEnabledArgs, CoreObjectSetLinkedArgs, CoreObjectSetStateGroupsArgs,
+    CoreObjectSetStatePropertiesArgs,
 };
 use wwise_waapi::api::{ObjectRef, PlatformRef};
 use wwise_waapi::{ObjectType, Property};
@@ -75,10 +76,13 @@ async fn object_introspection_sequence() {
         .wwise()
         .core()
         .object()
-        .get_property_info(CoreObjectGetPropertyInfoArgs::object(
-            ObjectRef::id(mixer_id.as_str()),
-            Property::Volume,
-        ))
+        .get_property_info(
+            CoreObjectGetPropertyInfoArgs::object(
+                ObjectRef::id(mixer_id.as_str()),
+                Property::Volume,
+            ),
+            CoreObjectGetPropertyInfoOptions::default(),
+        )
         .await
         .expect("get property info");
     assert_eq!(prop_info.name.as_deref(), Some("Volume"));

@@ -13,9 +13,6 @@ pub struct UiCommandsExecuteArgs {
     /// A value to pass to the command. Some commands can take a value as an argument. See the commands for more information.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<PropertyValue>,
-    /// An array of files. Each object is an path to a file. Some commands can take files as arguments. See the commands for more information.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub files: Option<Vec<String>>,
     /// An array of platform. Each platform is an ID (GUID) or a unique name. Some commands can take platforms as arguments. See the commands for more information.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platforms: Option<Vec<PlatformRef>>,
@@ -24,6 +21,9 @@ pub struct UiCommandsExecuteArgs {
     /// An array of objects. Each object is an ID (GUID), name, or path of the object. Some commands can take objects as arguments. See the commands for more information.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub objects: Option<Vec<ObjectRef>>,
+    /// An array of files. Each object is an path to a file. Some commands can take files as arguments. See the commands for more information.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub files: Option<Vec<String>>,
 }
 
 impl UiCommandsExecuteArgs {
@@ -32,21 +32,15 @@ impl UiCommandsExecuteArgs {
         Self {
             command: command.into(),
             value: None,
-            files: None,
             platforms: None,
             objects: None,
+            files: None,
         }
     }
 
     /// A value to pass to the command. Some commands can take a value as an argument. See the commands for more information.
     pub fn value(mut self, value: impl Into<PropertyValue>) -> Self {
         self.value = Some(value.into());
-        self
-    }
-
-    /// An array of files. Each object is an path to a file. Some commands can take files as arguments. See the commands for more information.
-    pub fn files(mut self, files: impl Into<Vec<String>>) -> Self {
-        self.files = Some(files.into());
         self
     }
 
@@ -59,6 +53,12 @@ impl UiCommandsExecuteArgs {
     /// An array of objects. Each object is an ID (GUID), name, or path of the object. Some commands can take objects as arguments. See the commands for more information.
     pub fn objects(mut self, objects: impl Into<Vec<ObjectRef>>) -> Self {
         self.objects = Some(objects.into());
+        self
+    }
+
+    /// An array of files. Each object is an path to a file. Some commands can take files as arguments. See the commands for more information.
+    pub fn files(mut self, files: impl Into<Vec<String>>) -> Self {
+        self.files = Some(files.into());
         self
     }
 }

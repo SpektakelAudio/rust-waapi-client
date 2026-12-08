@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "transport": {
+        "description": "The transport object ID to be used with all other ak.wwise.core.transport functions.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "transport"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Destroys the given transport object.",
+  "examples": [
+    {
+      "args": {
+        "transport": 1234
+      },
+      "description": "Destroys the given transport object.",
+      "title": "Destroying a transport object",
+      "result": {}
+    }
+  ]
+}

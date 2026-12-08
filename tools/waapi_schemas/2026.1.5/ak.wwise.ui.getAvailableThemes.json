@@ -1,0 +1,44 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "themes": {
+        "description": "Array of available theme names.",
+        "type": "array",
+        "items": {
+          "description": "The name of a theme.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "themes"
+    ]
+  },
+  "description": "Retrieves the list of themes available in Wwise.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Retrieves the list of theme names that can be loaded.",
+      "title": "Getting the available themes",
+      "result": {
+        "themes": [
+          "dark",
+          "light",
+          "classic"
+        ]
+      }
+    }
+  ]
+}

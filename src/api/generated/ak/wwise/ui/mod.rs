@@ -11,8 +11,11 @@
 //! |---|---|---|
 //! | `ak.wwise.ui.bringToForeground` | [`WwiseUiClient::bring_to_foreground`](crate::api::blocking_clients::WwiseUiClient::bring_to_foreground) | `()` |
 //! | `ak.wwise.ui.captureScreen` | [`WwiseUiClient::capture_screen`](crate::api::blocking_clients::WwiseUiClient::capture_screen) | [`UiCaptureScreenArgs`], [`UiCaptureScreenResponse`] |
+//! | `ak.wwise.ui.getAvailableThemes` | [`WwiseUiClient::get_available_themes`](crate::api::blocking_clients::WwiseUiClient::get_available_themes) | [`UiGetAvailableThemesResponse`] |
+//! | `ak.wwise.ui.getObjectColorPalette` | [`WwiseUiClient::get_object_color_palette`](crate::api::blocking_clients::WwiseUiClient::get_object_color_palette) | [`UiGetObjectColorPaletteArgs`], [`UiGetObjectColorPaletteResponse`] |
 //! | `ak.wwise.ui.getSelectedFiles` | [`WwiseUiClient::get_selected_files`](crate::api::blocking_clients::WwiseUiClient::get_selected_files) | [`UiGetSelectedFilesResponse`] |
 //! | `ak.wwise.ui.getSelectedObjects` | [`WwiseUiClient::get_selected_objects`](crate::api::blocking_clients::WwiseUiClient::get_selected_objects) | [`UiGetSelectedObjectsOptions`], [`UiGetSelectedObjectsResponse`] |
+//! | `ak.wwise.ui.loadTheme` | [`WwiseUiClient::load_theme`](crate::api::blocking_clients::WwiseUiClient::load_theme) | [`UiLoadThemeArgs`] |
 //! | `ak.wwise.ui.selectionChanged` | [`WwiseUiClient::subscribe_selection_changed`](crate::api::blocking_clients::WwiseUiClient::subscribe_selection_changed) | [`UiSelectionChangedPayload`], [`UiSelectionChangedOptions`] |
 
 mod bring_to_foreground;
@@ -25,9 +28,15 @@ pub mod project;
 pub mod signal;
 pub mod window;
 pub use capture_screen::{UiCaptureScreenArgs, UiCaptureScreenResponse};
+mod get_available_themes;
+pub use get_available_themes::UiGetAvailableThemesResponse;
+mod get_object_color_palette;
+pub use get_object_color_palette::{UiGetObjectColorPaletteArgs, UiGetObjectColorPaletteResponse};
 mod get_selected_files;
 pub use get_selected_files::UiGetSelectedFilesResponse;
 mod get_selected_objects;
 pub use get_selected_objects::{UiGetSelectedObjectsOptions, UiGetSelectedObjectsResponse};
+mod load_theme;
+pub use load_theme::UiLoadThemeArgs;
 mod selection_changed;
 pub use selection_changed::{UiSelectionChangedOptions, UiSelectionChangedPayload};

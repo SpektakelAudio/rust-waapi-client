@@ -1,0 +1,39 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "widgetID": {
+        "description": "The ID of the widget.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "handleID",
+      "widgetID"
+    ]
+  },
+  "description": "Emitted when a toggle button or a checkbox gets toggled.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "widgetID": {
+        "description": "The ID of the widget.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "handleID",
+      "widgetID"
+    ]
+  }
+}

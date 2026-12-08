@@ -1,0 +1,115 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for Capture Log data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "types": {
+        "description": "Defines which types of capture log items to receive. When no types are specified, all types are returned.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Notification",
+            "InteractiveMusic",
+            "Midi",
+            "ExternalSource",
+            "Marker",
+            "State",
+            "Switch",
+            "SetParameter",
+            "ParameterChanged",
+            "Bank",
+            "Prepare",
+            "Event",
+            "DialogueEventResolved",
+            "ActionTriggered",
+            "ActionDelayed",
+            "Message",
+            "APICall",
+            "GameObjectRegistration"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "An array of capture log items.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/captureLogItem"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the capture log items at a specific profiler capture time. The returned `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "options": {},
+      "description": "Retrieves all capture log items at the current capture cursor position.",
+      "title": "Querying capture log items at the latest capture time",
+      "result": {
+        "return": [
+          {
+            "description": "Event: Play was triggered",
+            "type": "Notification",
+            "severity": "Normal",
+            "objectName": "Play_Sound",
+            "time": 5230,
+            "gameObjectId": 100,
+            "gameObjectName": "Player",
+            "typeId": "Notification",
+            "objectShortId": 123456789,
+            "playingId": 42
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "time": 60000
+      },
+      "options": {
+        "types": [
+          "Notification",
+          "Event"
+        ]
+      },
+      "description": "Retrieves only Notification and Event capture log items at a specific time.",
+      "title": "Querying capture log items filtered by type",
+      "result": {
+        "return": [
+          {
+            "description": "Voice Started",
+            "type": "Notification",
+            "severity": "Normal",
+            "time": 59800,
+            "typeId": "Notification"
+          }
+        ]
+      }
+    }
+  ]
+}

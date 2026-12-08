@@ -1,0 +1,58 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "The ID of the element.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "left": {
+        "description": "The left position of the element.",
+        "type": "number"
+      },
+      "top": {
+        "description": "The top position of the element.",
+        "type": "number"
+      },
+      "right": {
+        "description": "The right position of the element.",
+        "type": "number"
+      },
+      "bottom": {
+        "description": "The bottom position of the element.",
+        "type": "number"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the current allocated rectangle of a layout element. An empty rect is returned if the element is not found.",
+  "examples": [
+    {
+      "args": {
+        "id": "{39949670-A96A-47C5-8EEF-F8AD26BD6B34}"
+      },
+      "description": "Returns the current allocated rectangle of a layout element, identified by its GUID.",
+      "title": "Retrieving the current allocation for a layout element",
+      "result": {
+        "left": 50,
+        "top": 50,
+        "right": 250,
+        "bottom": 75
+      }
+    }
+  ]
+}

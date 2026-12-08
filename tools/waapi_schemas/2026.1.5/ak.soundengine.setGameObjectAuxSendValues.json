@@ -1,0 +1,78 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "Associated game object ID.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "auxSendValues": {
+        "description": "Array of AkAuxSendValue structures.",
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "description": "AkAuxSendValue structure.",
+          "type": "object",
+          "properties": {
+            "listener": {
+              "description": "Game object ID of the listener associated with this send.",
+              "$ref": "waapi_definitions.json#/definitions/gameObject"
+            },
+            "controlValue": {
+              "description": "Value in the range [0.0f:1.0f], send level to auxiliary bus.",
+              "type": "number"
+            },
+            "auxBus": {
+              "description": "Either the ID (GUID), name or Short ID of the auxiliary bus.",
+              "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "listener",
+            "auxBus",
+            "controlValue"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "gameObject",
+      "auxSendValues"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the Auxiliary Busses to route the specified game object. See <tt>AK::SoundEngine::SetGameObjectAuxSendValues</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334,
+        "auxSendValues": [
+          {
+            "listener": 5566123,
+            "controlValue": 0.6,
+            "auxBus": "AuxBus1"
+          },
+          {
+            "listener": 226486,
+            "controlValue": 0.4,
+            "auxBus": "AuxBus2"
+          }
+        ]
+      },
+      "description": "Sets the Auxiliary Busses of \"emitter\" for \"listener\"s specifying the bus name and value for each.",
+      "title": "Setting the Auxiliary Busses for a game object",
+      "result": {}
+    }
+  ]
+}

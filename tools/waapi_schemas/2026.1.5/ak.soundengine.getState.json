@@ -1,0 +1,38 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "stateGroup": {
+        "description": "Either the ID (GUID), unique qualified name, or path of the State Group.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "stateGroup"
+    ]
+  },
+  "optionsSchema": {
+    "description": "Specifies the return options for every object returned.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "resultSchema": {
+    "description": "The returned State Group.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturn",
+    "additionalProperties": false
+  },
+  "description": "Gets the current state of a State Group. When using setState just prior to getState, allow a brief delay (no more than 10ms) for the information to update in the sound engine.",
+  "examples": [
+    {
+      "args": {
+        "stateGroup": "{04DA61D8-C090-4BA1-A0A3-CCAD0587AE0E}"
+      },
+      "description": "Gets the current state of the PlayerHealth State Group by GUID.",
+      "return": {
+        "id": "{77978341-EB33-48DF-BC59-343B5460E692}",
+        "name": "Blasted"
+      },
+      "title": "Get the state of a State Group."
+    }
+  ]
+}

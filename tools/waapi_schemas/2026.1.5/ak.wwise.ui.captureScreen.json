@@ -1,0 +1,92 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "viewName": {
+        "description": "The name of the view. By default, the whole UI is captured.",
+        "type": "string"
+      },
+      "viewSelectionChannel": {
+        "description": "The selection channel of the view. Can be a value of 1, 2, 3 or 4. By default, the current selection channel of the view is detected automatically.",
+        "type": "integer"
+      },
+      "rect": {
+        "description": "The capture region. By default, the whole view is captured.",
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "The left position of the capture region (in pixels).",
+            "type": "integer"
+          },
+          "y": {
+            "description": "The top position of the capture region (in pixels).",
+            "type": "integer"
+          },
+          "width": {
+            "description": "The width of the capture region (in pixels).",
+            "type": "integer"
+          },
+          "height": {
+            "description": "The height of the capture region (in pixels).",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "contentType": {
+        "description": "The underlying image data format (e.g. image/png).",
+        "type": "string"
+      },
+      "contentBase64": {
+        "description": "The encoded image data (Base64).",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Captures a part of the Wwise UI relative to a view.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Returns a PNG of the whole Wwise UI, base64 encoded. The contentBase64 below is truncated; a real capture is large, so prefer narrowing it with viewName and rect.",
+      "title": "Capturing the Wwise window",
+      "result": {
+        "contentType": "image/png",
+        "contentBase64": "iVBORw0KGgoAAAANSUhEUgAAA... (truncated)"
+      }
+    },
+    {
+      "args": {
+        "viewName": "Property Editor",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 300
+        }
+      },
+      "description": "Restricts the capture to a single view, and to a region within it. The view name is the one shown on the tab, such as 'Project Explorer'.",
+      "title": "Capturing one view",
+      "result": {
+        "contentType": "image/png",
+        "contentBase64": "iVBORw0KGgoAAAANSUhEUgAAA... (truncated)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "displayName": {
+        "description": "Wwise display name.",
+        "type": "string",
+        "pattern": "Wwise"
+      },
+      "platform": {
+        "description": "Indicates the platform on which Wwise was built.",
+        "type": "string",
+        "enum": [
+          "x64",
+          "win32",
+          "macosx",
+          "linux"
+        ]
+      },
+      "version": {
+        "description": "Wwise version object.",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "description": "Wwise version name.",
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "description": "Version year.",
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100
+          },
+          "major": {
+            "description": "Version's major number.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minor": {
+            "description": "Version's minor number.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "build": {
+            "description": "Build number.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "nickname": {
+            "description": "Special name given to a version.",
+            "type": "string"
+          },
+          "schema": {
+            "description": "Schema version for the Wwise Project and Work Units.",
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "displayName",
+          "year",
+          "major",
+          "minor",
+          "build",
+          "nickname",
+          "schema"
+        ]
+      },
+      "sessionId": {
+        "description": "Wwise session id.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "apiVersion": {
+        "description": "Version of the Wwise Authoring API.",
+        "type": "number",
+        "minimum": 1
+      },
+      "branch": {
+        "description": "Branch built.",
+        "type": "string",
+        "minLength": 1
+      },
+      "copyright": {
+        "description": "Copyright information.",
+        "type": "string",
+        "minLength": 1
+      },
+      "configuration": {
+        "description": "Indicates a release or debug build.",
+        "type": "string",
+        "enum": [
+          "release",
+          "debug"
+        ]
+      },
+      "isCommandLine": {
+        "description": "Indicates if Wwise is running in command line.",
+        "type": "boolean"
+      },
+      "processId": {
+        "description": "The process identifier of Wwise.",
+        "type": "integer"
+      },
+      "processPath": {
+        "description": "The process path of Wwise.",
+        "type": "string"
+      },
+      "directories": {
+        "description": "Collection of directories used by Wwise.",
+        "type": "object",
+        "properties": {
+          "user": {
+            "description": "The Wwise user data directory root.",
+            "type": "string",
+            "minLength": 1
+          },
+          "install": {
+            "description": "The root directory of Wwise. This is the installation directory.",
+            "type": "string",
+            "minLength": 1
+          },
+          "authoring": {
+            "description": "The Wwise Authoring root directory.",
+            "type": "string",
+            "minLength": 1
+          },
+          "bin": {
+            "description": "The bin directory, where Wwise.exe is located.",
+            "type": "string",
+            "minLength": 1
+          },
+          "help": {
+            "description": "The help directory.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "install",
+          "authoring",
+          "bin",
+          "help",
+          "user"
+        ]
+      }
+    },
+    "required": [
+      "sessionId",
+      "apiVersion",
+      "displayName",
+      "branch",
+      "copyright",
+      "version",
+      "configuration",
+      "platform",
+      "isCommandLine",
+      "processId",
+      "processPath",
+      "directories"
+    ]
+  },
+  "description": "Retrieve global Wwise information.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Gets information about the currently connected Wwise.",
+      "title": "Getting information about Wwise",
+      "result": {
+        "displayName": "Wwise",
+        "platform": "x64",
+        "version": {
+          "displayName": "v2017.1.0",
+          "year": 2017,
+          "major": 1,
+          "minor": 0,
+          "build": 83,
+          "nickname": "",
+          "schema": 103
+        },
+        "sessionId": "{FF59687C-48CF-4385-B1C5-CE84B0A63880}",
+        "apiVersion": 1,
+        "branch": "v2016.2/wwise_main",
+        "copyright": "© 2006-2017. Audiokinetic Inc. All rights reserved.",
+        "configuration": "debug",
+        "isCommandLine": false,
+        "processId": 12345,
+        "processPath": "C:\\Projects\\Wwise\\Authoring\\x64\\Release\\bin\\Wwise.exe",
+        "directories": {
+          "user": "%APPDATA%\\Audiokinetic\\Wwise\\",
+          "install": "C:\\Projects\\Wwise\\",
+          "authoring": "C:\\Projects\\Wwise\\Authoring\\",
+          "bin": "C: \\Projects\\Wwise\\Authoring\\source\\App\\",
+          "help": "C:\\Projects\\Wwise\\Authoring\\Help\\"
+        }
+      }
+    }
+  ]
+}

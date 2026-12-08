@@ -1,0 +1,116 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for cpu data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of CPU statistics for each element.",
+        "type": "array",
+        "items": {
+          "description": "Information about the amount of CPU percentage used by each element.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Class ID of the element.",
+              "type": "integer"
+            },
+            "type": {
+              "description": "The type of element. For example, Codec, Source, Effect, Mixer or Sink.",
+              "type": "string"
+            },
+            "elementName": {
+              "description": "The name of the element on which we calculate CPU usage.",
+              "type": "string"
+            },
+            "instances": {
+              "description": "An estimation of the number of instances of the element.",
+              "type": "integer"
+            },
+            "percentInclusive": {
+              "description": "The percentage of CPU time spent in the execution of the element and those that it uses (calls).",
+              "type": "number"
+            },
+            "percentExclusive": {
+              "description": "The percentage of CPU time spent only in the execution of the element itself.",
+              "type": "number"
+            },
+            "millisecondsInclusive": {
+              "description": "The milliseconds of CPU time spent in the execution of the element and those that it uses (calls).",
+              "type": "number"
+            },
+            "millisecondsExclusive": {
+              "description": "The milliseconds of CPU time spent only in the execution of the element itself.",
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "elementName",
+            "id",
+            "instances",
+            "type",
+            "percentInclusive",
+            "percentExclusive",
+            "millisecondsInclusive",
+            "millisecondsExclusive"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves CPU usage statistics at a specific profiler capture time. This data can also be found in the Advanced Profiler, under the CPU tab. To ensure the CPU data is received, see \\ref ak_wwise_core_profiler_enableprofilerdata. The returned data includes \"Inclusive\" and \"Exclusive\" values, where \"Inclusive\" refers to the time spent in the element plus the time spent in any called elements, and \"Exclusive\" values pertain to execution only within the element itself.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "description": "Queries the CPU usage in the current capture session at the latest capture time.",
+      "title": "Querying the CPU usage at a point in time.",
+      "result": {
+        "return": [
+          {
+            "id": 52494344,
+            "type": "Global Extension",
+            "elementName": "Interactive Music",
+            "instances": 1,
+            "percentInclusive": 0.1809375137090683,
+            "percentExclusive": 0.001875000074505806,
+            "millisecondsInclusive": 0.019300000742077827,
+            "millisecondsExclusive": 0.00019999999494757503
+          },
+          {
+            "id": 8454147,
+            "type": "Effect",
+            "elementName": "Meter",
+            "instances": 3,
+            "percentInclusive": 0.1678125113248825,
+            "percentExclusive": 0.1678125113248825,
+            "millisecondsInclusive": 0.017899999395012856,
+            "millisecondsExclusive": 0.017899999395012856
+          }
+        ]
+      }
+    }
+  ]
+}

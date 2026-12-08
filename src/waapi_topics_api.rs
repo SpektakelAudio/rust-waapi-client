@@ -104,7 +104,7 @@ pub mod ak {
 
                 /// The `ak.wwise.core.profiler.captureLog` WAAPI namespace.
                 pub mod captureLog {
-                    /// Sent when a new entry is added to the capture log. Note that all entries are being sent. No filtering is applied as opposed to the Capture Log view.
+                    /// Sent when a new entry is added to the capture log. When no `types` option is specified, all entries are sent. The published `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
                     ///
                     /// WAAPI URI: `ak.wwise.core.profiler.captureLog.itemAdded`.
                     pub const itemAdded: &str = "ak.wwise.core.profiler.captureLog.itemAdded";
@@ -261,7 +261,7 @@ pub enum WaapiTopic {
     ///
     /// WAAPI URI: `ak.wwise.core.object.structureChanged`.
     ak_wwise_core_object_structureChanged,
-    /// Sent when a new entry is added to the capture log. Note that all entries are being sent. No filtering is applied as opposed to the Capture Log view.
+    /// Sent when a new entry is added to the capture log. When no `types` option is specified, all entries are sent. The published `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.captureLog.itemAdded`.
     ak_wwise_core_profiler_captureLog_itemAdded,

@@ -1,0 +1,37 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "widgetID": {
+        "description": "The ID of the widget.",
+        "type": "string"
+      },
+      "signal": {
+        "description": "The topic URI of the signal.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "handleID",
+      "widgetID",
+      "signal"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Emits a signal on a widget.",
+  "examples": []
+}

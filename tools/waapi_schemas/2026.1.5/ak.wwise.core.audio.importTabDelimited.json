@@ -1,0 +1,86 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "autoAddToSourceControl": {
+        "description": "Determines if Wwise automatically performs a source control Add operation on the imported files. Defaults to true.",
+        "type": "boolean"
+      },
+      "autoCheckOutToSourceControl": {
+        "description": "Determines if Wwise automatically performs a source control Checkout operation (when applicable) on the modified files. Defaults to true.",
+        "type": "boolean"
+      },
+      "importLanguage": {
+        "description": "Imports language for audio file import (taken from the project's defined languages, found in the WPROJ file LanguageList).",
+        "type": "string"
+      },
+      "importOperation": {
+        "description": "Determines how imported objects are created. For each object created:\n- createNew: creates a new object; the object is given the desired name if possible, otherwise a new unique name is used.\n- useExisting: uses the object if it exists, updating the specified properties; otherwise it creates a new object. This is the default value.\n- replaceExisting: creates a new object. If an existing object has the same name, the existing object is destroyed.",
+        "type": "string",
+        "enum": [
+          "createNew",
+          "useExisting",
+          "replaceExisting"
+        ]
+      },
+      "importLocation": {
+        "description": "Object ID (GUID), name, or path used as root relative object paths.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "importFile": {
+        "description": "Location of tab-delimited import file. For using WAAPI on Mac, please see \\ref waapi_path_on_mac .",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "importLanguage",
+      "importOperation",
+      "importFile"
+    ]
+  },
+  "optionsSchema": {
+    "description": "Specifies the return options for every object returned.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions",
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "objects": {
+        "description": "Array of objects.",
+        "type": "array",
+        "items": {
+          "description": "Objects that have been imported in the process of the tab delimited import. The objects have the properties specified in the return option, if applicable.",
+          "$ref": "waapi_definitions.json#/definitions/objectReturn"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Scripted object creation and audio file import from a tab-delimited file.",
+  "examples": [
+    {
+      "args": {
+        "importLanguage": "SFX",
+        "importOperation": "createNew",
+        "importLocation": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "importFile": "C:\\MyWaves\\MyFolder\\myImportFile.txt"
+      },
+      "description": "Imports an audio file from a tab-delimited file.",
+      "title": "Importing an audio file",
+      "result": {
+        "objects": [
+          {
+            "id": "{02AC7121-AF3D-48C4-BEEA-25BD5EA4FB1E}",
+            "name": "My SFX 0"
+          },
+          {
+            "id": "{A014BD8D-E7DA-4401-A1F9-C36829A1B77C}",
+            "name": "My SFX 1"
+          }
+        ]
+      }
+    }
+  ]
+}

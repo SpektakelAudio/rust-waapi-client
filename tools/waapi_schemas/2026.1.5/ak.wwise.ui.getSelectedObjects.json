@@ -1,0 +1,44 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "description": "Specifies the return options for every object returned.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "objects": {
+        "description": "The selected objects, in the format specified in the options. Can be empty if no object is selected.",
+        "type": "array",
+        "items": {
+          "description": "The selected objects. Use the options to specify which data to return. Default returns id and name.",
+          "$ref": "waapi_definitions.json#/definitions/objectReturn"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "objects"
+    ]
+  },
+  "description": "Retrieves the list of objects currently selected by the user in the active view. Note that this function is not available in WwiseConsole.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Retrieves the GUID of the selected object.",
+      "title": "Getting the selected object",
+      "result": {
+        "objects": [
+          {
+            "id": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+            "name": "MySound"
+          }
+        ]
+      }
+    }
+  ]
+}

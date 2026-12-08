@@ -7,5 +7,6 @@
 
 pub mod core;
 pub mod debug;
+pub mod mcp;
 pub mod ui;
 pub mod waapi;

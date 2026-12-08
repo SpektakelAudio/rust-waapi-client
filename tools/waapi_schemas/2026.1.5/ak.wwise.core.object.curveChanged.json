@@ -1,0 +1,40 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every curve change.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when one or many curves are changed.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "owner": {
+        "description": "The owner object.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "notification": {
+        "description": "The type of change applied to the curve.",
+        "type": "string"
+      },
+      "curve": {
+        "description": "The curve object that was modified.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "notification",
+      "curve",
+      "owner"
+    ]
+  }
+}

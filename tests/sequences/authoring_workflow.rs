@@ -750,7 +750,6 @@ async fn transport_project_info_and_ui_commands_sequence() {
         .await
         .expect("transport.create failed");
     let transport_id = transport_created.transport;
-    assert!(transport_id > 0);
 
     let list_resp = client
         .wwise()

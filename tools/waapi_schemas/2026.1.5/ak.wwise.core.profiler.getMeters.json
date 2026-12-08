@@ -1,0 +1,182 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for Meter data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "description": "Specifies the return options for the meter object field. The defaults are name and ID.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "meters": {
+        "description": "Array of registered meters.",
+        "type": "array",
+        "items": {
+          "description": "The meter information.",
+          "type": "object",
+          "properties": {
+            "object": {
+              "description": "The metered object.",
+              "$ref": "waapi_definitions.json#/definitions/objectReturn"
+            },
+            "source": {
+              "description": "The type of meter data.",
+              "type": "string",
+              "enum": [
+                "BusInput",
+                "BusOutput",
+                "DeviceMainMix",
+                "DevicePassthrough",
+                "DeviceSystemAudioObjects"
+              ]
+            },
+            "configurationName": {
+              "description": "The name of the channel configuration.",
+              "type": "string"
+            },
+            "configurationMask": {
+              "description": "The bit field of the channel configuration.",
+              "type": "integer"
+            },
+            "configurationType": {
+              "description": "The type of the configuration for the meter.",
+              "type": "string",
+              "enum": [
+                "Anonymous",
+                "Standard",
+                "Ambisonic",
+                "Objects"
+              ]
+            },
+            "channels": {
+              "description": "An array of channels for this object, in the same order as the Meter in Wwise.",
+              "type": "array",
+              "items": {
+                "description": "The channel value with corresponding name.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "The name of the channel.",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The channel value in decibels.",
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "value"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "object",
+            "source",
+            "configurationName",
+            "configurationMask",
+            "configurationType",
+            "channels"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "meters"
+    ]
+  },
+  "description": "Retrieves the Meter data for all registered busses, aux busses and devices. Only the Main Audio Bus is registered by default. Use \\ref ak_wwise_core_profiler_registermeter for other busses, before retrieval of the meter data.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "description": "Gets the meter values for all registered busses. In this example, one of the busses is configured in 7.1 and is registered with \\ref ak_wwise_core_profiler_registermeter.",
+      "title": "Retrieving the meter values after registering a bus for meter",
+      "result": {
+        "meters": [
+          {
+            "object": {
+              "id": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
+              "name": "Main Audio Bus"
+            },
+            "source": "BusOutput",
+            "configurationName": "2.0",
+            "configurationMask": 3,
+            "configurationType": "Standard",
+            "channels": [
+              {
+                "name": "L",
+                "value": 0.00794849544763565
+              },
+              {
+                "name": "R",
+                "value": -764.6162109375
+              }
+            ]
+          },
+          {
+            "object": {
+              "id": "{0DE372C2-4E96-4096-9E61-781BC76313F3}",
+              "name": "Bus"
+            },
+            "source": "BusOutput",
+            "configurationName": "7.1",
+            "configurationMask": 1599,
+            "configurationType": "Standard",
+            "channels": [
+              {
+                "name": "L",
+                "value": 0.00794849544763565
+              },
+              {
+                "name": "R",
+                "value": -764.6162109375
+              },
+              {
+                "name": "C",
+                "value": -764.6162109375
+              },
+              {
+                "name": "SL",
+                "value": -764.6162109375
+              },
+              {
+                "name": "SR",
+                "value": -764.6162109375
+              },
+              {
+                "name": "BL",
+                "value": -764.6162109375
+              },
+              {
+                "name": "BR",
+                "value": -764.6162109375
+              },
+              {
+                "name": "LFE",
+                "value": -764.6162109375
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "Gets the meter values for all registered busses; one of the busses here is configured in 7.1. A bus returns values only after it has been registered with ak.wwise.core.profiler.registerMeter."
+    }
+  ]
+}

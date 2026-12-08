@@ -1,0 +1,13 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sent when the after the project is completely closed.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

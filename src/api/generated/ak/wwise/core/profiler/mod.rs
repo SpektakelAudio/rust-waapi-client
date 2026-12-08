@@ -10,6 +10,7 @@
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
 //! | `ak.wwise.core.profiler.enableProfilerData` | [`WwiseCoreProfilerClient::enable_profiler_data`](crate::api::blocking_clients::WwiseCoreProfilerClient::enable_profiler_data) | [`CoreProfilerEnableProfilerDataArgs`] |
+//! | `ak.wwise.core.profiler.exportAudioAsWav` | [`WwiseCoreProfilerClient::export_audio_as_wav`](crate::api::blocking_clients::WwiseCoreProfilerClient::export_audio_as_wav) | [`CoreProfilerExportAudioAsWavArgs`] |
 //! | `ak.wwise.core.profiler.gameObjectRegistered` | [`WwiseCoreProfilerClient::subscribe_game_object_registered`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_registered) | [`CoreProfilerGameObjectRegisteredPayload`] |
 //! | `ak.wwise.core.profiler.gameObjectReset` | [`WwiseCoreProfilerClient::subscribe_game_object_reset`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_reset) | [`CoreProfilerGameObjectResetPayload`] |
 //! | `ak.wwise.core.profiler.gameObjectUnregistered` | [`WwiseCoreProfilerClient::subscribe_game_object_unregistered`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_game_object_unregistered) | [`CoreProfilerGameObjectUnregisteredPayload`] |
@@ -29,9 +30,11 @@
 //! | `ak.wwise.core.profiler.registerMeter` | [`WwiseCoreProfilerClient::register_meter`](crate::api::blocking_clients::WwiseCoreProfilerClient::register_meter) | [`CoreProfilerRegisterMeterArgs`] |
 //! | `ak.wwise.core.profiler.saveCapture` | [`WwiseCoreProfilerClient::save_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::save_capture) | [`CoreProfilerSaveCaptureArgs`] |
 //! | `ak.wwise.core.profiler.setCursorTime` | [`WwiseCoreProfilerClient::set_cursor_time`](crate::api::blocking_clients::WwiseCoreProfilerClient::set_cursor_time) | [`CoreProfilerSetCursorTimeArgs`], [`CoreProfilerSetCursorTimeResponse`] |
-//! | `ak.wwise.core.profiler.startCapture` | [`WwiseCoreProfilerClient::start_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::start_capture) | [`CoreProfilerStartCaptureResponse`] |
+//! | `ak.wwise.core.profiler.startCapture` | [`WwiseCoreProfilerClient::start_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::start_capture) | [`CoreProfilerStartCaptureArgs`], [`CoreProfilerStartCaptureResponse`] |
+//! | `ak.wwise.core.profiler.startReplay` | [`WwiseCoreProfilerClient::start_replay`](crate::api::blocking_clients::WwiseCoreProfilerClient::start_replay) | [`CoreProfilerStartReplayArgs`] |
 //! | `ak.wwise.core.profiler.stateChanged` | [`WwiseCoreProfilerClient::subscribe_state_changed`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_state_changed) | [`CoreProfilerStateChangedPayload`], [`CoreProfilerStateChangedOptions`] |
 //! | `ak.wwise.core.profiler.stopCapture` | [`WwiseCoreProfilerClient::stop_capture`](crate::api::blocking_clients::WwiseCoreProfilerClient::stop_capture) | [`CoreProfilerStopCaptureResponse`] |
+//! | `ak.wwise.core.profiler.stopReplay` | [`WwiseCoreProfilerClient::stop_replay`](crate::api::blocking_clients::WwiseCoreProfilerClient::stop_replay) | `()` |
 //! | `ak.wwise.core.profiler.switchChanged` | [`WwiseCoreProfilerClient::subscribe_switch_changed`](crate::api::blocking_clients::WwiseCoreProfilerClient::subscribe_switch_changed) | [`CoreProfilerSwitchChangedPayload`], [`CoreProfilerSwitchChangedOptions`] |
 //! | `ak.wwise.core.profiler.unregisterMeter` | [`WwiseCoreProfilerClient::unregister_meter`](crate::api::blocking_clients::WwiseCoreProfilerClient::unregister_meter) | [`CoreProfilerUnregisterMeterArgs`] |
 
@@ -39,6 +42,8 @@
 pub mod captureLog;
 mod enable_profiler_data;
 pub use enable_profiler_data::CoreProfilerEnableProfilerDataArgs;
+mod export_audio_as_wav;
+pub use export_audio_as_wav::CoreProfilerExportAudioAsWavArgs;
 mod game_object_registered;
 pub use game_object_registered::CoreProfilerGameObjectRegisteredPayload;
 mod game_object_reset;
@@ -93,11 +98,14 @@ pub use save_capture::CoreProfilerSaveCaptureArgs;
 mod set_cursor_time;
 pub use set_cursor_time::{CoreProfilerSetCursorTimeArgs, CoreProfilerSetCursorTimeResponse};
 mod start_capture;
-pub use start_capture::CoreProfilerStartCaptureResponse;
+pub use start_capture::{CoreProfilerStartCaptureArgs, CoreProfilerStartCaptureResponse};
+mod start_replay;
+pub use start_replay::CoreProfilerStartReplayArgs;
 mod state_changed;
 pub use state_changed::{CoreProfilerStateChangedOptions, CoreProfilerStateChangedPayload};
 mod stop_capture;
 pub use stop_capture::CoreProfilerStopCaptureResponse;
+mod stop_replay;
 mod switch_changed;
 pub use switch_changed::{CoreProfilerSwitchChangedOptions, CoreProfilerSwitchChangedPayload};
 mod unregister_meter;

@@ -1,0 +1,48 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "transport": {
+        "description": "The ID of the watched transport.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "transport"
+    ]
+  },
+  "description": "Sent when the transport's state has changed.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID) of the object controlled by the transport object.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "gameObject": {
+        "description": "The game object used by the transport object.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "transport": {
+        "description": "The ID of the watched transport.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "state": {
+        "description": "The state of the transport object.",
+        "type": "string",
+        "enum": [
+          "playing",
+          "stopped",
+          "paused"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "transport",
+      "state",
+      "object"
+    ]
+  }
+}

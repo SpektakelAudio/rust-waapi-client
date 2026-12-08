@@ -1,0 +1,39 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "types": {
+        "description": "Defines which types of capture log items to receive. This filter can help to reduce the amount of data serialized. When no types are specified, all types are being sent.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Notification",
+            "InteractiveMusic",
+            "Midi",
+            "ExternalSource",
+            "Marker",
+            "State",
+            "Switch",
+            "SetParameter",
+            "ParameterChanged",
+            "Bank",
+            "Prepare",
+            "Event",
+            "DialogueEventResolved",
+            "ActionTriggered",
+            "ActionDelayed",
+            "Message",
+            "APICall",
+            "GameObjectRegistration"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when a new entry is added to the capture log. When no `types` option is specified, all entries are sent. The published `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.",
+  "publishSchema": {
+    "$ref": "waapi_definitions.json#/definitions/captureLogItem"
+  }
+}

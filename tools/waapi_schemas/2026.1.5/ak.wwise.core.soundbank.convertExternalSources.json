@@ -1,0 +1,87 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "sources": {
+        "description": "An array of external sources files and corrisponding arguments.",
+        "type": "array",
+        "items": {
+          "description": "An external sources file and its arguments.",
+          "type": "object",
+          "properties": {
+            "platform": {
+              "description": "The platform to convert external sources for.",
+              "$ref": "waapi_definitions.json#/definitions/platformArg"
+            },
+            "input": {
+              "description": "The path to the wsources file.",
+              "type": "string"
+            },
+            "output": {
+              "description": "Optional argument for the path of the output folder to be generated.The default path is WwiseProject/.cache/ExternalSources/Platform.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "platform"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "sources"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Converts the external sources files for the project as detailed in the wsources file, and places them into either the default folder, or the folder specified by the output argument. External Sources are a special type of source that you can put in a Sound object in Wwise. It indicates that the real sound data will be provided at run time. While External Source conversion is also triggered by SoundBank generation, this operation can be used to process sources not contained in the Wwise Project. Please see Wwise SDK help page \"Integrating External Sources\".",
+  "examples": [
+    {
+      "args": {
+        "sources": [
+          {
+            "platform": "Linux",
+            "input": "C:\\My-Wsources\\sources1.wsources"
+          }
+        ]
+      },
+      "description": "Convert External Sources for Linux at the default output path.",
+      "title": "Convert External Sources for a platform",
+      "result": {}
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "platform": "Windows",
+            "input": "C:\\My-Wsources\\sources1.wsources"
+          },
+          {
+            "platform": "{6E0CB257-C6C8-4C5C-8366-2740DFC441EC}",
+            "input": "C:\\My-Wsources\\sources2.wsources",
+            "output": "C:\\ExternalSources-Alternate\\Windows"
+          },
+          {
+            "platform": "Linux",
+            "input": "C:\\My-Wsources\\sources1.wsources",
+            "output": "C:\\ExternalSources-Alternate\\Linux"
+          }
+        ]
+      },
+      "description": "Convert External Sources for several platforms given a variety of wsources files, with optional and default output paths.",
+      "title": "Convert External Sources for several platforms and output paths",
+      "result": {}
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sent when the project begins closing.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

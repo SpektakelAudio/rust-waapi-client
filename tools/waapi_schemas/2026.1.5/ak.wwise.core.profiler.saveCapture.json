@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "description": "File path to a .prof file.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "file"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Saves profiler as a .prof file according to the given file path.",
+  "examples": [
+    {
+      "args": {
+        "file": "C:\\MyProject\\capture.prof"
+      },
+      "description": "Saves the current profiler capture to the file \"capture.prof\".",
+      "title": "Saving a profiler capture",
+      "result": {}
+    }
+  ]
+}

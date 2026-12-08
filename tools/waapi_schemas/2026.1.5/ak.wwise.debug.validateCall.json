@@ -1,0 +1,44 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "args": {
+        "description": "The arguments passed to the function.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "options": {
+        "description": "The options passed to the function.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "id": {
+        "description": "The ID of the function.",
+        "type": "string"
+      },
+      "result": {
+        "description": "The result returned from the function.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Validate the arguments, options and result of a WAAPI function call. Does not actually call the function. This is only available with Debug builds."
+}

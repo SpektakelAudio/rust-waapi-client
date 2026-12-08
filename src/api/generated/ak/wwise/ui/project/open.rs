@@ -10,8 +10,6 @@ use crate::api::generated::primitives::*;
 /// Opens a project, specified by path. Please see `ak.wwise.core.project.loaded` for further explanations on how to be notified when the operation has completed.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct UiProjectOpenArgs {
-    /// The path to the project WPROJ file. For using WAAPI on Mac, please see the WAAPI Mac path documentation.
-    pub path: String,
     /// (DEPRECATED) The action to be executed when opening a project that needs to be upgraded. Note, this is deprecated. Please use onMigrationRequired instead.
     #[serde(rename = "onUpgrade", skip_serializing_if = "Option::is_none")]
     pub on_upgrade: Option<ProjectMigrationAction>,
@@ -21,6 +19,8 @@ pub struct UiProjectOpenArgs {
         skip_serializing_if = "Option::is_none"
     )]
     pub on_migration_required: Option<ProjectMigrationAction>,
+    /// The path to the project WPROJ file. For using WAAPI on Mac, please see the WAAPI Mac path documentation.
+    pub path: String,
     /// Indicates if the user should not be prompted to save the current project. Defaults to true.
     #[serde(rename = "bypassSave", skip_serializing_if = "Option::is_none")]
     pub bypass_save: Option<bool>,

@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the voices at a specific profiler capture time.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetVoicesArgs {
-    /// Time in milliseconds to query for voices, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for voices.
     pub time: CursorTime,
     /// The pipeline ID of a single voice to get.
     #[serde(rename = "voicePipelineID", skip_serializing_if = "Option::is_none")]

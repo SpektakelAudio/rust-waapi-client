@@ -1,0 +1,49 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "viewTypes": {
+        "description": "Array of all view types registered in Wwise.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_ui_definitions.json#/definitions/viewTypeToName"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves a list of all view types registered in Wwise.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Returns a list of all available view types (just a few are listed in this example).",
+      "title": "Retrieving all view types",
+      "result": {
+        "viewTypes": [
+          {
+            "viewName": "ProjectExplorer",
+            "viewDisplayName": "Project Explorer"
+          },
+          {
+            "viewName": "GameSyncMonitor",
+            "viewDisplayName": "Game Sync Monitor"
+          },
+          {
+            "viewName": "GameObject3DViewer",
+            "viewDisplayName": "Game Object 3D Viewer"
+          }
+        ]
+      }
+    }
+  ]
+}

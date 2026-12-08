@@ -10,10 +10,10 @@ use crate::api::generated::primitives::*;
 /// Sets a property value of an object for a specific platform. See the Wwise Objects Reference for more information on the properties available on each object type. See `ak.wwise.core.object.setReference` to set a reference to an object. See `ak.wwise.core.object.get` to obtain the value of a property for an object.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetPropertyArgs {
-    /// The value of the object.
-    pub value: PropertyValue,
     /// The ID (GUID), name, or path of the object to set value.
     pub object: ObjectRef,
+    /// The value of the object.
+    pub value: PropertyValue,
     /// The name of the property. For more information, refer to the property list of Wwise Objects listed in the Wwise Objects Reference.
     pub property: Property,
     /// The ID (GUID) or unique name of the platform. This is used to set values for unlinked properties. This is an optional argument. When not specified, the current platform is used to set the property.

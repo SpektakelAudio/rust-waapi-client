@@ -7,13 +7,13 @@ use crate::api::generated::primitives::*;
 
 /// Arguments for `ak.wwise.core.object.setName`.
 ///
-/// Renames an object.
+/// Renames an object. Work Units are an exception: because they are backed by.wwu files, renaming them requires moving the corresponding file with ak.wwise.core.sourceControl.move. This preserves the source control history.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetNameArgs {
-    /// The new name of the object.
-    pub value: String,
     /// The ID (GUID), name, or path of the object to rename.
     pub object: ObjectRef,
+    /// The new name of the object.
+    pub value: String,
 }
 
 impl CoreObjectSetNameArgs {

@@ -1,0 +1,48 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to be deleted.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "autoCheckOutToSourceControl": {
+        "description": "Determines if Wwise automatically performs a Checkout source control operation for affected work units and for the project. Defaults to true.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Deletes the specified object. Note that if a Work Unit is deleted, the operation cannot be undone and the project will be saved.",
+  "examples": [
+    {
+      "args": {
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+      },
+      "description": "Deletes the object specified by GUID.",
+      "title": "Deleting an object by GUID",
+      "result": {}
+    },
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MyTone"
+      },
+      "description": "Deletes the MyTone object specified by its path.",
+      "title": "Deleting an object by path",
+      "result": {}
+    }
+  ]
+}

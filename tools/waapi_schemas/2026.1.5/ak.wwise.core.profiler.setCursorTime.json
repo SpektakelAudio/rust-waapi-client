@@ -1,0 +1,46 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "The time to set the user cursor to, in milliseconds.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The new position of the user Time Cursor, in ms. This could differ from the specified time due to snapping.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To move the cursor to the first, last, next, or previous captured frame, use \\ref ak_wwise_core_profiler_movecursor. To synchronize the user time cursor to the latest capture time, use \\ref ak_wwise_ui_commands_execute with \\c ToggleFollowCapture.",
+  "examples": [
+    {
+      "args": {
+        "time": 501
+      },
+      "description": "Places the user cursor at a time in milliseconds and returns where it actually landed, which is the nearest captured frame rather than necessarily the requested value. Take the time from ak.wwise.core.profiler.getCursorTime or from a captured item.",
+      "title": "Moving the user cursor to a known time",
+      "result": {
+        "return": 501
+      }
+    }
+  ]
+}

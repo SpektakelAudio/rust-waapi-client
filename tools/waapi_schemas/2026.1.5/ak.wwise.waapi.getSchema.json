@@ -1,0 +1,70 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Function or Topic URI. See \\ref ak_wwise_waapi_getfunctions and \\ref ak_wwise_waapi_gettopics to get the lists of functions and topics.",
+        "type": "string"
+      },
+      "includeExamples": {
+        "description": "Include the examples provided in the schema. Default value is false.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "uri"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "argsSchema": {
+        "description": "The argument schema. Only possible for functions.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "optionsSchema": {
+        "description": "The option schema.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "resultSchema": {
+        "description": "The result schema. Only possible for functions.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "description": {
+        "description": "The description of the function or topic.",
+        "type": "string"
+      },
+      "examples": {
+        "description": "The examples provided in the schema.",
+        "type": "array",
+        "items": {
+          "description": "The example.",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      "publishSchema": {
+        "description": "The publish schema. Only possible for topics.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the JSON schema of a Waapi Function or Topic URI.",
+  "examples": []
+}

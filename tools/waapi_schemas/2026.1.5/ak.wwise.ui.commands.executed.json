@@ -1,0 +1,37 @@
+{
+  "optionsSchema": {
+    "description": "Specifies the return options for every object returned.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "description": "Sent when a command is executed. The objects for which the command is executed are sent in the publication.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "platforms": {
+        "description": "An array of platform for which the command is executed. Each platform is an ID (GUID).",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/platformArg"
+        }
+      },
+      "command": {
+        "description": "The command ID that was executed.",
+        "type": "string"
+      },
+      "objects": {
+        "description": "The objects for which the command was executed. The objects are usually the selected objects. They are returned in the format specified in the options. Can be empty if no object is used.",
+        "type": "array",
+        "items": {
+          "description": "The objects. Use the options to specify which data to return. Default returns id and name.",
+          "$ref": "waapi_definitions.json#/definitions/objectReturn"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "command",
+      "objects",
+      "platforms"
+    ]
+  }
+}

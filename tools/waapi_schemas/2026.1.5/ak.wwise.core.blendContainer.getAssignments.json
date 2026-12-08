@@ -1,0 +1,104 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID) of the Blend Track. This is the track, not the Blend Container that owns it.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of Blend Track assignments.",
+        "type": "array",
+        "items": {
+          "description": "Blend Track assignment information.",
+          "type": "object",
+          "properties": {
+            "child": {
+              "description": "The ID (GUID) of the assigned child.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "index": {
+              "description": "The index of the child among the Blend Track's assignments. If a value is provided, it will be clamped to the range [0-n], where n is the current number of assignments. If a value is not provided, then the assignment will be added at the end.",
+              "type": "integer"
+            },
+            "edges": {
+              "description": "The configuration of the edges of the assignment within the Blend Track. This information is only useful if the Blend Track has a crossfade Game Parameter. If not specified, the edges will be configured using default values. If specified, there must be two edges: 0 = left, 1 = right.",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "description": "The edge configuration of the Blend Track edge.",
+                "$ref": "waapi_definitions.json#/definitions/blendTrackEdge"
+              }
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Returns the list of assignments of a Blend Track. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.",
+  "examples": [
+    {
+      "args": {
+        "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}"
+      },
+      "description": "Returns the objects assigned to one Blend Track. The ID is a track ID, obtained from ak.wwise.core.object.get on the Blend Container with 'blendTracks' in the return options; passing the container ID here fails.",
+      "title": "Getting a Blend Track's assignment list.",
+      "result": {
+        "return": [
+          {
+            "child": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+            "index": 0,
+            "edges": [
+              {
+                "fadeMode": "Automatic",
+                "fadeShape": "SCurve",
+                "edgePosition": 0,
+                "fadePosition": 0
+              },
+              {
+                "fadeMode": "Automatic",
+                "fadeShape": "SCurve",
+                "edgePosition": 50,
+                "fadePosition": 50
+              }
+            ]
+          },
+          {
+            "child": "{D7126155-914E-4248-A8C1-4DABCCACA016}",
+            "index": 1,
+            "edges": [
+              {
+                "fadeMode": "Automatic",
+                "fadeShape": "SCurve",
+                "edgePosition": 50,
+                "fadePosition": 50
+              },
+              {
+                "fadeMode": "Automatic",
+                "fadeShape": "SCurve",
+                "edgePosition": 100,
+                "fadePosition": 100
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

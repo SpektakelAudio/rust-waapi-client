@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the layout to unregister.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Unregisters a temporary layout, previously registered with \\ref ak_wwise_ui_layout_setlayout.",
+  "examples": [
+    {
+      "args": {
+        "name": "TemporaryLayout"
+      },
+      "description": "Unregisters a temporary layout, previously registered with \"setLayout\".",
+      "title": "Unregister a temporary layout",
+      "result": {}
+    }
+  ]
+}

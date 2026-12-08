@@ -1,0 +1,51 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "transport": {
+        "description": "The transport object ID to be used with all other ak.wwise.core.transport functions.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "transport"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "description": "The state of the transport object.",
+        "type": "string",
+        "enum": [
+          "playing",
+          "stopped",
+          "paused"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "state"
+    ]
+  },
+  "description": "Gets the state of the given transport object.",
+  "examples": [
+    {
+      "args": {
+        "transport": 1234
+      },
+      "description": "Gets the State of the given transport object.",
+      "title": "Getting a transport object's State",
+      "result": {
+        "state": "playing"
+      }
+    }
+  ]
+}

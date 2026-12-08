@@ -1,0 +1,56 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "cursor": {
+        "description": "Time Cursor from which to acquire the time.",
+        "$ref": "waapi_definitions.json#/definitions/profilerCursor"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "cursor"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The current position of the specified Time Cursor, in milliseconds.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Returns the current time of the specified profiler cursor, in milliseconds.",
+  "examples": [
+    {
+      "args": {
+        "cursor": "capture"
+      },
+      "description": "The 'capture' cursor is the most recent time recorded. Use it as the 'time' argument of the profiler getters to read the newest data.",
+      "title": "Getting the latest time in the capture",
+      "result": {
+        "return": 501
+      }
+    },
+    {
+      "args": {
+        "cursor": "user"
+      },
+      "description": "The 'user' cursor is the one moved by ak.wwise.core.profiler.setCursorTime and ak.wwise.core.profiler.moveCursor. Use it to read data at the point being inspected rather than at the end of the capture.",
+      "title": "Getting the position of the user cursor",
+      "result": {
+        "return": 501
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "The ID (GUID), name, or path of the Switch Container.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "List of assignments (pairs of child and state).",
+        "type": "array",
+        "items": {
+          "description": "Assignment (pair of child and state).",
+          "type": "object",
+          "properties": {
+            "child": {
+              "description": "The ID (GUID), name, or path of the child assigned to a State.",
+              "$ref": "waapi_definitions.json#/definitions/objectArg"
+            },
+            "stateOrSwitch": {
+              "description": "The ID (GUID), name, or path of the State or Switch to which the child is assigned.",
+              "$ref": "waapi_definitions.json#/definitions/objectArg"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "child",
+            "stateOrSwitch"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Returns the list of assignments between a Switch Container's children and states.",
+  "examples": [
+    {
+      "args": {
+        "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}"
+      },
+      "description": "Gets the list of assignments for a Switch Container.",
+      "title": "Getting the assignments of a Switch Container",
+      "result": {
+        "return": [
+          {
+            "child": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "stateOrSwitch": "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+          },
+          {
+            "child": "{8B12D08F-B0D9-4403-9EFA-2E6338C197D1}",
+            "stateOrSwitch": "{B076BB65-B71A-45BB-8841-5A20C52CE738}"
+          }
+        ]
+      }
+    }
+  ]
+}

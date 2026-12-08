@@ -9,9 +9,15 @@
 //!
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
+//! | `ak.wwise.core.profiler.captureLog.getItems` | [`WwiseCoreProfilerCaptureLogClient::get_items`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient::get_items) | [`CoreProfilerCaptureLogGetItemsArgs`], [`CoreProfilerCaptureLogGetItemsOptions`], [`CoreProfilerCaptureLogGetItemsResponse`] |
 //! | `ak.wwise.core.profiler.captureLog.itemAdded` | [`WwiseCoreProfilerCaptureLogClient::subscribe_item_added`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient::subscribe_item_added) | [`CoreProfilerCaptureLogItemAddedPayload`], [`CoreProfilerCaptureLogItemAddedOptions`] |
 //! | `ak.wwise.core.profiler.captureLog.save` | [`WwiseCoreProfilerCaptureLogClient::save`](crate::api::blocking_clients::WwiseCoreProfilerCaptureLogClient::save) | [`CoreProfilerCaptureLogSaveArgs`] |
 
+mod get_items;
+pub use get_items::{
+    CoreProfilerCaptureLogGetItemsArgs, CoreProfilerCaptureLogGetItemsOptions,
+    CoreProfilerCaptureLogGetItemsResponse,
+};
 mod item_added;
 pub use item_added::{
     CoreProfilerCaptureLogItemAddedOptions, CoreProfilerCaptureLogItemAddedPayload,

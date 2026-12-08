@@ -1,0 +1,56 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "platforms": {
+        "description": "Specifies the platform or platforms supported by the new project. If not specified, only Windows is used.",
+        "$ref": "waapi_definitions.json#/definitions/platformsToCreateArg"
+      },
+      "languages": {
+        "description": "Array of languages to creates for this project. If not specified, the English(US) language is created. When multiple languages are specified, the first one becomes the default language.",
+        "$ref": "waapi_definitions.json#/definitions/languagesToCreateArg"
+      },
+      "path": {
+        "description": "The path to the project WPROJ file. The path must use the same name for the WPROJ and the parent directory folder. For example: c:\\\\Projects\\\\MYPROJECT\\\\MYPROJECT.wproj. For using WAAPI on Mac, please see \\ref waapi_path_on_mac .",
+        "type": "string",
+        "pattern": "\\.[Ww][Pp][Rr][Oo][Jj]$"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "path"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Creates, saves and opens new empty project, specified by path and platform. The project has no factory setting WorkUnit.  Please see \\ref ak_wwise_core_project_loaded for further explanations on how to be notified when the operation has completed.",
+  "examples": [
+    {
+      "args": {
+        "path": "C:\\projects\\myWwiseProject.wproj"
+      },
+      "description": "Creates the .wproj project specified by path.",
+      "title": "Creating a new project",
+      "result": {}
+    },
+    {
+      "args": {
+        "platforms": {
+          "basePlatform": "Android"
+        },
+        "path": "C:\\projects\\myWwiseProject.wproj"
+      },
+      "description": "Creates the .wproj project specified by path.",
+      "title": "Creating a new project for Android platform",
+      "result": {}
+    }
+  ]
+}

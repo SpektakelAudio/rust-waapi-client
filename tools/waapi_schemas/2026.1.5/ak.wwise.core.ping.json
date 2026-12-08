@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "isAvailable": {
+        "description": "Indicates if WAAPI is available. Note that WAAPI is not available when a modal dialog is shown.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "isAvailable"
+    ]
+  },
+  "description": "Verify if WAAPI is currently available.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Make sure that WAAPI can be used before making a call to it.",
+      "title": "Verify the status of WAAPI",
+      "result": {
+        "isAvailable": true
+      }
+    }
+  ]
+}

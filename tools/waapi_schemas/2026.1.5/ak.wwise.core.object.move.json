@@ -1,0 +1,91 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "The ID (GUID), name, or path of the object's new parent.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to be moved.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "onNameConflict": {
+        "description": "The action to take if \"parent\" already has a child with the same name. Default value is \"fail\".",
+        "type": "string",
+        "oneOf": [
+          {
+            "description": "The new object receives a unique name, which is the name of the existing object with numbers appended.",
+            "enum": [
+              "rename"
+            ]
+          },
+          {
+            "description": "The object at the destination is deleted (including its children), and a new object is created.",
+            "enum": [
+              "replace"
+            ]
+          },
+          {
+            "description": "No changes are made, and an error is returned. This is the default value.",
+            "enum": [
+              "fail"
+            ]
+          }
+        ]
+      },
+      "autoCheckOutToSourceControl": {
+        "description": "Determines if Wwise automatically performs a Checkout source control operation for affected work units and for the project. Defaults to true.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "parent"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "description": "The moved object.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturn"
+  },
+  "description": "Moves an object to the given parent. Returns the moved object.",
+  "examples": [
+    {
+      "args": {
+        "parent": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+      },
+      "description": "Moves object \"id\" and makes it a child of \"parent\". The object fails if \"parent\" already contains a child with the same name.",
+      "title": "Moving an object to a new parent",
+      "result": {
+        "id": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "shortId": 12345,
+        "name": "myObjectName",
+        "type": "Sound",
+        "path": "\\Containers\\Default Work Unit\\myObjectName"
+      }
+    },
+    {
+      "args": {
+        "parent": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "onNameConflict": "rename"
+      },
+      "description": "Moves object \"id\" and makes it a child of \"parent\".  The object is renamed if \"parent\" already contains a child with the same name.",
+      "title": "Moving an object to a parent containing a child of the same name",
+      "result": {
+        "id": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "shortId": 456678,
+        "name": "new_object_name",
+        "type": "Sound",
+        "path": "\\Containers\\Default Work Unit\\Sound1"
+      }
+    }
+  ]
+}

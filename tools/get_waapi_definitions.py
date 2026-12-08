@@ -57,14 +57,20 @@ def resolve_authoring_dir(authoring, version_full):
     When Wwise runs under CrossOver/Wine on macOS, getInfo returns a Windows
     path (e.g. 'c:\\Program Files\\Audiokinetic\\Wwise 2025.1.12.9287\\Authoring\\')
     that does not exist on disk. Fall back to the Audiokinetic app-support
-    symlink under ~/Library/Application Support/Audiokinetic.
+    symlink under either ~/Library/Application Support/Audiokinetic or the
+    system-wide /Library/Application Support/Audiokinetic.
     """
     if authoring and os.path.isdir(authoring):
         return authoring
 
     major = version_full.split(".")[0] if version_full else ""
-    audiokinetic = os.path.expanduser("~/Library/Application Support/Audiokinetic")
-    if os.path.isdir(audiokinetic):
+    roots = [
+        os.path.expanduser("~/Library/Application Support/Audiokinetic"),
+        "/Library/Application Support/Audiokinetic",
+    ]
+    for audiokinetic in roots:
+        if not os.path.isdir(audiokinetic):
+            continue
         for entry in sorted(os.listdir(audiokinetic), key=_version_sort_key, reverse=True):
             if not entry.startswith("Wwise"):
                 continue

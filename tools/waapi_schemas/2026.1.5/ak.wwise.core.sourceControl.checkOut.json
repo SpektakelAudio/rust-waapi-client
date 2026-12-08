@@ -1,0 +1,49 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "description": "Array of files to check out. File paths must be absolute.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "files"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "log": {
+        "description": "Array of log entries generated during the request.",
+        "$ref": "waapi_definitions.json#/definitions/arrayOfLogCentralItem"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "log"
+    ]
+  },
+  "description": "Check out files from source control. Equivalent to Check Out for Perforce.",
+  "examples": [
+    {
+      "args": {
+        "files": [
+          "C:\\Projects\\MyGame\\Containers\\Default Work Unit.wwu",
+          "C:\\Projects\\MyGame\\Events\\Default Work Unit.wwu"
+        ]
+      },
+      "description": "Marks files as checked out so they can be modified, the equivalent of Check Out in Perforce. Do this before writing to an object whose work unit is read-only, otherwise the change fails to save. Paths must be absolute; find the files backing an object with ak.wwise.core.sourceControl.getSourceFiles. Anything the provider reports comes back in log.",
+      "title": "Checking out work units before editing them",
+      "result": {
+        "log": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "onUpgrade": {
+        "description": "(DEPRECATED) The action to be executed when opening a project that needs to be upgraded. Note, this is deprecated. Please use onMigrationRequired instead.",
+        "type": "string",
+        "enum": [
+          "migrate",
+          "fail"
+        ]
+      },
+      "onMigrationRequired": {
+        "description": "The action to be executed when opening a project that needs to be migrated.",
+        "type": "string",
+        "enum": [
+          "migrate",
+          "fail"
+        ]
+      },
+      "path": {
+        "description": "The path to the project WPROJ file. For using WAAPI on Mac, please see \\ref waapi_path_on_mac.",
+        "type": "string",
+        "pattern": "\\.wproj$"
+      },
+      "bypassSave": {
+        "description": "Indicates if the user should not be prompted to save the current project. Defaults to true.",
+        "type": "boolean"
+      },
+      "autoCheckOutToSourceControl": {
+        "description": "Determines if Wwise automatically performs a Checkout source control operation for affected work units and for the project. Defaults to true.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "path"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Opens a project, specified by path. Please see \\ref ak_wwise_core_project_loaded for further explanations on how to be notified when the operation has completed.",
+  "examples": [
+    {
+      "args": {
+        "path": "C:\\projects\\myWwiseProject.wproj",
+        "bypassSave": false
+      },
+      "description": "Opens the .wproj project specified by path.",
+      "title": "Opening a project",
+      "result": {}
+    }
+  ]
+}

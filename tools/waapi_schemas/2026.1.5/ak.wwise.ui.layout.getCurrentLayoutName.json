@@ -1,0 +1,33 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The current layout name, an empty string means no layout.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the current layout name.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Returns the current layout's name as a string.",
+      "title": "Retrieving the current layout's name",
+      "result": {
+        "name": "Designer"
+      }
+    }
+  ]
+}

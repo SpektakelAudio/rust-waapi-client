@@ -1,0 +1,57 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the layout to inspect.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "viewInstances": {
+        "description": "Array of all view instances of a layout.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_ui_definitions.json#/definitions/viewInstance"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves a list of all view instances of a layout.",
+  "examples": [
+    {
+      "args": {
+        "name": "Designer"
+      },
+      "description": "Returns a list of all instantiated views in a given layout.",
+      "title": "Retrieving all instantiated views in a layout",
+      "result": {
+        "viewInstances": [
+          {
+            "viewName": "Project Explorer",
+            "viewID": "{E773AA9A-2F00-45F1-BD61-3C13C321BE6C}",
+            "viewIsDocked": true
+          },
+          {
+            "viewName": "Game Object 3D Viewer",
+            "viewID": "{E773AA9A-2F00-45F1-BD61-3C13C321BE6D}",
+            "viewIsDocked": true
+          }
+        ]
+      }
+    }
+  ]
+}

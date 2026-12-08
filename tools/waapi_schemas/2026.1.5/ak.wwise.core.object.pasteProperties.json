@@ -1,0 +1,153 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "description": "The ID (GUID), name, or path of the source object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "targets": {
+        "description": "Array of target objects to paste into.",
+        "type": "array",
+        "items": {
+          "description": "The ID (GUID), name, or path of the target object.",
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      },
+      "pasteMode": {
+        "description": "Paste mode for lists. Default value is \"replaceEntire\". With \"replaceEntire\" all elements in the lists of a target object are removed and all selected elements from the source's lists are copied. Conversely, with \"addReplace\" and \"addKeep\" elements in a target which are not in the source are not removed. Elements in the source's list which are not in a target's list are added to the target. For elements which are common to the source and a target \"addReplace\" will copy the one from the source, replacing the target's element, whereas \"addKeep\" will retain the element in the target.",
+        "type": "string",
+        "enum": [
+          "replaceEntire",
+          "addReplace",
+          "addKeep"
+        ]
+      },
+      "exclusion": {
+        "description": "Array of properties, references and lists to exclude from the paste operation. When not specified, no properties, references and lists are excluded.",
+        "type": "array",
+        "items": {
+          "description": "property, reference or list name.",
+          "type": "string"
+        }
+      },
+      "inclusion": {
+        "description": "Array of properties, references and lists to include in the paste operation. When not specified, all properties, references and lists are included, and the exclusion defines which ones to exclude.",
+        "type": "array",
+        "items": {
+          "description": "property, reference or list name.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "source",
+      "targets"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Pastes properties, references and lists from one object to any number of target objects. Only those properties, references and lists which differ between source and target are pasted. See \\ref wobjects_index for more information on the properties, references and lists available on each object type.",
+  "examples": [
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target object. All differences will be pasted.",
+      "title": "Pasting with defaults",
+      "result": {}
+    },
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound",
+          "\\Containers\\Default Work Unit\\Target Sound2"
+        ],
+        "inclusion": [
+          "Volume",
+          "RTPC"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target objects. Paste only the \"Volume\" property and \"RTPC\" list.",
+      "title": "Pasting with inclusion",
+      "result": {}
+    },
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound",
+          "\\Containers\\Default Work Unit\\Target Sound2"
+        ],
+        "pasteMode": "addReplace",
+        "exclusion": [
+          "Volume",
+          "RTPC"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target objects. Select a non-default paste mode for the lists and paste everything except for the \"Volume\" property and \"RTPC\" list.",
+      "title": "Pasting with exclusion",
+      "result": {}
+    },
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound",
+          "\\Containers\\Default Work Unit\\Target Sound2"
+        ],
+        "inclusion": [
+          "RTPC"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target objects. Only the selected \"RTPC\" list will be pasted, no property or reference differences will be pasted.",
+      "title": "Pasting a list",
+      "result": {}
+    },
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound",
+          "\\Containers\\Default Work Unit\\Target Sound2"
+        ],
+        "exclusion": [
+          "Metadata"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target objects. Only the \"RTPC\" list will be pasted along with all properties and references. The source object only has \"RTPC\" and \"Metadata\" lists.",
+      "title": "Pasting a list and all properties and references",
+      "result": {}
+    },
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "targets": [
+          "\\Containers\\Default Work Unit\\Target Sound",
+          "\\Containers\\Default Work Unit\\Target Sound2"
+        ],
+        "inclusion": [
+          "Volume",
+          "RTPC",
+          "Metadata"
+        ]
+      },
+      "description": "Paste the property, reference and list differences from the source object to the target objects. Only the \"Volume\" property will be pasted along with all lists for the source object. The source object only has \"RTPC\" and \"Metadata\" lists.",
+      "title": "Pasting a property and all lists",
+      "result": {}
+    }
+  ]
+}

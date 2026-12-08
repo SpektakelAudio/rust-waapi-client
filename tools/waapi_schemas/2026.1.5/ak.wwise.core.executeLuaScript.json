@@ -1,0 +1,116 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "luaScript": {
+        "description": "Defines the main Lua file path to load and execute. Use this when your Lua code is stored in a file. Use an absolute file path. When this is used, the directory containing the script is automatically added to the Lua module search path, allowing the script to use \\c require to load additional modules from that directory.",
+        "type": "string"
+      },
+      "luaString": {
+        "description": "Defines the main Lua code to execute as a string. Use this when you want to execute Lua code directly without creating a file, which is useful for simple scripts, dynamic code generation, or inline execution. The code can span multiple lines and can use \\c require to load modules from the configured Lua paths. This parameter is mutually optional with \\c luaScript - you can use either one or both. Note: Unlike \\c luaScript, using \\c luaString does not automatically modify the Lua module search path (\\c package.path). If you need to load modules relative to a specific directory, use \\c luaPaths to explicitly add search paths.",
+        "type": "string"
+      },
+      "luaPaths": {
+        "description": "Defines an array of paths to be used to search additional Lua modules using the \\c require system. Each path should contain a \\c ? placeholder that will be replaced with the module name. Example: \\c 'C:/path_to_folder/?.lua'. These paths are added to the Lua \\c package.path before the main script or string is executed.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      },
+      "requires": {
+        "description": "Defines additional modules to be loaded at runtime using the \\c require system. Each module will be loaded before the main script or string is executed. Note that the following folders are automatically added to the Lua module search path: \\c PROJECT/Add-ons/Lua, \\c APPDATA/Audiokinetic/Wwise/Add-ons/Lua, \\c INSTALLDIR/Authoring/Data/Add-ons/Lua. You can place custom modules in these directories and reference them here by name.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      },
+      "doFiles": {
+        "description": "Defines additional Lua files or directories to load before the main Lua script or string is executed. If a file path is provided, that specific file will be executed. If a directory path is provided, all \\c .lua files in that directory and its subdirectories will be loaded recursively. This is useful for loading helper functions, configuration, or setup code that the main script depends on.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      }
+    },
+    "additionalProperties": true,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Result returned by the Lua script. Use a return statement at the end of the script. In the case of a script that does not return any value, this field will be false.",
+        "type": [
+          "boolean",
+          "object",
+          "array",
+          "number",
+          "string"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Execute Lua code from a file path (using \\c luaScript) or directly as a string (using \\c luaString). Optionally, specify additional Lua search paths, additional modules, and additional Lua scripts to load prior to the main script. The script can return a value, which can be any of the Lua types, including tables. All WAAPI arguments will be passed to the Lua script in the \\c wa_args global variable, as a Lua table. Define your own key-values in the WAAPI arguments and access them from the Lua code. Use \\c wa_call to call a WAAPI function from the Lua script. See \\ref ak_wwise_waapi_getfunctions and \\ref ak_wwise_waapi_getschema to learn more about the functions available and their schema before using \\c wa_call. If both \\c luaScript and \\c luaString are provided, the script file will be executed first, followed by the string code. Note that the Lua environment is reset at each call to this function.",
+  "examples": [
+    {
+      "args": {
+        "luaString": "return 42"
+      },
+      "description": "Executes Lua code provided as a string and returns a simple value. This is useful for quick inline scripts without creating a file.",
+      "title": "Execute a simple Lua string",
+      "result": {
+        "return": 42
+      }
+    },
+    {
+      "args": {
+        "luaString": "return { sum = wa_args.a + wa_args.b, product = wa_args.a * wa_args.b }",
+        "a": 10,
+        "b": 20
+      },
+      "description": "Executes Lua code that accesses custom arguments passed via \\c wa_args. All additional arguments in the WAAPI call are accessible as fields in the \\c wa_args table within the Lua code.",
+      "title": "Execute Lua string with arguments",
+      "result": {
+        "return": {
+          "sum": 30,
+          "product": 200
+        }
+      }
+    },
+    {
+      "args": {
+        "message": "Hello from Lua string",
+        "luaString": "wa_call('ak.wwise.core.log.addItem', { message = wa_args.message, severity = 'Message' }, {})\nreturn 'success'"
+      },
+      "description": "Executes Lua code that calls WAAPI functions using \\c wa_call. This demonstrates how to interact with the Wwise API from within the Lua code, such as adding a log message.",
+      "title": "Execute Lua string with wa_call",
+      "result": {
+        "return": "success"
+      }
+    },
+    {
+      "args": {
+        "value": 15,
+        "luaString": "if wa_args.value > 10 then\n  return 'greater'\nelse\n  return 'less or equal'\nend"
+      },
+      "description": "Executes Lua code with control flow logic. The \\c luaString can contain multiple lines and use standard Lua control structures like if/else, loops, and functions.",
+      "title": "Execute Lua string with conditional logic",
+      "result": {
+        "return": "greater"
+      }
+    },
+    {
+      "args": {
+        "luaScript": "C:\\scripts\\my_script.lua",
+        "customArg": "value"
+      },
+      "description": "Executes a Lua script from a file path. This is the traditional way to execute Lua scripts and is preferred for longer, more complex scripts. Custom arguments can be passed and accessed via \\c wa_args within the script file.",
+      "title": "Execute Lua file from path",
+      "result": {
+        "return": {
+          "status": "Script executed successfully"
+        }
+      }
+    }
+  ]
+}

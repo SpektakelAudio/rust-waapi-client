@@ -1,0 +1,144 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for streamed media data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of Streams.",
+        "type": "array",
+        "items": {
+          "description": "Information about how each of the streams is managed by the Wwise sound engine.",
+          "type": "object",
+          "properties": {
+            "priority": {
+              "description": "The priority of the stream.",
+              "type": "integer"
+            },
+            "deviceName": {
+              "description": "The name of the device from which the stream eminates.",
+              "type": "string"
+            },
+            "streamName": {
+              "description": "The name given to the stream.",
+              "type": "string"
+            },
+            "fileSize": {
+              "description": "The size of the file being streamed.",
+              "type": "integer"
+            },
+            "filePosition": {
+              "description": "The position of the stream within the file, given as a percentage.",
+              "type": "number"
+            },
+            "bandwidthTotal": {
+              "description": "The rate at which the file was streamed in the last profiling frame. This value takes all transfers into account, including transfers that occurred from the Stream Manager's cache.",
+              "type": "integer"
+            },
+            "bandwidthLowLevel": {
+              "description": "The rate at which the file was streamed in the last profiling frame. Unlike the Total Bandwidth field, this field value considers transfers that occurred from within the low-level device.",
+              "type": "integer"
+            },
+            "referencedMemory": {
+              "description": "The amount of memory that is referenced by the stream. This excludes memory used for I/O transfers. It can be seen as a measure of how much data the stream may grant to the sound engine at any given time.",
+              "type": "integer"
+            },
+            "estimatedThroughput": {
+              "description": "The estimated throughput of the stream. The sound engine estimates the rate at which it consumes data from a stream according to its encoding format and number of channels.",
+              "type": "integer"
+            },
+            "active": {
+              "description": "Indicates True if the stream was active at least once during the last profiling frame.",
+              "type": "boolean"
+            },
+            "targetBufferSize": {
+              "description": "The streaming device's target buffer length.",
+              "type": "integer"
+            },
+            "bufferStatusBuffered": {
+              "description": "The portion of requested data that is buffered, given as a percentage of the target buffer size.",
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "deviceName",
+            "streamName",
+            "fileSize",
+            "filePosition",
+            "priority",
+            "bandwidthTotal",
+            "bandwidthLowLevel",
+            "referencedMemory",
+            "estimatedThroughput",
+            "active",
+            "targetBufferSize",
+            "bufferStatusBuffered"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the streaming media at a specific profiler capture time. This data can also be found in the Advanced Profiler, under the Streams tab. To ensure the Streams data is received, see \\ref ak_wwise_core_profiler_enableprofilerdata.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "description": "Queries the active Streamed Media in the current capture session at the latest capture time.",
+      "title": "Querying the Streamed Media at a point in time.",
+      "result": {
+        "return": [
+          {
+            "priority": 50,
+            "deviceName": "Win32 Deferred",
+            "streamName": "1517878592",
+            "fileSize": 2304044,
+            "filePosition": 34.843780517578125,
+            "bandwidthTotal": 235177,
+            "bandwidthLowLevel": 235177,
+            "referencedMemory": 65536,
+            "estimatedThroughput": 192000,
+            "active": true,
+            "targetBufferSize": 38400,
+            "bufferStatusBuffered": 92.05678
+          },
+          {
+            "priority": 50,
+            "deviceName": "Win32 Deferred",
+            "streamName": "1517868960",
+            "fileSize": 6336044,
+            "filePosition": 12.670619010925291,
+            "bandwidthTotal": 235177,
+            "bandwidthLowLevel": 235177,
+            "referencedMemory": 65536,
+            "estimatedThroughput": 192000,
+            "active": true,
+            "targetBufferSize": 38400,
+            "bufferStatusBuffered": 100.0
+          }
+        ]
+      }
+    }
+  ]
+}

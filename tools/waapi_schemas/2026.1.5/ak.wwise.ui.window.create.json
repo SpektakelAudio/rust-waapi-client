@@ -1,0 +1,54 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "description": "The name of the window.",
+        "type": "string"
+      },
+      "size": {
+        "description": "The size of the window.",
+        "type": "object",
+        "properties": {
+          "width": {
+            "description": "The width of the window.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "description": "The height of the window.",
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "width",
+          "height"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "title",
+      "size"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "windowID": {
+        "description": "The ID of the window.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Creates a window in which a frontend handle can be instantiated.",
+  "examples": []
+}

@@ -10,6 +10,9 @@ use crate::api::generated::primitives::*;
 /// Retrieve files from Media Pool. Use the return options to specify which properties of the files to return.
 #[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct CoreMediaPoolGetArgs {
+    /// The maximum number of results to return. If not specified, a maximum 50 files are returned.
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
     /// The list of databases to include. If not specified, all databases are included.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub databases: Option<Vec<ObjectRef>>,
@@ -19,15 +22,18 @@ pub struct CoreMediaPoolGetArgs {
     /// The text for the fuzzy search in the Media Pool. The search is case-insensitive. When not specified, all files matching the specified filter and specified databases are returned.
     #[serde(rename = "searchText", skip_serializing_if = "Option::is_none")]
     pub search_text: Option<String>,
-    /// The maximum number of results to return. If not specified, a maximum 1000 files are returned.
-    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
-    pub max_results: Option<i64>,
 }
 
 impl CoreMediaPoolGetArgs {
     /// Creates a new [`CoreMediaPoolGetArgs`] with all fields unset.
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// The maximum number of results to return. If not specified, a maximum 50 files are returned.
+    pub fn max_results(mut self, max_results: i64) -> Self {
+        self.max_results = Some(max_results);
+        self
     }
 
     /// The list of databases to include. If not specified, all databases are included.
@@ -45,12 +51,6 @@ impl CoreMediaPoolGetArgs {
     /// The text for the fuzzy search in the Media Pool. The search is case-insensitive. When not specified, all files matching the specified filter and specified databases are returned.
     pub fn search_text(mut self, search_text: impl Into<String>) -> Self {
         self.search_text = Some(search_text.into());
-        self
-    }
-
-    /// The maximum number of results to return. If not specified, a maximum 1000 files are returned.
-    pub fn max_results(mut self, max_results: i64) -> Self {
-        self.max_results = Some(max_results);
         self
     }
 }

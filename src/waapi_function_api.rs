@@ -65,7 +65,7 @@ pub mod ak {
         ///
         /// WAAPI URI: `ak.soundengine.setListeners`.
         pub const setListeners: &str = "ak.soundengine.setListeners";
-        /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. See `AK::SoundEngine::SetMultiplePositions`.
+        /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. When used with Rooms and Portals, keep all positions in the same Room. See `AK::SoundEngine::SetMultiplePositions`.
         ///
         /// WAAPI URI: `ak.soundengine.setMultiplePositions`.
         pub const setMultiplePositions: &str = "ak.soundengine.setMultiplePositions";
@@ -119,6 +119,14 @@ pub mod ak {
             ///
             /// WAAPI URI: `ak.wwise.core.executeLuaScript`.
             pub const executeLuaScript: &str = "ak.wwise.core.executeLuaScript";
+            /// Exits Wwise. Please note that the project will not be saved before exiting, see `ak.wwise.core.project.save`. A socket hangup is to be expected on the client since Wwise will be closing the network connections.
+            ///
+            /// WAAPI URI: `ak.wwise.core.exit`.
+            pub const exit: &str = "ak.wwise.core.exit";
+            /// Get a summary of tasks queued in the background task manager. The result includes the total number of tasks and running, pending, and idle task buckets. Each bucket includes its task count and a map of task names to the number of tasks with that name.
+            ///
+            /// WAAPI URI: `ak.wwise.core.getBackgroundTaskCount`.
+            pub const getBackgroundTaskCount: &str = "ak.wwise.core.getBackgroundTaskCount";
             /// Retrieve global Wwise information.
             ///
             /// WAAPI URI: `ak.wwise.core.getInfo`.
@@ -184,7 +192,7 @@ pub mod ak {
 
             /// The `ak.wwise.core.blendContainer` WAAPI namespace.
             pub mod blendContainer {
-                /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor.
+                /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
                 ///
                 /// WAAPI URI: `ak.wwise.core.blendContainer.addAssignment`.
                 pub const addAssignment: &str = "ak.wwise.core.blendContainer.addAssignment";
@@ -192,11 +200,11 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.blendContainer.addTrack`.
                 pub const addTrack: &str = "ak.wwise.core.blendContainer.addTrack";
-                /// Returns a list of a Blend Track assignments.
+                /// Returns the list of assignments of a Blend Track. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
                 ///
                 /// WAAPI URI: `ak.wwise.core.blendContainer.getAssignments`.
                 pub const getAssignments: &str = "ak.wwise.core.blendContainer.getAssignments";
-                /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor.
+                /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
                 ///
                 /// WAAPI URI: `ak.wwise.core.blendContainer.removeAssignment`.
                 pub const removeAssignment: &str = "ak.wwise.core.blendContainer.removeAssignment";
@@ -264,12 +272,12 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.getAttenuationCurve`.
                 pub const getAttenuationCurve: &str = "ak.wwise.core.object.getAttenuationCurve";
-                /// Retrieves the list of property and reference names for an object.
+                /// Retrieves the list of property and reference names for an object or object type. Identify the owner with exactly one of 'object' (an existing object), 'objectType' (a type name), or 'classId'.
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.getPropertyAndReferenceNames`.
                 pub const getPropertyAndReferenceNames: &str =
                     "ak.wwise.core.object.getPropertyAndReferenceNames";
-                /// Retrieves information about an object property. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
+                /// Retrieves information about an object property: its allowed values, the properties it depends on, its default, and its documentation. Identify the property's owner with 'object' (an existing object), 'objectType' (an object type name), or 'classId'. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.getPropertyInfo`.
                 pub const getPropertyInfo: &str = "ak.wwise.core.object.getPropertyInfo";
@@ -293,6 +301,10 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.pasteProperties`.
                 pub const pasteProperties: &str = "ak.wwise.core.object.pasteProperties";
+                /// Searches for properties and references of a specific Wwise object type using keywords in english. Searches within the property name, display name, short name, and documentation. Returns a focused list of properties with requested fields.
+                ///
+                /// WAAPI URI: `ak.wwise.core.object.searchProperties`.
+                pub const searchProperties: &str = "ak.wwise.core.object.searchProperties";
                 /// Allows for batch processing of the following operations: Object creation in a child hierarchy, Object creation in a list, Setting name, notes, properties and references. See the WAAPI Import documentation for more information about creating objects. Also see `ak.wwise.core.audio.import` to import audio files to Wwise.
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.set`.
@@ -305,7 +317,7 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.setLinked`.
                 pub const setLinked: &str = "ak.wwise.core.object.setLinked";
-                /// Renames an object.
+                /// Renames an object. Work Units are an exception: because they are backed by.wwu files, renaming them requires moving the corresponding file with ak.wwise.core.sourceControl.move. This preserves the source control history.
                 ///
                 /// WAAPI URI: `ak.wwise.core.object.setName`.
                 pub const setName: &str = "ak.wwise.core.object.setName";
@@ -341,6 +353,10 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.enableProfilerData`.
                 pub const enableProfilerData: &str = "ak.wwise.core.profiler.enableProfilerData";
+                /// Exports the audio captured by the profiler to a 16-bit PCM WAV file, according to the given file path. Requires the "audio" profiler data type to have been enabled during the capture, either from the Profiler Settings or with ak.wwise.core.profiler.enableProfilerData. The captured packets are concatenated as they were received: idle periods are not padded with silence, so the file can be shorter than the capture duration. The file uses the widest channel configuration found in the capture; packets with fewer channels have their extra channels filled with silence.
+                ///
+                /// WAAPI URI: `ak.wwise.core.profiler.exportAudioAsWav`.
+                pub const exportAudioAsWav: &str = "ak.wwise.core.profiler.exportAudioAsWav";
                 /// Retrieves the Audio Objects at a specific profiler capture time.
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.getAudioObjects`.
@@ -403,7 +419,7 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.saveCapture`.
                 pub const saveCapture: &str = "ak.wwise.core.profiler.saveCapture";
-                /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
+                /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To move the cursor to the first, last, next, or previous captured frame, use `ak.wwise.core.profiler.moveCursor`. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.setCursorTime`.
                 pub const setCursorTime: &str = "ak.wwise.core.profiler.setCursorTime";
@@ -411,10 +427,18 @@ pub mod ak {
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.startCapture`.
                 pub const startCapture: &str = "ak.wwise.core.profiler.startCapture";
+                /// Starts replay of a profiling session file. This allows replaying captured profiling data for analysis and debugging.
+                ///
+                /// WAAPI URI: `ak.wwise.core.profiler.startReplay`.
+                pub const startReplay: &str = "ak.wwise.core.profiler.startReplay";
                 /// Stops the profiler capture and returns the time at the end of the capture, in milliseconds.
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.stopCapture`.
                 pub const stopCapture: &str = "ak.wwise.core.profiler.stopCapture";
+                /// Stops the current replay session.
+                ///
+                /// WAAPI URI: `ak.wwise.core.profiler.stopReplay`.
+                pub const stopReplay: &str = "ak.wwise.core.profiler.stopReplay";
                 /// Unregisters a bus or device that was registered with `ak.wwise.core.profiler.registerMeter`.
                 ///
                 /// WAAPI URI: `ak.wwise.core.profiler.unregisterMeter`.
@@ -422,6 +446,10 @@ pub mod ak {
 
                 /// The `ak.wwise.core.profiler.captureLog` WAAPI namespace.
                 pub mod captureLog {
+                    /// Retrieves the capture log items at a specific profiler capture time. The returned `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
+                    ///
+                    /// WAAPI URI: `ak.wwise.core.profiler.captureLog.getItems`.
+                    pub const getItems: &str = "ak.wwise.core.profiler.captureLog.getItems";
                     /// Saves the content of the capture log to a text file according to the given file path.
                     ///
                     /// WAAPI URI: `ak.wwise.core.profiler.captureLog.save`.
@@ -650,6 +678,13 @@ pub mod ak {
             /// WAAPI URI: `ak.wwise.debug.validateCall`.
             pub const validateCall: &str = "ak.wwise.debug.validateCall";
         }
+        /// The `ak.wwise.mcp` WAAPI namespace.
+        pub mod mcp {
+            /// Returns usage examples (title, description and arguments) of a WAAPI function, optionally filtered by keywords.
+            ///
+            /// WAAPI URI: `ak.wwise.mcp.getToolExamples`.
+            pub const getToolExamples: &str = "ak.wwise.mcp.getToolExamples";
+        }
         /// The `ak.wwise.ui` WAAPI namespace.
         pub mod ui {
             /// Bring Wwise main window to foreground. See SetForegroundWindow and AllowSetForegroundWindow on MSDN for more information on the restrictions. See ak.wwise.core.getInfo to obtain the Wwise process ID for AllowSetForegroundWindow.
@@ -660,6 +695,14 @@ pub mod ak {
             ///
             /// WAAPI URI: `ak.wwise.ui.captureScreen`.
             pub const captureScreen: &str = "ak.wwise.ui.captureScreen";
+            /// Retrieves the list of themes available in Wwise.
+            ///
+            /// WAAPI URI: `ak.wwise.ui.getAvailableThemes`.
+            pub const getAvailableThemes: &str = "ak.wwise.ui.getAvailableThemes";
+            /// Retrieves the object color palette as an array of hex RGB color strings for the current theme. This can be used to determine the actual colors that will be applied to objects based on their palette index (0-27) and the current theme. The palette includes both normal and saturated variants of each color. Use the Color property on Wwise objects to obtain the palette index. Use the ColorRGB accessor on Wwise objects to get the actual color applied to an object based on its palette index and the current theme. This function is not available when using the Wwise Console.
+            ///
+            /// WAAPI URI: `ak.wwise.ui.getObjectColorPalette`.
+            pub const getObjectColorPalette: &str = "ak.wwise.ui.getObjectColorPalette";
             /// Retrieves the list of files currently selected by the user in the active view. Note that this function is not available in WwiseConsole.
             ///
             /// WAAPI URI: `ak.wwise.ui.getSelectedFiles`.
@@ -668,6 +711,10 @@ pub mod ak {
             ///
             /// WAAPI URI: `ak.wwise.ui.getSelectedObjects`.
             pub const getSelectedObjects: &str = "ak.wwise.ui.getSelectedObjects";
+            /// Loads the specified theme, changing the active theme in Wwise.
+            ///
+            /// WAAPI URI: `ak.wwise.ui.loadTheme`.
+            pub const loadTheme: &str = "ak.wwise.ui.loadTheme";
 
             /// The `ak.wwise.ui.cli` WAAPI namespace.
             pub mod cli {
@@ -915,7 +962,7 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.soundengine.setListeners`.
     ak_soundengine_setListeners,
-    /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. See `AK::SoundEngine::SetMultiplePositions`.
+    /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. When used with Rooms and Portals, keep all positions in the same Room. See `AK::SoundEngine::SetMultiplePositions`.
     ///
     /// WAAPI URI: `ak.soundengine.setMultiplePositions`.
     ak_soundengine_setMultiplePositions,
@@ -999,7 +1046,7 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.audioSourcePeaks.getMinMaxPeaksInTrimmedRegion`.
     ak_wwise_core_audioSourcePeaks_getMinMaxPeaksInTrimmedRegion,
-    /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor.
+    /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI URI: `ak.wwise.core.blendContainer.addAssignment`.
     ak_wwise_core_blendContainer_addAssignment,
@@ -1007,11 +1054,11 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.blendContainer.addTrack`.
     ak_wwise_core_blendContainer_addTrack,
-    /// Returns a list of a Blend Track assignments.
+    /// Returns the list of assignments of a Blend Track. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI URI: `ak.wwise.core.blendContainer.getAssignments`.
     ak_wwise_core_blendContainer_getAssignments,
-    /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor.
+    /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI URI: `ak.wwise.core.blendContainer.removeAssignment`.
     ak_wwise_core_blendContainer_removeAssignment,
@@ -1019,10 +1066,18 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.executeLuaScript`.
     ak_wwise_core_executeLuaScript,
+    /// Exits Wwise. Please note that the project will not be saved before exiting, see `ak.wwise.core.project.save`. A socket hangup is to be expected on the client since Wwise will be closing the network connections.
+    ///
+    /// WAAPI URI: `ak.wwise.core.exit`.
+    ak_wwise_core_exit,
     /// Sets the Min and Max properties on a Game Parameter. Modifies the RTPC curves and blend tracks that use this Game Parameter for their X axis.
     ///
     /// WAAPI URI: `ak.wwise.core.gameParameter.setRange`.
     ak_wwise_core_gameParameter_setRange,
+    /// Get a summary of tasks queued in the background task manager. The result includes the total number of tasks and running, pending, and idle task buckets. Each bucket includes its task count and a map of task names to the number of tasks with that name.
+    ///
+    /// WAAPI URI: `ak.wwise.core.getBackgroundTaskCount`.
+    ak_wwise_core_getBackgroundTaskCount,
     /// Retrieve global Wwise information.
     ///
     /// WAAPI URI: `ak.wwise.core.getInfo`.
@@ -1075,11 +1130,11 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.object.getAttenuationCurve`.
     ak_wwise_core_object_getAttenuationCurve,
-    /// Retrieves the list of property and reference names for an object.
+    /// Retrieves the list of property and reference names for an object or object type. Identify the owner with exactly one of 'object' (an existing object), 'objectType' (a type name), or 'classId'.
     ///
     /// WAAPI URI: `ak.wwise.core.object.getPropertyAndReferenceNames`.
     ak_wwise_core_object_getPropertyAndReferenceNames,
-    /// Retrieves information about an object property. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
+    /// Retrieves information about an object property: its allowed values, the properties it depends on, its default, and its documentation. Identify the property's owner with 'object' (an existing object), 'objectType' (an object type name), or 'classId'. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
     ///
     /// WAAPI URI: `ak.wwise.core.object.getPropertyInfo`.
     ak_wwise_core_object_getPropertyInfo,
@@ -1103,6 +1158,10 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.object.pasteProperties`.
     ak_wwise_core_object_pasteProperties,
+    /// Searches for properties and references of a specific Wwise object type using keywords in english. Searches within the property name, display name, short name, and documentation. Returns a focused list of properties with requested fields.
+    ///
+    /// WAAPI URI: `ak.wwise.core.object.searchProperties`.
+    ak_wwise_core_object_searchProperties,
     /// Allows for batch processing of the following operations: Object creation in a child hierarchy, Object creation in a list, Setting name, notes, properties and references. See the WAAPI Import documentation for more information about creating objects. Also see `ak.wwise.core.audio.import` to import audio files to Wwise.
     ///
     /// WAAPI URI: `ak.wwise.core.object.set`.
@@ -1115,7 +1174,7 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.object.setLinked`.
     ak_wwise_core_object_setLinked,
-    /// Renames an object.
+    /// Renames an object. Work Units are an exception: because they are backed by.wwu files, renaming them requires moving the corresponding file with ak.wwise.core.sourceControl.move. This preserves the source control history.
     ///
     /// WAAPI URI: `ak.wwise.core.object.setName`.
     ak_wwise_core_object_setName,
@@ -1147,6 +1206,10 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.ping`.
     ak_wwise_core_ping,
+    /// Retrieves the capture log items at a specific profiler capture time. The returned `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
+    ///
+    /// WAAPI URI: `ak.wwise.core.profiler.captureLog.getItems`.
+    ak_wwise_core_profiler_captureLog_getItems,
     /// Saves the content of the capture log to a text file according to the given file path.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.captureLog.save`.
@@ -1155,6 +1218,10 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.enableProfilerData`.
     ak_wwise_core_profiler_enableProfilerData,
+    /// Exports the audio captured by the profiler to a 16-bit PCM WAV file, according to the given file path. Requires the "audio" profiler data type to have been enabled during the capture, either from the Profiler Settings or with ak.wwise.core.profiler.enableProfilerData. The captured packets are concatenated as they were received: idle periods are not padded with silence, so the file can be shorter than the capture duration. The file uses the widest channel configuration found in the capture; packets with fewer channels have their extra channels filled with silence.
+    ///
+    /// WAAPI URI: `ak.wwise.core.profiler.exportAudioAsWav`.
+    ak_wwise_core_profiler_exportAudioAsWav,
     /// Retrieves the Audio Objects at a specific profiler capture time.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.getAudioObjects`.
@@ -1215,7 +1282,7 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.saveCapture`.
     ak_wwise_core_profiler_saveCapture,
-    /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
+    /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To move the cursor to the first, last, next, or previous captured frame, use `ak.wwise.core.profiler.moveCursor`. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.setCursorTime`.
     ak_wwise_core_profiler_setCursorTime,
@@ -1223,10 +1290,18 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.startCapture`.
     ak_wwise_core_profiler_startCapture,
+    /// Starts replay of a profiling session file. This allows replaying captured profiling data for analysis and debugging.
+    ///
+    /// WAAPI URI: `ak.wwise.core.profiler.startReplay`.
+    ak_wwise_core_profiler_startReplay,
     /// Stops the profiler capture and returns the time at the end of the capture, in milliseconds.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.stopCapture`.
     ak_wwise_core_profiler_stopCapture,
+    /// Stops the current replay session.
+    ///
+    /// WAAPI URI: `ak.wwise.core.profiler.stopReplay`.
+    ak_wwise_core_profiler_stopReplay,
     /// Unregisters a bus or device that was registered with `ak.wwise.core.profiler.registerMeter`.
     ///
     /// WAAPI URI: `ak.wwise.core.profiler.unregisterMeter`.
@@ -1411,6 +1486,10 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.debug.validateCall`.
     ak_wwise_debug_validateCall,
+    /// Returns usage examples (title, description and arguments) of a WAAPI function, optionally filtered by keywords.
+    ///
+    /// WAAPI URI: `ak.wwise.mcp.getToolExamples`.
+    ak_wwise_mcp_getToolExamples,
     /// Bring Wwise main window to foreground. See SetForegroundWindow and AllowSetForegroundWindow on MSDN for more information on the restrictions. See ak.wwise.core.getInfo to obtain the Wwise process ID for AllowSetForegroundWindow.
     ///
     /// WAAPI URI: `ak.wwise.ui.bringToForeground`.
@@ -1443,6 +1522,14 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.ui.commands.unregister`.
     ak_wwise_ui_commands_unregister,
+    /// Retrieves the list of themes available in Wwise.
+    ///
+    /// WAAPI URI: `ak.wwise.ui.getAvailableThemes`.
+    ak_wwise_ui_getAvailableThemes,
+    /// Retrieves the object color palette as an array of hex RGB color strings for the current theme. This can be used to determine the actual colors that will be applied to objects based on their palette index (0-27) and the current theme. The palette includes both normal and saturated variants of each color. Use the Color property on Wwise objects to obtain the palette index. Use the ColorRGB accessor on Wwise objects to get the actual color applied to an object based on its palette index and the current theme. This function is not available when using the Wwise Console.
+    ///
+    /// WAAPI URI: `ak.wwise.ui.getObjectColorPalette`.
+    ak_wwise_ui_getObjectColorPalette,
     /// Retrieves the list of files currently selected by the user in the active view. Note that this function is not available in WwiseConsole.
     ///
     /// WAAPI URI: `ak.wwise.ui.getSelectedFiles`.
@@ -1515,6 +1602,10 @@ pub enum WaapiFunction {
     ///
     /// WAAPI URI: `ak.wwise.ui.layout.undockView`.
     ak_wwise_ui_layout_undockView,
+    /// Loads the specified theme, changing the active theme in Wwise.
+    ///
+    /// WAAPI URI: `ak.wwise.ui.loadTheme`.
+    ak_wwise_ui_loadTheme,
     /// Creates a frontend handle and instantiates its widgets.
     ///
     /// WAAPI URI: `ak.wwise.ui.model.createHandle`.
@@ -1646,7 +1737,9 @@ impl WaapiFunction {
                 ak::wwise::core::blendContainer::removeAssignment
             }
             Self::ak_wwise_core_executeLuaScript => ak::wwise::core::executeLuaScript,
+            Self::ak_wwise_core_exit => ak::wwise::core::exit,
             Self::ak_wwise_core_gameParameter_setRange => ak::wwise::core::gameParameter::setRange,
+            Self::ak_wwise_core_getBackgroundTaskCount => ak::wwise::core::getBackgroundTaskCount,
             Self::ak_wwise_core_getInfo => ak::wwise::core::getInfo,
             Self::ak_wwise_core_getProjectInfo => ak::wwise::core::getProjectInfo,
             Self::ak_wwise_core_log_addItem => ak::wwise::core::log::addItem,
@@ -1673,6 +1766,9 @@ impl WaapiFunction {
             }
             Self::ak_wwise_core_object_move => ak::wwise::core::object::move_,
             Self::ak_wwise_core_object_pasteProperties => ak::wwise::core::object::pasteProperties,
+            Self::ak_wwise_core_object_searchProperties => {
+                ak::wwise::core::object::searchProperties
+            }
             Self::ak_wwise_core_object_set => ak::wwise::core::object::set,
             Self::ak_wwise_core_object_setAttenuationCurve => {
                 ak::wwise::core::object::setAttenuationCurve
@@ -1688,11 +1784,17 @@ impl WaapiFunction {
                 ak::wwise::core::object::setStateProperties
             }
             Self::ak_wwise_core_ping => ak::wwise::core::ping,
+            Self::ak_wwise_core_profiler_captureLog_getItems => {
+                ak::wwise::core::profiler::captureLog::getItems
+            }
             Self::ak_wwise_core_profiler_captureLog_save => {
                 ak::wwise::core::profiler::captureLog::save
             }
             Self::ak_wwise_core_profiler_enableProfilerData => {
                 ak::wwise::core::profiler::enableProfilerData
+            }
+            Self::ak_wwise_core_profiler_exportAudioAsWav => {
+                ak::wwise::core::profiler::exportAudioAsWav
             }
             Self::ak_wwise_core_profiler_getAudioObjects => {
                 ak::wwise::core::profiler::getAudioObjects
@@ -1723,7 +1825,9 @@ impl WaapiFunction {
             Self::ak_wwise_core_profiler_saveCapture => ak::wwise::core::profiler::saveCapture,
             Self::ak_wwise_core_profiler_setCursorTime => ak::wwise::core::profiler::setCursorTime,
             Self::ak_wwise_core_profiler_startCapture => ak::wwise::core::profiler::startCapture,
+            Self::ak_wwise_core_profiler_startReplay => ak::wwise::core::profiler::startReplay,
             Self::ak_wwise_core_profiler_stopCapture => ak::wwise::core::profiler::stopCapture,
+            Self::ak_wwise_core_profiler_stopReplay => ak::wwise::core::profiler::stopReplay,
             Self::ak_wwise_core_profiler_unregisterMeter => {
                 ak::wwise::core::profiler::unregisterMeter
             }
@@ -1798,6 +1902,7 @@ impl WaapiFunction {
             Self::ak_wwise_debug_testAssert => ak::wwise::debug::testAssert,
             Self::ak_wwise_debug_testCrash => ak::wwise::debug::testCrash,
             Self::ak_wwise_debug_validateCall => ak::wwise::debug::validateCall,
+            Self::ak_wwise_mcp_getToolExamples => ak::wwise::mcp::getToolExamples,
             Self::ak_wwise_ui_bringToForeground => ak::wwise::ui::bringToForeground,
             Self::ak_wwise_ui_captureScreen => ak::wwise::ui::captureScreen,
             Self::ak_wwise_ui_cli_executeLuaScript => ak::wwise::ui::cli::executeLuaScript,
@@ -1806,6 +1911,8 @@ impl WaapiFunction {
             Self::ak_wwise_ui_commands_getCommands => ak::wwise::ui::commands::getCommands,
             Self::ak_wwise_ui_commands_register => ak::wwise::ui::commands::register,
             Self::ak_wwise_ui_commands_unregister => ak::wwise::ui::commands::unregister,
+            Self::ak_wwise_ui_getAvailableThemes => ak::wwise::ui::getAvailableThemes,
+            Self::ak_wwise_ui_getObjectColorPalette => ak::wwise::ui::getObjectColorPalette,
             Self::ak_wwise_ui_getSelectedFiles => ak::wwise::ui::getSelectedFiles,
             Self::ak_wwise_ui_getSelectedObjects => ak::wwise::ui::getSelectedObjects,
             Self::ak_wwise_ui_layout_closeView => ak::wwise::ui::layout::closeView,
@@ -1828,6 +1935,7 @@ impl WaapiFunction {
             Self::ak_wwise_ui_layout_setLayout => ak::wwise::ui::layout::setLayout,
             Self::ak_wwise_ui_layout_switchLayout => ak::wwise::ui::layout::switchLayout,
             Self::ak_wwise_ui_layout_undockView => ak::wwise::ui::layout::undockView,
+            Self::ak_wwise_ui_loadTheme => ak::wwise::ui::loadTheme,
             Self::ak_wwise_ui_model_createHandle => ak::wwise::ui::model::createHandle,
             Self::ak_wwise_ui_model_destroyHandle => ak::wwise::ui::model::destroyHandle,
             Self::ak_wwise_ui_model_getState => ak::wwise::ui::model::getState,

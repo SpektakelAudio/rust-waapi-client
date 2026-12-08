@@ -62,10 +62,14 @@ pub enum ObjectType {
     WorkUnit,
     /// `SoundcasterSession` (class ID `1703952`).
     SoundcasterSession,
-    /// `MusicSegment` (class ID `1769488`).
+    /// `MusicSegment` (class ID `1769488`). Wwise 2024 name; renamed to `Segment` in Wwise 2025.
     MusicSegment,
-    /// `MusicTrack` (class ID `1835024`).
+    /// `Segment` (class ID `1769488`).
+    Segment,
+    /// `MusicTrack` (class ID `1835024`). Wwise 2024 name; renamed to `Track` in Wwise 2025.
     MusicTrack,
+    /// `Track` (class ID `1835024`).
+    Track,
     /// `BlendContainer` (class ID `1900560`).
     BlendContainer,
     /// `BlendTrack` (class ID `1966096`).
@@ -80,11 +84,17 @@ pub enum ObjectType {
     MusicSwitchContainer,
     /// `MusicPlaylistItem` (class ID `2359312`).
     MusicPlaylistItem,
-    /// `MusicTransition` (class ID `2424848`).
+    /// `MusicTransition` (class ID `2424848`). Wwise 2024 name; renamed to `Transition` in Wwise 2025.
     MusicTransition,
-    /// `MusicStinger` (class ID `2490384`).
+    /// `Transition` (class ID `2424848`).
+    Transition,
+    /// `MusicStinger` (class ID `2490384`). Wwise 2024 name; renamed to `Stinger` in Wwise 2025.
     MusicStinger,
-    /// `MusicFade` (class ID `2555920`).
+    /// `Stinger` (class ID `2490384`).
+    Stinger,
+    /// `Fade` (class ID `2555920`).
+    Fade,
+    /// `MusicFade` (class ID `2555920`). Wwise 2024 name; renamed to `Fade` in Wwise 2025.
     MusicFade,
     /// `Trigger` (class ID `2621456`).
     Trigger,
@@ -106,15 +116,23 @@ pub enum ObjectType {
     ExternalSourceFile,
     /// `ExternalSource` (class ID `3735568`).
     ExternalSource,
-    /// `MusicTrackSequence` (class ID `3801104`).
+    /// `MusicTrackSequence` (class ID `3801104`). Wwise 2024 name; renamed to `TrackSequence` in Wwise 2025.
     MusicTrackSequence,
-    /// `MusicCue` (class ID `3866640`).
+    /// `TrackSequence` (class ID `3801104`).
+    TrackSequence,
+    /// `Cue` (class ID `3866640`).
+    Cue,
+    /// `MusicCue` (class ID `3866640`). Wwise 2024 name; renamed to `Cue` in Wwise 2025.
     MusicCue,
-    /// `MusicClip` (class ID `3932176`).
+    /// `AudioClip` (class ID `3932176`).
+    AudioClip,
+    /// `MusicClip` (class ID `3932176`). Wwise 2024 name; renamed to `AudioClip` in Wwise 2025.
     MusicClip,
     /// `AuxBus` (class ID `3997712`).
     AuxBus,
-    /// `MusicClipMidi` (class ID `4063248`).
+    /// `MidiClip` (class ID `4063248`).
+    MidiClip,
+    /// `MusicClipMidi` (class ID `4063248`). Wwise 2024 name; renamed to `MidiClip` in Wwise 2025.
     MusicClipMidi,
     /// `MidiParameter` (class ID `4128784`).
     MidiParameter,
@@ -138,7 +156,9 @@ pub enum ObjectType {
     Language,
     /// `ActionException` (class ID `4980752`).
     ActionException,
-    /// `MusicEventCue` (class ID `5046288`).
+    /// `EventCue` (class ID `5046288`).
+    EventCue,
+    /// `MusicEventCue` (class ID `5046288`). Wwise 2024 name; renamed to `EventCue` in Wwise 2025.
     MusicEventCue,
     /// `ModulatorTime` (class ID `5111824`).
     ModulatorTime,
@@ -198,7 +218,9 @@ impl ObjectType {
             Self::WorkUnit => "WorkUnit",
             Self::SoundcasterSession => "SoundcasterSession",
             Self::MusicSegment => "MusicSegment",
+            Self::Segment => "Segment",
             Self::MusicTrack => "MusicTrack",
+            Self::Track => "Track",
             Self::BlendContainer => "BlendContainer",
             Self::BlendTrack => "BlendTrack",
             Self::Query => "Query",
@@ -207,7 +229,10 @@ impl ObjectType {
             Self::MusicSwitchContainer => "MusicSwitchContainer",
             Self::MusicPlaylistItem => "MusicPlaylistItem",
             Self::MusicTransition => "MusicTransition",
+            Self::Transition => "Transition",
             Self::MusicStinger => "MusicStinger",
+            Self::Stinger => "Stinger",
+            Self::Fade => "Fade",
             Self::MusicFade => "MusicFade",
             Self::Trigger => "Trigger",
             Self::Attenuation => "Attenuation",
@@ -220,9 +245,13 @@ impl ObjectType {
             Self::ExternalSourceFile => "ExternalSourceFile",
             Self::ExternalSource => "ExternalSource",
             Self::MusicTrackSequence => "MusicTrackSequence",
+            Self::TrackSequence => "TrackSequence",
+            Self::Cue => "Cue",
             Self::MusicCue => "MusicCue",
+            Self::AudioClip => "AudioClip",
             Self::MusicClip => "MusicClip",
             Self::AuxBus => "AuxBus",
+            Self::MidiClip => "MidiClip",
             Self::MusicClipMidi => "MusicClipMidi",
             Self::MidiParameter => "MidiParameter",
             Self::ModulatorLfo => "ModulatorLfo",
@@ -235,6 +264,7 @@ impl ObjectType {
             Self::AcousticTexture => "AcousticTexture",
             Self::Language => "Language",
             Self::ActionException => "ActionException",
+            Self::EventCue => "EventCue",
             Self::MusicEventCue => "MusicEventCue",
             Self::ModulatorTime => "ModulatorTime",
             Self::CustomState => "CustomState",
@@ -282,7 +312,9 @@ impl ObjectType {
             Self::WorkUnit => 1638416,
             Self::SoundcasterSession => 1703952,
             Self::MusicSegment => 1769488,
+            Self::Segment => 1769488,
             Self::MusicTrack => 1835024,
+            Self::Track => 1835024,
             Self::BlendContainer => 1900560,
             Self::BlendTrack => 1966096,
             Self::Query => 2097168,
@@ -291,7 +323,10 @@ impl ObjectType {
             Self::MusicSwitchContainer => 2293776,
             Self::MusicPlaylistItem => 2359312,
             Self::MusicTransition => 2424848,
+            Self::Transition => 2424848,
             Self::MusicStinger => 2490384,
+            Self::Stinger => 2490384,
+            Self::Fade => 2555920,
             Self::MusicFade => 2555920,
             Self::Trigger => 2621456,
             Self::Attenuation => 2686992,
@@ -304,9 +339,13 @@ impl ObjectType {
             Self::ExternalSourceFile => 3670032,
             Self::ExternalSource => 3735568,
             Self::MusicTrackSequence => 3801104,
+            Self::TrackSequence => 3801104,
+            Self::Cue => 3866640,
             Self::MusicCue => 3866640,
+            Self::AudioClip => 3932176,
             Self::MusicClip => 3932176,
             Self::AuxBus => 3997712,
+            Self::MidiClip => 4063248,
             Self::MusicClipMidi => 4063248,
             Self::MidiParameter => 4128784,
             Self::ModulatorLfo => 4194320,
@@ -319,6 +358,7 @@ impl ObjectType {
             Self::AcousticTexture => 4718608,
             Self::Language => 4915216,
             Self::ActionException => 4980752,
+            Self::EventCue => 5046288,
             Self::MusicEventCue => 5046288,
             Self::ModulatorTime => 5111824,
             Self::CustomState => 5177360,
@@ -366,8 +406,8 @@ impl ObjectType {
             1572880 => Some(Self::ObjectSettingAssoc),
             1638416 => Some(Self::WorkUnit),
             1703952 => Some(Self::SoundcasterSession),
-            1769488 => Some(Self::MusicSegment),
-            1835024 => Some(Self::MusicTrack),
+            1769488 => Some(Self::Segment),
+            1835024 => Some(Self::Track),
             1900560 => Some(Self::BlendContainer),
             1966096 => Some(Self::BlendTrack),
             2097168 => Some(Self::Query),
@@ -375,9 +415,9 @@ impl ObjectType {
             2228240 => Some(Self::MusicPlaylistContainer),
             2293776 => Some(Self::MusicSwitchContainer),
             2359312 => Some(Self::MusicPlaylistItem),
-            2424848 => Some(Self::MusicTransition),
-            2490384 => Some(Self::MusicStinger),
-            2555920 => Some(Self::MusicFade),
+            2424848 => Some(Self::Transition),
+            2490384 => Some(Self::Stinger),
+            2555920 => Some(Self::Fade),
             2621456 => Some(Self::Trigger),
             2686992 => Some(Self::Attenuation),
             2752528 => Some(Self::Panner),
@@ -388,11 +428,11 @@ impl ObjectType {
             3604496 => Some(Self::Conversion),
             3670032 => Some(Self::ExternalSourceFile),
             3735568 => Some(Self::ExternalSource),
-            3801104 => Some(Self::MusicTrackSequence),
-            3866640 => Some(Self::MusicCue),
-            3932176 => Some(Self::MusicClip),
+            3801104 => Some(Self::TrackSequence),
+            3866640 => Some(Self::Cue),
+            3932176 => Some(Self::AudioClip),
             3997712 => Some(Self::AuxBus),
-            4063248 => Some(Self::MusicClipMidi),
+            4063248 => Some(Self::MidiClip),
             4128784 => Some(Self::MidiParameter),
             4194320 => Some(Self::ModulatorLfo),
             4259856 => Some(Self::ModulatorEnvelope),
@@ -404,7 +444,7 @@ impl ObjectType {
             4718608 => Some(Self::AcousticTexture),
             4915216 => Some(Self::Language),
             4980752 => Some(Self::ActionException),
-            5046288 => Some(Self::MusicEventCue),
+            5046288 => Some(Self::EventCue),
             5111824 => Some(Self::ModulatorTime),
             5177360 => Some(Self::CustomState),
             5242896 => Some(Self::MidiFileSource),
@@ -467,7 +507,9 @@ impl std::str::FromStr for ObjectType {
             "WorkUnit" => Ok(Self::WorkUnit),
             "SoundcasterSession" => Ok(Self::SoundcasterSession),
             "MusicSegment" => Ok(Self::MusicSegment),
+            "Segment" => Ok(Self::Segment),
             "MusicTrack" => Ok(Self::MusicTrack),
+            "Track" => Ok(Self::Track),
             "BlendContainer" => Ok(Self::BlendContainer),
             "BlendTrack" => Ok(Self::BlendTrack),
             "Query" => Ok(Self::Query),
@@ -476,7 +518,10 @@ impl std::str::FromStr for ObjectType {
             "MusicSwitchContainer" => Ok(Self::MusicSwitchContainer),
             "MusicPlaylistItem" => Ok(Self::MusicPlaylistItem),
             "MusicTransition" => Ok(Self::MusicTransition),
+            "Transition" => Ok(Self::Transition),
             "MusicStinger" => Ok(Self::MusicStinger),
+            "Stinger" => Ok(Self::Stinger),
+            "Fade" => Ok(Self::Fade),
             "MusicFade" => Ok(Self::MusicFade),
             "Trigger" => Ok(Self::Trigger),
             "Attenuation" => Ok(Self::Attenuation),
@@ -489,9 +534,13 @@ impl std::str::FromStr for ObjectType {
             "ExternalSourceFile" => Ok(Self::ExternalSourceFile),
             "ExternalSource" => Ok(Self::ExternalSource),
             "MusicTrackSequence" => Ok(Self::MusicTrackSequence),
+            "TrackSequence" => Ok(Self::TrackSequence),
+            "Cue" => Ok(Self::Cue),
             "MusicCue" => Ok(Self::MusicCue),
+            "AudioClip" => Ok(Self::AudioClip),
             "MusicClip" => Ok(Self::MusicClip),
             "AuxBus" => Ok(Self::AuxBus),
+            "MidiClip" => Ok(Self::MidiClip),
             "MusicClipMidi" => Ok(Self::MusicClipMidi),
             "MidiParameter" => Ok(Self::MidiParameter),
             "ModulatorLfo" => Ok(Self::ModulatorLfo),
@@ -504,6 +553,7 @@ impl std::str::FromStr for ObjectType {
             "AcousticTexture" => Ok(Self::AcousticTexture),
             "Language" => Ok(Self::Language),
             "ActionException" => Ok(Self::ActionException),
+            "EventCue" => Ok(Self::EventCue),
             "MusicEventCue" => Ok(Self::MusicEventCue),
             "ModulatorTime" => Ok(Self::ModulatorTime),
             "CustomState" => Ok(Self::CustomState),

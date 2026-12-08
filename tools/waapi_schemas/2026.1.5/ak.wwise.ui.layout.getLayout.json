@@ -1,0 +1,51 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the layout to serialize.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "Layout": {
+        "$ref": "waapi_ui_definitions.json#/definitions/Layout",
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Serializes a specific layout into a JSON format.",
+  "examples": [
+    {
+      "args": {
+        "name": "Designer"
+      },
+      "description": "Returns a layout serialized in a JSON format.",
+      "title": "Serializing a specific layout",
+      "result": {
+        "Layout": {
+          "Name": "SerializedLayout",
+          "StackPanel": {
+            "Name": "StackPanel",
+            "@Children": [],
+            "Orientation": "Vertical",
+            "ID": "0000"
+          }
+        }
+      }
+    }
+  ]
+}

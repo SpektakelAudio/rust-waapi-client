@@ -1,0 +1,33 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The value of the Capture Time Cursor in ms.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Stops the profiler capture and returns the time at the end of the capture, in milliseconds.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Ends the capture and returns the time at its end, in milliseconds. The captured data stays available for querying afterwards; save it to a file with ak.wwise.core.profiler.saveCapture.",
+      "title": "Stopping a profiler capture",
+      "result": {
+        "return": 501
+      }
+    }
+  ]
+}

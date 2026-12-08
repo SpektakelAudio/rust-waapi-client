@@ -42,12 +42,12 @@ impl CoreObjectGetAttenuationCurveArgs {
 /// Gets the specified attenuation curve for a given attenuation object.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CoreObjectGetAttenuationCurveResponse {
-    /// The attenuation curve.
-    #[serde(default)]
-    pub points: Vec<CurvePoint2D>,
     /// Name of attenuation curve.
     #[serde(rename = "curveType")]
     pub curve_type: AttenuationCurveType,
+    /// The attenuation curve.
+    #[serde(default)]
+    pub points: Vec<CurvePoint2D>,
     /// Defines whether the curve has no points, has its own set of points, uses those of the VolumeDryUsage curve, or uses the global curve defined in the Project Settings.
     #[serde(rename = "use")]
     pub use_: AttenuationCurveUse,

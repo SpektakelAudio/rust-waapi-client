@@ -1,0 +1,42 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "The game object identifier.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "attenuationScalingFactor": {
+        "description": "The scaling factor, where 1 means 100%, 0.5 means 50%, 2 means 200%, and so on.",
+        "type": "number"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "gameObject",
+      "attenuationScalingFactor"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the scaling factor of a game object. You can modify the attenuation computations on this game object to simulate sounds with a larger or smaller affected areas. See <tt>AK::SoundEngine::SetScalingFactor</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334,
+        "attenuationScalingFactor": 2
+      },
+      "description": "Sets the scaling factor of \"gameObject\" to \"attenuationScalingFactor\" (200%).",
+      "return": {},
+      "title": "Setting the scaling factor of a game object"
+    }
+  ]
+}

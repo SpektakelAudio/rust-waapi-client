@@ -794,6 +794,7 @@ fn project_info_and_ui_commands_roundtrip() {
         "platforms": [
             {
                 "id": "{PLAT-1}",
+                "shortId": 1634493299,
                 "name": "Mac",
                 "baseName": "Mac",
                 "baseDisplayName": "macOS",
@@ -1884,6 +1885,7 @@ fn remaining_topic_payloads_deserialize() {
     // profiler.captureLog.itemAdded
     let capture_log: CoreProfilerCaptureLogItemAddedPayload = serde_json::from_value(json!({
         "type": "StateChanged",
+        "typeId": "State",
         "severity": "Normal",
         "objectName": "MyObj",
         "time": 20,
@@ -1897,6 +1899,7 @@ fn remaining_topic_payloads_deserialize() {
     }))
     .unwrap();
     assert_eq!(capture_log.object_type, "StateChanged");
+    assert_eq!(capture_log.type_id.as_deref(), Some("State"));
     assert_eq!(
         capture_log.severity,
         wwise_waapi::api::generated::primitives::CaptureLogSeverity::Normal
@@ -1910,6 +1913,20 @@ fn remaining_topic_payloads_deserialize() {
     assert_eq!(capture_log.object_id.as_deref(), Some("{OBJ-1}"));
     assert_eq!(capture_log.object_short_id, Some(9));
     assert_eq!(capture_log.error_code_name.as_deref(), Some("None"));
+
+    // Pre-2026 captureLog payloads lack `typeId`; they must still deserialize.
+    let capture_log_no_type_id: CoreProfilerCaptureLogItemAddedPayload =
+        serde_json::from_value(json!({
+            "type": "StateChanged",
+            "severity": "Normal",
+            "objectName": "MyObj",
+            "time": 20,
+            "description": "desc"
+        }))
+        .unwrap();
+    assert_eq!(capture_log_no_type_id.object_type, "StateChanged");
+    assert_eq!(capture_log_no_type_id.type_id, None);
+    assert_eq!(capture_log_no_type_id.description, "desc");
 
     // debug.assertFailed
     let assert_failed: DebugAssertFailedPayload = serde_json::from_value(json!({

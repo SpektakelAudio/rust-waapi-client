@@ -1,0 +1,30 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every object following its deletion.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent following an object's deletion. See \\ref ak_wwise_core_object_structurechanged to receive changes in batch.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The deleted object.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object"
+    ]
+  }
+}

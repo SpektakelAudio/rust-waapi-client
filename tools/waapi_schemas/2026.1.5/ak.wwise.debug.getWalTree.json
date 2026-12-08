@@ -1,0 +1,55 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Result returned by the dump of WAL.",
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "description": "Nodes in the WALTree.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Short ID of the node.",
+                  "type": "number"
+                },
+                "name": {
+                  "description": "Name of the node.",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "Type of the node.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "id",
+                "type"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the WAL tree, which describes the nodes that are synchronized in the Sound Engine. Private use only."
+}

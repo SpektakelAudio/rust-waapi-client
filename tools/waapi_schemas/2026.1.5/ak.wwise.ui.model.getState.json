@@ -1,0 +1,67 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "description": "The widgets and attributes to query.",
+        "type": "array",
+        "items": {
+          "description": "The widget and attributes to query.",
+          "type": "object",
+          "properties": {
+            "state": {
+              "description": "The name of the attributes to query.",
+              "type": "array",
+              "items": {
+                "description": "The name of the attribute.",
+                "type": "string"
+              }
+            },
+            "widgetID": {
+              "description": "The ID of the widget.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "handleID",
+      "state"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "description": "The current state of the widgets.",
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "description": "The current state of the widget.",
+          "type": "array",
+          "items": {
+            "$ref": "waapi_ui_definitions.json#/definitions/widgetAttributeEntry"
+          }
+        },
+        "widgetID": {
+          "description": "The ID of the widget.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "description": "Gets the state of widgets.",
+  "examples": []
+}

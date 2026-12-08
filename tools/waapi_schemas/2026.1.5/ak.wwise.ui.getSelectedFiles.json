@@ -1,0 +1,43 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "description": "The selected files. Can be empty if no file is selected.",
+        "type": "array",
+        "items": {
+          "description": "The selected absolute file path.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "files"
+    ]
+  },
+  "description": "Retrieves the list of files currently selected by the user in the active view. Note that this function is not available in WwiseConsole.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Retrieves the absolute file paths of the current view.",
+      "title": "Getting the selected files",
+      "result": {
+        "files": [
+          "PathToFile 1",
+          "PathToFile 2"
+        ]
+      }
+    }
+  ]
+}

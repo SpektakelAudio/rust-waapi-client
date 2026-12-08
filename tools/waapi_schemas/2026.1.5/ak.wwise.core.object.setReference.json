@@ -1,0 +1,52 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object which has the reference.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "value": {
+        "description": "The ID (GUID), name, path or definition of the object to be referred to.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform to link the reference. Set to null-guid for unlinked reference.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "reference": {
+        "description": "The name of the reference to set. See \\ref wobjects_index for more information on the references available.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "reference",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets an object's reference value. See \\ref wobjects_index for more information on the references available on each object type.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MySound",
+        "value": "\\Busses\\Default Work Unit\\Main Audio Bus\\Environment Bus",
+        "reference": "OutputBus"
+      },
+      "description": "Sets the Output Bus on the specified object.",
+      "title": "Setting an object reference",
+      "result": {}
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sent when an assert has failed. This is only available in Debug builds.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "description": "An optional explanatory message accomapnying the assert.",
+        "type": "string"
+      },
+      "fileName": {
+        "description": "The name of the source file.",
+        "type": "string"
+      },
+      "expression": {
+        "description": "The expression that failed.",
+        "type": "string"
+      },
+      "lineNumber": {
+        "description": "The line number.",
+        "type": "number"
+      },
+      "callstack": {
+        "description": "The callstack from the location of the assert.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "expression",
+      "fileName",
+      "lineNumber",
+      "callstack"
+    ]
+  }
+}

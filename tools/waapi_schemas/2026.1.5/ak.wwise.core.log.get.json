@@ -1,0 +1,69 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "description": "The log channel.",
+        "$ref": "waapi_definitions.json#/definitions/logCentralChannel"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "channel"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "description": "The entries of the log.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/logCentralItem"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "items"
+    ]
+  },
+  "description": "Retrieves the latest log for a specific channel. See \\ref ak_wwise_core_log_itemadded to be notified when an item is added to the log. The log is empty when used in WwiseConsole.",
+  "examples": [
+    {
+      "args": {
+        "channel": "soundbankGenerate"
+      },
+      "description": "Uses the channel 'soundbankGenerate' to retrieve the latest SoundBank generation log.",
+      "title": "Retrieving the SoundBank log",
+      "result": {
+        "items": [
+          {
+            "platform": {
+              "id": "{F546017D-201A-49BD-8D4E-0A28F5DBB28D}",
+              "name": "Windows"
+            },
+            "message": "RTPC : object New Audio Bus, property PositioningType cannot be resolved; the RTPC is ignored.",
+            "severity": "Warning",
+            "time": 1523563779,
+            "parameters": [
+              "Init"
+            ],
+            "messageId": "ParamControlIntegrityIssue"
+          },
+          {
+            "message": "2 message(s), 2 warning(s), 0 error(s), 0 fatal error(s)",
+            "severity": "Message",
+            "time": 1523563779,
+            "messageId": ""
+          }
+        ]
+      }
+    }
+  ]
+}

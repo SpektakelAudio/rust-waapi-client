@@ -1,0 +1,42 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "Name of the game object (for monitoring purpose).",
+        "type": "string"
+      },
+      "gameObject": {
+        "description": "ID of the game object to be registered. Valid range is [0, 0xFFFFFFFFFFFFFFDF].",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "gameObject",
+      "name"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Register a game object. Registering a game object twice does nothing. Unregistering it once unregisters it no matter how many times it has been registered. See <tt>AK::SoundEngine::RegisterGameObj</tt>.",
+  "examples": [
+    {
+      "args": {
+        "name": "MyGameObjectName",
+        "gameObject": 1122334
+      },
+      "description": "Registers the \"MyGameObjectName\" game object.",
+      "title": "Registering a game object",
+      "result": {}
+    }
+  ]
+}

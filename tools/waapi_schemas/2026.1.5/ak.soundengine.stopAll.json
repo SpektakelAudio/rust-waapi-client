@@ -1,0 +1,33 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "The game object on which to stop playback. If not specified, stops all sounds.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      }
+    },
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Stop playing the current content associated to the specified game object ID. If no game object is specified, all sounds are stopped. See <tt>AK::SoundEngine::StopAll</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334
+      },
+      "description": "Stops playing all the content associated with \"gameObject\".",
+      "title": "Stopping a currently playing content",
+      "result": {}
+    }
+  ]
+}

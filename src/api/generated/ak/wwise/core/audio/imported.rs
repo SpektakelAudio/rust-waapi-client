@@ -10,14 +10,14 @@ use crate::api::generated::primitives::*;
 /// Sent at the end of an import operation.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CoreAudioImportedPayload {
-    /// The list of imported original files.
-    #[serde(default)]
-    pub files: Vec<String>,
     /// The operation applied for this import call.
     pub operation: AudioImportedOperation,
     /// The list of objects that have been created as part of the same import operation.
     #[serde(default)]
     pub objects: Vec<WwiseObject>,
+    /// The list of imported original files.
+    #[serde(default)]
+    pub files: Vec<String>,
 }
 
 /// Subscription options for `ak.wwise.core.audio.imported`.

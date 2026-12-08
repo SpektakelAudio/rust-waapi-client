@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves CPU usage statistics at a specific profiler capture time. This data can also be found in the Advanced Profiler, under the CPU tab. To ensure the CPU data is received, see `ak.wwise.core.profiler.enableProfilerData`. The returned data includes "Inclusive" and "Exclusive" values, where "Inclusive" refers to the time spent in the element plus the time spent in any called elements, and "Exclusive" values pertain to execution only within the element itself.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetCpuUsageArgs {
-    /// Time in milliseconds to query for cpu data, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for cpu data.
     pub time: CursorTime,
 }
 

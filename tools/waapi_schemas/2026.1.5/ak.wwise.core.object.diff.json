@@ -1,0 +1,70 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "description": "The ID (GUID), name, or path of the source object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "target": {
+        "description": "The ID (GUID), name, or path of the target object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "source",
+      "target"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "properties": {
+        "description": "Array of names of properties and references that differ.",
+        "type": "array",
+        "items": {
+          "description": "Property or Reference name. See \\ref wobjects_index for more information on the properties and references for all types available.",
+          "type": "string"
+        }
+      },
+      "lists": {
+        "description": "Array of names of lists that differ.",
+        "type": "array",
+        "items": {
+          "description": "List name.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Compares properties and lists of the source object with those in the target object.",
+  "examples": [
+    {
+      "args": {
+        "source": "\\Containers\\Default Work Unit\\Source Sound",
+        "target": "\\Containers\\Default Work Unit\\Target Sound"
+      },
+      "description": "Returns the property and list differences between 2 objects.",
+      "title": "Returning the property and list differences",
+      "result": {
+        "properties": [
+          "OverridePositioning",
+          "OutputBus",
+          "Volume",
+          "OverrideOutput"
+        ],
+        "lists": [
+          "Metadata",
+          "RTPC"
+        ]
+      }
+    }
+  ]
+}

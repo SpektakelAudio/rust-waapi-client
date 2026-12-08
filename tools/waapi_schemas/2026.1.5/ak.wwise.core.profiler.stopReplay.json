@@ -1,0 +1,26 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Stops the current replay session.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Stops the current replay session.",
+      "title": "Stopping replay",
+      "result": {}
+    }
+  ]
+}

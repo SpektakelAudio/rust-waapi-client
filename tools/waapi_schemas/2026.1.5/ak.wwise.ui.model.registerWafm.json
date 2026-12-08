@@ -1,0 +1,39 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "wafm": {
+        "anyOf": [
+          {
+            "description": "The path to the WAFM file.",
+            "type": "string"
+          },
+          {
+            "$ref": "wafm_definitions.json#/definitions/wafm"
+          }
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "wafm"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "description": "Success of the operation.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Registers WAFM files and inline widget descriptors.",
+  "examples": []
+}

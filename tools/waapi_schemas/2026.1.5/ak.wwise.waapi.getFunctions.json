@@ -1,0 +1,28 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "functions": {
+        "description": "An array of Function URIs.",
+        "type": "array",
+        "items": {
+          "description": "Function URIs retrieved from the Wwise Authoring API schema.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the list of functions.",
+  "examples": []
+}

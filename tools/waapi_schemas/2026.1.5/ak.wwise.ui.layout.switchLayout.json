@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the layout to load.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Switches the current layout.",
+  "examples": [
+    {
+      "args": {
+        "name": "Profiler"
+      },
+      "description": "Activates a new layout, identified by its name.",
+      "title": "Switching the current layout",
+      "result": {}
+    }
+  ]
+}

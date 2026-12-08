@@ -1,0 +1,71 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "description": "Array of files to rename or move. File paths must be absolute.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      },
+      "newFiles": {
+        "description": "Array of new files. File paths must be absolute.",
+        "$ref": "common_definitions.json#/definitions/arrayOfString"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "files",
+      "newFiles"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "log": {
+        "description": "Array of log entries generated during the request.",
+        "$ref": "waapi_definitions.json#/definitions/arrayOfLogCentralItem"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "log"
+    ]
+  },
+  "description": "Move or rename files in source control. Always pass the same number of elements in files and newFiles. Equivalent to Move for Perforce.",
+  "examples": [
+    {
+      "args": {
+        "files": [
+          "C:\\Projects\\MyGame\\Originals\\SFX\\footstep_old.wav"
+        ],
+        "newFiles": [
+          "C:\\Projects\\MyGame\\Originals\\SFX\\footstep_grass.wav"
+        ]
+      },
+      "description": "Renames a file in source control while preserving its history. The entries in files and newFiles are matched by position, and both arrays must contain the same number of entries.",
+      "title": "Renaming a file in source control",
+      "result": {
+        "log": []
+      }
+    },
+    {
+      "args": {
+        "files": [
+          "C:\\Projects\\MyGame\\Actor-Mixer Hierarchy\\Default Work Unit.wwu"
+        ],
+        "newFiles": [
+          "C:\\Projects\\MyGame\\Actor-Mixer Hierarchy\\Weapons.wwu"
+        ]
+      },
+      "description": "Renames a Work Unit by moving its underlying .wwu file in source control, preserving its history. Do not use ak.wwise.core.object.setName or ak.wwise.core.object.set for this operation. Get the current path from the Work Unit's filePath field with ak.wwise.core.object.get, retain the .wwu extension in the new path, and save the project first.",
+      "title": "Renaming a Work Unit",
+      "result": {
+        "log": []
+      }
+    }
+  ]
+}

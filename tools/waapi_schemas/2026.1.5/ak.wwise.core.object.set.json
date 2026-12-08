@@ -1,0 +1,2552 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "Unless overridden by an individual \"object\", the ID (GUID) or unique name of the platform used when setting properties and references via this operation. Not specifying a platform sets the value for all linked platforms.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "autoAddToSourceControl": {
+        "description": "Determines if Wwise automatically performs an Add source control operation for affected work units. Defaults to true.",
+        "type": "boolean"
+      },
+      "onNameConflict": {
+        "description": "Unless overridden by an individual \"object\", the action to take if \"object\" already has a child with the same name. Default value is \"fail\". See \\ref waapi_create_objects_modes for more information.",
+        "type": "string",
+        "oneOf": [
+          {
+            "description": "The new object receives a unique name, which is the name of the existing object with numbers appended.",
+            "enum": [
+              "rename"
+            ]
+          },
+          {
+            "description": "The object at the destination is deleted (including its children), and a new object is created.",
+            "enum": [
+              "replace"
+            ]
+          },
+          {
+            "description": "No changes are made, and an error is returned. This is the default value.",
+            "enum": [
+              "fail"
+            ]
+          },
+          {
+            "description": "Merges the new or modified properties, references, and children into the object at the destination, and does not change any unmodified aspects of the existing object.",
+            "enum": [
+              "merge"
+            ]
+          }
+        ],
+        "description.mcp": "Unless overridden by an individual \"object\", the action to take if \"object\" already has a child with the same name. Default value is \"fail\"."
+      },
+      "listMode": {
+        "description": "Unless overridden by an individual \"object\", the action to take if \"object\" already has objects in a specified list. Default value is \"append\". See \\ref waapi_set_lists_modes for more information.",
+        "type": "string",
+        "oneOf": [
+          {
+            "description": "Remove all existing objects and add the new objects. Note that duplicate restrictions may apply.",
+            "enum": [
+              "replaceAll"
+            ]
+          },
+          {
+            "description": "Keep existing objects and add new objects to the list, if possible. Some lists might not permit duplicate equivalent objects. For example, some properties in the RTPC objects are exclusive so there can only be one RTPC with that property.",
+            "enum": [
+              "append"
+            ]
+          }
+        ]
+      },
+      "objects": {
+        "description": "An array of objects on which to set values and create child or list objects.",
+        "type": "array",
+        "items": {
+          "description": "The object specification, values to set, objects to create, and overriding options applicable to this object.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "The new name of \"object\".",
+              "type": "string"
+            },
+            "notes": {
+              "description": "The new notes or comments of \"object\".",
+              "type": "string"
+            },
+            "object": {
+              "description": "The ID (GUID), name, or path of the existing object on which to set the name, notes, properties or references and under which to create children or create objects in a list.",
+              "$ref": "waapi_definitions.json#/definitions/objectArg"
+            },
+            "children": {
+              "$ref": "#/definitions/objectArray"
+            },
+            "platform": {
+              "description": "The ID (GUID) or unique name of the platform used when setting properties and references via this operation. Not specifying a platform sets the value for all linked platforms.",
+              "$ref": "waapi_definitions.json#/definitions/platformArg"
+            },
+            "onNameConflict": {
+              "description": "The action to take if \"object\" already has a child with the same name. Default value is \"fail\".",
+              "type": "string",
+              "oneOf": [
+                {
+                  "description": "The new object receives a unique name, which is the name of the existing object with numbers appended.",
+                  "enum": [
+                    "rename"
+                  ]
+                },
+                {
+                  "description": "The object at the destination is deleted (including its children), and a new object is created.",
+                  "enum": [
+                    "replace"
+                  ]
+                },
+                {
+                  "description": "No changes are made, and an error is returned. This is the default value.",
+                  "enum": [
+                    "fail"
+                  ]
+                },
+                {
+                  "description": "Merges the new or modified properties, references, and children into the object at the destination, and does not change any unmodified aspects of the existing object.",
+                  "enum": [
+                    "merge"
+                  ]
+                }
+              ]
+            },
+            "listMode": {
+              "description": "The action to take if \"object\" already has objects in a specified list. Default value is \"append\". See \\ref waapi_set_lists_modes for more information.",
+              "type": "string",
+              "oneOf": [
+                {
+                  "description": "Remove all existing objects and add the new objects. Note that duplicate restrictions may apply.",
+                  "enum": [
+                    "replaceAll"
+                  ]
+                },
+                {
+                  "description": "Keep existing objects and add new objects to the list, if possible. Some lists might not permit duplicate equivalent objects: For example, some properties of RTPCs in the RTPC list are exclusive so there can only be one RTPC with that property.",
+                  "enum": [
+                    "append"
+                  ]
+                }
+              ],
+              "description.mcp": "The action to take if \"object\" already has objects in a specified list. Default value is \"append\"."
+            },
+            "import": {
+              "$ref": "waapi_definitions.json#/definitions/importArg"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/propertyValue"
+          },
+          "patternProperties": {
+            "^@[:_a-zA-Z0-9]+$": {
+              "$ref": "#/definitions/propertyValue"
+            }
+          },
+          "required": [
+            "object"
+          ],
+          "description.mcp": "An existing object to modify, or the parent under which to create children. Set its properties, references and lists as keys of this entry, such as \"Volume\": -6.",
+          "properties.mcp": {
+            "name": {
+              "description": "The new name of \"object\".",
+              "type": "string"
+            },
+            "notes": {
+              "description": "The new notes or comments of \"object\".",
+              "type": "string"
+            },
+            "object": {
+              "description": "The ID (GUID), path, or qualified name of the existing object to modify, or of the parent under which to create \"children\".",
+              "type": "string"
+            },
+            "children": {
+              "description": "The objects to create under \"object\".",
+              "type": "array",
+              "items": {
+                "description": "A new object. Set its properties, references and lists as keys of this entry, such as \"Volume\": -6.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "The name of the new object.",
+                    "type": "string"
+                  },
+                  "notes": {
+                    "description": "The notes or comments of the new object.",
+                    "type": "string"
+                  },
+                  "children": {
+                    "description": "The objects to create under this new object, in the same shape as this entry.",
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "type": {
+                    "description": "The type of the new object, such as Sound, RandomSequenceContainer, SwitchContainer, BlendContainer, ActorMixer, Folder or Event.",
+                    "type": "string"
+                  },
+                  "classId": {
+                    "description": "The ID (class ID) of the plug-in. Only specify for Effect or Source plug-ins.",
+                    "type": "integer"
+                  },
+                  "language": {
+                    "description": "The ID (GUID) or name of the language. Only use this argument when creating Sound Voice objects.",
+                    "type": "string"
+                  },
+                  "import": {
+                    "description": "Imports audio files into the new Sound, usually one file per Sound. Creating the containers and Sounds and importing their files takes this single object.set call; ak.wwise.core.audio.import is not needed.",
+                    "type": "object",
+                    "properties": {
+                      "files": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "language": {
+                              "description": "The language of the audio file, for a Sound Voice.",
+                              "type": "string"
+                            },
+                            "audioFile": {
+                              "description": "The absolute path of the audio file to import.",
+                              "type": "string"
+                            },
+                            "originalsSubFolder": {
+                              "description": "The sub-folder of the Originals folder in which to copy the audio file.",
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "files"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ]
+              }
+            },
+            "platform": {
+              "description": "The ID (GUID) or unique name of the platform used when setting properties and references. Not specifying a platform sets the value for all linked platforms.",
+              "type": "string"
+            },
+            "onNameConflict": {
+              "description": "The action to take if \"object\" already has a child with the same name. Default value is \"fail\".",
+              "type": "string",
+              "enum": [
+                "rename",
+                "replace",
+                "fail",
+                "merge"
+              ]
+            },
+            "listMode": {
+              "description": "The action to take if \"object\" already has objects in a specified list. Default value is \"append\".",
+              "type": "string",
+              "enum": [
+                "replaceAll",
+                "append"
+              ]
+            }
+          },
+          "required.mcp_ignore": true
+        }
+      }
+    },
+    "definitions": {
+      "object": {
+        "description": "Child object to be created.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "For internal use only! The ID (GUID) to assign to the newly created Object.",
+            "$ref": "common_definitions.json#/definitions/guid"
+          },
+          "name": {
+            "description": "The name of the new object.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "The notes or comments of the new object.",
+            "type": "string"
+          },
+          "children": {
+            "description": "An array of child objects to be created (Recursive).",
+            "$ref": "#/definitions/objectArray"
+          },
+          "type": {
+            "description": "The type of the new object. See \\ref wobjects_index for possible object types or \\ref wobjectnodetypes for possible node types.",
+            "type": "string",
+            "description.mcp": "The type of the new object."
+          },
+          "platform": {
+            "description": "The ID (GUID) or unique name of the platform used when setting properties and references via this operation. Not specifying a platform sets the value for all linked platforms.",
+            "$ref": "waapi_definitions.json#/definitions/platformArg"
+          },
+          "classId": {
+            "description": "The ID (class ID) of the plug-in. Only specify for Effect or Source plug-ins. See \\ref wobjects_index for possible ClassId values.",
+            "$ref": "common_definitions.json#/definitions/uint32",
+            "description.mcp": "The ID (class ID) of the plug-in. Only specify for Effect or Source plug-ins"
+          },
+          "language": {
+            "description": "The ID (GUID) or name of the language. Only use this argument when creating Sound Voice objects.",
+            "$ref": "waapi_definitions.json#/definitions/languageArg"
+          },
+          "import": {
+            "$ref": "waapi_definitions.json#/definitions/importArg"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/definitions/propertyValue"
+        },
+        "patternProperties": {
+          "^@[:_a-zA-Z0-9]+$": {
+            "description": "A property, reference, or list of the new object.",
+            "$ref": "#/definitions/propertyValue"
+          }
+        },
+        "required": [
+          "type",
+          "name"
+        ]
+      },
+      "propertyValue": {
+        "description": "The value of a property or reference, or the objects to create in a list. The \\@ prefix is optional, unless the name matches another argument (for example \\@notes).",
+        "anyOf": [
+          {
+            "description": "Objects to create in list \\@listName. See \\ref wobjects_index for the possible list names for each Wwise object.",
+            "$ref": "#/definitions/objectArray"
+          },
+          {
+            "description": "A null value. No reference to an object.",
+            "type": "null"
+          },
+          {
+            "description": "A string value.",
+            "type": "string"
+          },
+          {
+            "description": "An array of object references.",
+            "$ref": "common_definitions.json#/definitions/arrayOfString"
+          },
+          {
+            "description": "A numerical value.",
+            "type": "number"
+          },
+          {
+            "description": "A boolean value.",
+            "type": "boolean"
+          },
+          {
+            "description": "Object to create and assign to a reference. See \\ref wobjects_index for the possible object types.",
+            "$ref": "#/definitions/object"
+          },
+          {
+            "$ref": "waapi_definitions.json#/definitions/curveObjectDefinition"
+          }
+        ]
+      },
+      "objectArray": {
+        "description": "An array of child objects to be created.",
+        "type": "array",
+        "items": {
+          "description": "Child objects to be created.",
+          "$ref": "#/definitions/object"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "objects"
+    ]
+  },
+  "optionsSchema": {
+    "description": "Specifies the return options for every object created.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "objects": {
+        "description": "Array of {object, created objects} associations for each parent object.",
+        "type": "array",
+        "items": {
+          "description": "Objects created as children of, or in lists of, \"object\".",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "The ID (GUID) of the parent.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "name": {
+              "description": "The name of the parent.",
+              "type": "string"
+            },
+            "children": {
+              "description": "The child objects created.",
+              "type": "array",
+              "items": {
+                "description": "A created object.",
+                "$ref": "waapi_definitions.json#/definitions/objectReturn"
+              }
+            }
+          },
+          "patternProperties": {
+            "^@[_:a-zA-Z0-9]+$": {
+              "description": "The objects created and inserted in the specified list.",
+              "oneOf": [
+                {
+                  "description": "The objects to be created.",
+                  "type": "array",
+                  "items": {
+                    "description": "A created object.",
+                    "$ref": "waapi_definitions.json#/definitions/objectReturn"
+                  }
+                },
+                {
+                  "$ref": "waapi_definitions.json#/definitions/objectReturn"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Allows for batch processing of the following operations: Object creation in a child hierarchy, Object creation in a list, Setting name, notes, properties and references. See \\ref waapi_import for more information about creating objects. Also see \\ref ak_wwise_core_audio_import to import audio files to Wwise.",
+  "examples": [
+    {
+      "args": {
+        "onNameConflict": "fail",
+        "objects": [
+          {
+            "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "children": [
+              {
+                "name": "Boom",
+                "type": "Sound"
+              }
+            ]
+          },
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "Guns",
+                "type": "Folder"
+              }
+            ],
+            "onNameConflict": "rename"
+          },
+          {
+            "object": "\\Events\\Default Work Unit",
+            "children": [
+              {
+                "name": "WAAPI",
+                "children": [
+                  {
+                    "name": "Play_SFX",
+                    "children": [
+                      {
+                        "ActionType": 1,
+                        "Target": "\\Containers\\Default Work Unit\\SFX",
+                        "name": "",
+                        "type": "Action"
+                      }
+                    ],
+                    "type": "Event"
+                  }
+                ],
+                "type": "Folder"
+              }
+            ],
+            "onNameConflict": "merge"
+          },
+          {
+            "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "children": [
+              {
+                "RandomOrSequence": 1,
+                "name": "Boom",
+                "children": [
+                  {
+                    "name": "A",
+                    "type": "Sound"
+                  },
+                  {
+                    "name": "B",
+                    "type": "Sound"
+                  }
+                ],
+                "type": "RandomSequenceContainer"
+              }
+            ]
+          },
+          {
+            "Cues": [
+              {
+                "CueType": 2,
+                "TimeMs": 1200,
+                "name": "My Cue",
+                "type": "Cue"
+              }
+            ],
+            "object": "\\Containers\\Default Work Unit\\My Segment"
+          }
+        ]
+      },
+      "description": "In one operation, create child hierarchies under multiple objects: #1. Creates a new Sound object called 'Boom' under the specified parent, #2. Creates a new virtual folder called 'Guns' under the default work unit. If a folder with the same name already exists, it automatically finds a unique name, #3. Creates an event called 'Play_SFX' under the virtual folder 'WAAPI', with Play action on the SFX sound object, #4. Creates a Random Container called 'Boom' under the specified parent, with two Sound objects 'A' and 'B', #5. Creates a Custom Cue inside an existing Segment with the specified name and time in milliseconds. See the examples for \\ref ak_wwise_core_object_create to compare the two schemas.",
+      "title": "Creating multiple child hierarchies of objects in batch",
+      "result": {
+        "objects": [
+          {
+            "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                "name": "Boom"
+              }
+            ]
+          },
+          {
+            "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                "name": "Guns"
+              }
+            ]
+          },
+          {
+            "id": "{C6C4338E-99E1-44C2-B881-F98612FEDF5F}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{6114659F-9274-4031-B90E-F369568532E0}",
+                "name": "WAAPI",
+                "children": [
+                  {
+                    "id": "{F546017D-201A-49BD-8D4E-0A28F5DBB28D}",
+                    "name": "Play_SFX",
+                    "children": [
+                      {
+                        "id": "{400D0354-0FDB-48B4-B341-9DFA0B76078D}",
+                        "name": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                "name": "Boom",
+                "children": [
+                  {
+                    "id": "{46813545-2168-3547-8328-681AB678D6F5}",
+                    "name": "A"
+                  },
+                  {
+                    "id": "{68465134-2548-2377-3541-321354318ABD}",
+                    "name": "B"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "{9111F89B-8227-4766-9FEF-BBE6CE5B9F6E}",
+            "name": "My Segment",
+            "@Cues": [
+              {
+                "id": "{1629938A-24F7-451F-B01F-49F448CED8FF}",
+                "name": "My Cue"
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "In one operation, create child hierarchies under multiple objects: #1. A Sound object called 'Boom' under the specified parent, #2. A virtual folder called 'Guns' under the default work unit, automatically given a unique name if one already exists, #3. An event called 'Play_SFX' under the virtual folder 'WAAPI', with a Play action on the SFX sound object, #4. A Random Container called 'Boom' under the specified parent, holding two Sound objects 'A' and 'B', #5. A Custom Cue inside an existing Segment at the given time in milliseconds."
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "Footsteps_Dirt",
+                "children": [
+                  {
+                    "name": "Footstep_Dirt_01",
+                    "type": "Sound",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Footsteps\\Dirt_01.wav"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Footstep_Dirt_02",
+                    "type": "Sound",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Footsteps\\Dirt_02.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "RandomSequenceContainer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Random Container with two Sound variations, importing one WAV file into each Sound.",
+      "title": "Creating a Random Container with imported variations",
+      "result": {
+        "objects": [
+          {
+            "id": "{A5417247-42F0-4741-9CF5-F97A14D3054E}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{3917F8DD-7E55-48A5-B5D8-55DFBDDEA789}",
+                "name": "Footsteps_Dirt",
+                "children": [
+                  {
+                    "id": "{ED8C3B03-9556-49F8-8DE4-B9D4EB7CA220}",
+                    "name": "Footstep_Dirt_01",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{E02E9459-515B-46EF-9222-71FBA2E439C4}",
+                          "name": "Dirt_01"
+                        }
+                      ],
+                      "logs": []
+                    }
+                  },
+                  {
+                    "id": "{F3DCE458-947A-43B4-89E7-E983EA8A4FE2}",
+                    "name": "Footstep_Dirt_02",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{A82EB34A-3FB3-4B5B-9E0D-3DE67BED5596}",
+                          "name": "Dirt_02"
+                        }
+                      ],
+                      "logs": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "Creates a Random Container with two Sound variations, importing one WAV file into each Sound."
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "PlayMechanismStepOrContinuous": 0,
+                "RandomOrSequence": 0,
+                "Playlist": [
+                  {
+                    "PlaylistObject": "\\Containers\\Default Work Unit\\Footsteps_Sequence\\Footstep_01",
+                    "name": "",
+                    "type": "PlaylistSlot"
+                  },
+                  {
+                    "PlaylistObject": "\\Containers\\Default Work Unit\\Footsteps_Sequence\\Footstep_02",
+                    "name": "",
+                    "type": "PlaylistSlot"
+                  },
+                  {
+                    "PlaylistObject": "\\Containers\\Default Work Unit\\Footsteps_Sequence\\Footstep_01",
+                    "name": "",
+                    "type": "PlaylistSlot"
+                  },
+                  {
+                    "PlaylistObject": "\\Containers\\Default Work Unit\\Footsteps_Sequence\\Footstep_02",
+                    "name": "",
+                    "type": "PlaylistSlot"
+                  }
+                ],
+                "name": "Footsteps_Sequence",
+                "children": [
+                  {
+                    "name": "Footstep_01",
+                    "type": "Sound",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Footsteps\\Footstep_01.wav"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Footstep_02",
+                    "type": "Sound",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Footsteps\\Footstep_02.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "RandomSequenceContainer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Sequence Container with two imported Sounds and a playlist that plays variation 1, then 2, then 1, then 2.",
+      "title": "Creating a Sequence Container with an ordered playlist",
+      "result": {
+        "objects": [
+          {
+            "id": "{0B6D5552-9E69-4322-B89E-787BCF4F17B8}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{8CCD6003-1ABC-4952-A47C-6C4A22046933}",
+                "name": "Footsteps_Sequence",
+                "children": [
+                  {
+                    "id": "{7FFC3848-1B7B-43FA-BE81-ECF5EF092EF9}",
+                    "name": "Footstep_01",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{2B46475E-BD8C-4F52-B574-4C0C07DF8C43}",
+                          "name": "Footstep_01"
+                        }
+                      ],
+                      "logs": []
+                    }
+                  },
+                  {
+                    "id": "{4710A21E-1A7B-4444-8EB8-9C17C8E1AEDB}",
+                    "name": "Footstep_02",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{5377DD33-25DF-4A7A-95BB-ECFC53E2EF84}",
+                          "name": "Footstep_02"
+                        }
+                      ],
+                      "logs": []
+                    }
+                  }
+                ],
+                "@Playlist": [
+                  {
+                    "id": "{FE83E18E-1B9F-4B85-8AA9-F70446D26418}",
+                    "name": ""
+                  },
+                  {
+                    "id": "{D0722E96-5704-42F1-9FFC-8A8A28134DF4}",
+                    "name": ""
+                  },
+                  {
+                    "id": "{2AC493D6-EAA1-40E4-A2DF-3B0628FD9405}",
+                    "name": ""
+                  },
+                  {
+                    "id": "{4CD37F33-7F21-45BF-8F24-F37252A7DDBD}",
+                    "name": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "Creates a Sequence Container with two imported Sounds and a playlist that plays variation 1, then 2, then 1, then 2."
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Switches\\Default Work Unit",
+            "children": [
+              {
+                "name": "Surface",
+                "children": [
+                  {
+                    "name": "Dirt",
+                    "type": "Switch"
+                  },
+                  {
+                    "name": "Grass",
+                    "type": "Switch"
+                  }
+                ],
+                "type": "SwitchGroup"
+              }
+            ]
+          },
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "SwitchGroupOrStateGroup": "\\Switches\\Default Work Unit\\Surface",
+                "name": "Footsteps",
+                "children": [
+                  {
+                    "name": "Footsteps_Dirt",
+                    "children": [
+                      {
+                        "name": "Footstep_Dirt_01",
+                        "type": "Sound",
+                        "import": {
+                          "files": [
+                            {
+                              "audioFile": "C:\\Footsteps\\Dirt_01.wav"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "type": "RandomSequenceContainer"
+                  },
+                  {
+                    "name": "Footsteps_Grass",
+                    "children": [
+                      {
+                        "name": "Footstep_Grass_01",
+                        "type": "Sound",
+                        "import": {
+                          "files": [
+                            {
+                              "audioFile": "C:\\Footsteps\\Grass_01.wav"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "type": "RandomSequenceContainer"
+                  }
+                ],
+                "type": "SwitchContainer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Surface Switch Group and a Switch Container with a Random Container for each surface. Use ak.wwise.core.switchContainer.addAssignment afterwards to assign each Random Container to its corresponding switch.",
+      "title": "Creating a Switch Container",
+      "result": {
+        "objects": [
+          {
+            "id": "{6E2B298D-77E7-42D1-970F-C4E2B7C5BCB6}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{C9A9B7D8-B847-4804-A001-C0A1EC7C38F3}",
+                "name": "Surface",
+                "children": [
+                  {
+                    "id": "{2EC47EAF-61CD-4EBA-A3B3-1E6CF1A86B0B}",
+                    "name": "Dirt"
+                  },
+                  {
+                    "id": "{3FEBFD35-D07D-43DC-87BA-9984B8C3ED9B}",
+                    "name": "Grass"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "{A5417247-42F0-4741-9CF5-F97A14D3054E}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{AF8B95DB-FD64-4375-B68F-C11C56A989E5}",
+                "name": "Footsteps",
+                "children": [
+                  {
+                    "id": "{3917F8DD-7E55-48A5-B5D8-55DFBDDEA789}",
+                    "name": "Footsteps_Dirt",
+                    "children": [
+                      {
+                        "id": "{ED8C3B03-9556-49F8-8DE4-B9D4EB7CA220}",
+                        "name": "Footstep_Dirt_01",
+                        "import": {
+                          "objects": [
+                            {
+                              "id": "{E02E9459-515B-46EF-9222-71FBA2E439C4}",
+                              "name": "Dirt_01"
+                            }
+                          ],
+                          "logs": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "{C60808E1-05A9-4EE2-B6AE-D3E221006DE9}",
+                    "name": "Footsteps_Grass",
+                    "children": [
+                      {
+                        "id": "{FBDAEA85-7D1B-4F73-AE68-81D0EAA59D56}",
+                        "name": "Footstep_Grass_01",
+                        "import": {
+                          "objects": [
+                            {
+                              "id": "{B3F68477-0FEB-45C9-A16D-F97908B9EE0B}",
+                              "name": "Grass_01"
+                            }
+                          ],
+                          "logs": []
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "Creates a Surface Switch Group and a Switch Container with a Random Container for each surface. Then call ak.wwise.core.switchContainer.addAssignment to assign each Random Container to its corresponding switch."
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "listMode": "replaceAll",
+        "objects": [
+          {
+            "object": "\\Switches\\Default Work Unit",
+            "children": [
+              {
+                "name": "MySwitchGroup",
+                "children": [
+                  {
+                    "name": "Switch1",
+                    "children": [],
+                    "type": "Switch"
+                  }
+                ],
+                "type": "SwitchGroup"
+              }
+            ]
+          },
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "Arguments": [
+                  {
+                    "Argument": "\\Switches\\Default Work Unit\\MySwitchGroup",
+                    "name": "",
+                    "type": "MusicArgumentsSlot"
+                  }
+                ],
+                "Entries": [
+                  {
+                    "AudioNode": "\\Containers\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer",
+                    "EntryPath": [
+                      {
+                        "EntryPathObject": "\\Switches\\Default Work Unit\\MySwitchGroup\\Switch1",
+                        "name": "",
+                        "type": "EntryPathSlot"
+                      }
+                    ],
+                    "name": "",
+                    "children": [],
+                    "type": "MultiSwitchEntry"
+                  }
+                ],
+                "name": "MyMusicSwitchContainer",
+                "children": [
+                  {
+                    "PlaylistRoot": {
+                      "LoopCount": 0,
+                      "name": "",
+                      "children": [
+                        {
+                          "PlaylistItemType": 1,
+                          "Segment": "\\Containers\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer\\MySegment",
+                          "name": "",
+                          "children": [],
+                          "type": "MusicPlaylistItem"
+                        }
+                      ],
+                      "type": "MusicPlaylistItem"
+                    },
+                    "name": "MyMusicPlaylistContainer",
+                    "children": [
+                      {
+                        "name": "MySegment",
+                        "children": [
+                          {
+                            "name": "MyMusicTrack",
+                            "type": "Track",
+                            "import": {
+                              "files": [
+                                {
+                                  "audioFile": "C:\\SFX_400.wav"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "type": "Segment"
+                      }
+                    ],
+                    "type": "MusicPlaylistContainer"
+                  }
+                ],
+                "type": "MusicSwitchContainer"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "In one operation, create a Music Switch Container, a Music Playlist Container, a Segment, and a Track with one imported WAV file.",
+      "title": "Creating a music hierarchy",
+      "result": {
+        "objects": [
+          {
+            "id": "{6F067572-23CF-4E99-962B-562B441CB4CA}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{0641A054-EE2C-480B-A25C-71D64FE5D232}",
+                "name": "MySwitchGroup",
+                "children": [
+                  {
+                    "id": "{70B9E9D1-D61F-4355-8E95-447C842249CA}",
+                    "name": "Switch1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "{0E873F51-7FAA-419A-882C-041C140E5498}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{C49874C1-497D-4A7E-99F1-0B9C959DFDBE}",
+                "name": "MyMusicSwitchContainer",
+                "children": [
+                  {
+                    "id": "{7A8F2FA4-6D97-46CA-8F23-ED40C223759B}",
+                    "name": "MyMusicPlaylistContainer",
+                    "children": [
+                      {
+                        "id": "{D4DB8A92-5DAD-43BD-A428-F38DCA0049D3}",
+                        "name": "MySegment",
+                        "children": [
+                          {
+                            "id": "{ED751B21-54C8-43E4-9A10-E7FB2F41E4F4}",
+                            "name": "MyMusicTrack",
+                            "import": {
+                              "objects": [
+                                {
+                                  "id": "{0755079B-46C1-4B41-B1EB-BEAE5DB06629}",
+                                  "name": "SFX_400"
+                                }
+                              ],
+                              "logs": [
+                                {
+                                  "message": "Finalizing Importation...",
+                                  "severity": "Message"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "@PlaylistRoot": {
+                      "id": "{7F61EF00-6470-4C71-8ABD-7645AA3CF2B0}",
+                      "name": "",
+                      "children": [
+                        {
+                          "id": "{C134EC33-DD74-4C08-B687-9CF9D6C75327}",
+                          "name": ""
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "@Arguments": [
+                  {}
+                ],
+                "@Entries": [
+                  {
+                    "id": "{06F963DC-169C-464B-92FB-7ABB303852DA}",
+                    "name": "",
+                    "@EntryPath": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "listMode": "replaceAll",
+        "objects": [
+          {
+            "object": "\\Containers\\Import",
+            "children": [
+              {
+                "name": "MySound",
+                "type": "Sound",
+                "import": {
+                  "files": [
+                    {
+                      "audioFile": "C:\\MySound.wav",
+                      "originalsSubFolder": "SUB"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "object": "\\Events\\Default Work Unit",
+            "children": [
+              {
+                "name": "Play_MySound",
+                "children": [
+                  {
+                    "ActionType": 1,
+                    "Target": "\\Containers\\Import\\MySound",
+                    "name": "",
+                    "type": "Action"
+                  }
+                ],
+                "type": "Event"
+              }
+            ],
+            "onNameConflict": "merge"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a new Sound object, imports a WAV file into it, and then creates an Event with a Play action on the Sound.",
+      "title": "Importing a WAV file into a new Sound SFX and creating the associated Event",
+      "result": {
+        "objects": [
+          {
+            "id": "{64EE1D88-F322-4BD8-AA18-21852859CBCF}",
+            "name": "Import",
+            "children": [
+              {
+                "id": "{4314DDF5-F4EB-477B-A414-DB724A3FC0CC}",
+                "name": "MySound",
+                "import": {
+                  "objects": [
+                    {
+                      "id": "{F72DD400-91D1-4305-B14E-31113A28FF1C}",
+                      "name": "MySound"
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "message": "Finalizing Importation...",
+                      "severity": "Message"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "{C1F6AE1D-03CF-448A-8DE9-EE25FC6F459C}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{CAA381F1-A9C7-4846-AAFB-696C1C9F00F5}",
+                "name": "Play_MySound",
+                "children": [
+                  {
+                    "id": "{8A8A7BC0-C62B-4986-BCCF-F98EFB92A697}",
+                    "name": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "RTPC": [
+              {
+                "PropertyName": "OutputBusVolume",
+                "ControlInput": "{E31BAE21-CFA6-4655-81F6-E6FBDC802E9D}",
+                "Curve": {
+                  "type": "Curve",
+                  "points": [
+                    {
+                      "shape": "Linear",
+                      "x": 0,
+                      "y": -20.82785
+                    },
+                    {
+                      "shape": "Linear",
+                      "x": 1000,
+                      "y": 21.8509
+                    }
+                  ]
+                },
+                "name": "",
+                "notes": "a new rtpc",
+                "type": "RTPC"
+              }
+            ],
+            "object": "{BAE891BA-E025-43ED-A4D1-4DC55C68E7CA}"
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "type",
+          "@Curve"
+        ]
+      },
+      "description": "In an object's \"RTPC\" list, this function creates an RTPC on a property using the specified <tt>ControlInput</tt> and curve points. The <tt>ControlInput</tt> is the game parameter, Modulator, or MIDI object assigned to the x axis of the RTPC. If you use a game parameter, you are passing a reference, and therefore the game parameter that you want to link to <tt>ControlInput</tt> must be created before you pass it to the parameter.",
+      "title": "Adding an RTPC with curve to an object",
+      "result": {
+        "objects": [
+          {
+            "id": "{BAE891BA-E025-43ED-A4D1-4DC55C68E7CA}",
+            "name": "Sound",
+            "@RTPC": [
+              {
+                "id": "{31DA7AE1-B215-4689-A5F7-67A9C5B3DFDC}",
+                "name": "",
+                "type": "RTPC",
+                "@Curve": {
+                  "id": "{676ECEEC-9FF5-46CD-B2C7-A6D5C9370620}",
+                  "points": [
+                    {
+                      "shape": "Linear",
+                      "x": 0,
+                      "y": -20.82785
+                    },
+                    {
+                      "shape": "Linear",
+                      "x": 1000,
+                      "y": 21.8509
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "RTPC": [
+              {
+                "PropertyName": "OutputBusVolume",
+                "ControlInput": {
+                  "TimeModDuration": 5,
+                  "name": "TimeMod",
+                  "type": "ModulatorTime",
+                  "EnvelopeStopPlayback": false
+                },
+                "Curve": {
+                  "type": "Curve",
+                  "points": [
+                    {
+                      "shape": "Linear",
+                      "x": 0,
+                      "y": -20.82785
+                    },
+                    {
+                      "shape": "Linear",
+                      "x": 1000,
+                      "y": 21.8509
+                    }
+                  ]
+                },
+                "name": "",
+                "notes": "a new rtpc",
+                "type": "RTPC"
+              }
+            ],
+            "object": "{BAE891BA-E025-43ED-A4D1-4DC55C68E7CA}"
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "type",
+          "@Curve"
+        ]
+      },
+      "description": "In the \"RTPC\" list of an object, creates an RTPC on a property using the given ControlInput and curve points.",
+      "title": "Adding an RTPC with curve to an object and creates a new Custom ControlInput",
+      "result": {
+        "objects": [
+          {
+            "id": "{BAE891BA-E025-43ED-A4D1-4DC55C68E7CA}",
+            "name": "Sound",
+            "@RTPC": [
+              {
+                "id": "{31DA7AE1-B215-4689-A5F7-67A9C5B3DFDC}",
+                "name": "",
+                "type": "RTPC",
+                "@Curve": {
+                  "id": "{676ECEEC-9FF5-46CD-B2C7-A6D5C9370620}",
+                  "points": [
+                    {
+                      "shape": "Linear",
+                      "x": 0,
+                      "y": -20.82785
+                    },
+                    {
+                      "shape": "Linear",
+                      "x": 1000,
+                      "y": 21.8509
+                    }
+                  ]
+                },
+                "@ControlInput": {
+                  "id": "{2D7084B6-2AA7-45B0-94B4-4976E886627A}",
+                  "name": "TimeMod"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "Effects": [
+              {
+                "Effect": {
+                  "name": "myCustomEffect",
+                  "type": "Effect",
+                  "classId": 7733251,
+                  "PreDelay": 24,
+                  "RoomShape": 99
+                },
+                "name": "",
+                "type": "EffectSlot"
+              }
+            ],
+            "object": "\\Containers\\Default Work Unit\\MySound"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Sets the effects of a Sound to a newly created Custom RoomVerb Effect plug-in.",
+      "title": "Setting an effect plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{5BA74442-2DEC-4370-AD70-97FC17EBF05D}",
+            "name": "MySound",
+            "@Effects": [
+              {
+                "id": "{3891F5A9-6DB9-4C26-A84C-03E93121DD76}",
+                "name": "",
+                "@Effect": {
+                  "id": "{5B759989-53F7-4355-944D-C2C604927D18}",
+                  "name": "myCustomEffect"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "Metadata": [
+              {
+                "Metadata": {
+                  "name": "myCustomMetadata",
+                  "type": "Metadata",
+                  "classId": 58982409,
+                  "Mix": 1
+                },
+                "name": "",
+                "type": "MetadataSlot"
+              }
+            ],
+            "object": "\\Containers\\Default Work Unit\\MySound"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Sets the Metadata of a Sound to a newly created Wwise System Output Settings plug-in.",
+      "title": "Setting a Metadata plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{5BA74442-2DEC-4370-AD70-97FC17EBF05D}",
+            "name": "MySound",
+            "@Metadata": [
+              {
+                "id": "{3891F5A9-6DB9-4C26-A84C-03E93121DD76}",
+                "name": "",
+                "@Metadata": {
+                  "id": "{5B759989-53F7-4355-944D-C2C604927D18}",
+                  "name": "myCustomMetadata"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit\\MyVoice",
+            "children": [
+              {
+                "name": "source1",
+                "type": "Source",
+                "classId": 6619138,
+                "language": "English(US)"
+              },
+              {
+                "name": "source2",
+                "type": "Source",
+                "classId": 11993090,
+                "language": "French"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name"
+        ]
+      },
+      "description": "Creates two new Source objects for a Voice using plug-in Silence and SoundSeed Grain for the languages \"English(US)\" and \"French\".",
+      "title": "Creating new Source Plug-ins for a Voice",
+      "result": {
+        "objects": [
+          {
+            "id": "{7ACD763F-2E44-4D07-AA7F-E6C9C60B2DDC}",
+            "name": "VO",
+            "children": [
+              {
+                "id": "{DAEC2A58-4605-4553-AA67-1090716691DC}",
+                "name": "source1"
+              },
+              {
+                "id": "{92A79310-38E6-4C89-9A06-DA59668E79A4}",
+                "name": "source2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "Curve": {
+              "type": "Curve",
+              "points": [
+                {
+                  "shape": "Linear",
+                  "x": 100,
+                  "y": 20.82785
+                },
+                {
+                  "shape": "Linear",
+                  "x": 1000,
+                  "y": -21.8509
+                }
+              ]
+            },
+            "object": "{5A1EC9A4-5C47-4555-82EF-50722C168C0C}"
+          }
+        ]
+      },
+      "description": "Sets the curve points of a specified RTPC.",
+      "title": "Setting the \"Curve\" reference of an RTPC",
+      "result": {}
+    },
+    {
+      "args": {
+        "platform": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "objects": [
+          {
+            "OutputBus": "\\Busses\\Default Work Unit\\Main Audio Bus\\Environment Bus",
+            "Volume": 5.7,
+            "name": "new name",
+            "notes": "This object's notes are set.",
+            "object": "\\Containers\\Default Work Unit\\MySound"
+          }
+        ]
+      },
+      "description": "Setting the name, notes, \"Volume\" property and \"OutputBus\" reference of the object defined by \"object\" . See the examples for \\ref ak_wwise_core_object_setname , \\ref ak_wwise_core_object_setnotes , \\ref ak_wwise_core_object_setproperty and \\ref ak_wwise_core_object_setreference to compare the two schemas.",
+      "title": "Setting the values of the name, notes, a property and a reference",
+      "result": {},
+      "description.mcp": "Sets the name, notes, \"Volume\" property and \"OutputBus\" reference of the object given by \"object\", all in a single call. The single-purpose equivalents are ak.wwise.core.object.setProperty and ak.wwise.core.object.setReference; prefer this call when setting several at once. Note that name cannot be set on a Work Unit."
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "import": {
+              "files": [
+                {
+                  "audioFile": "c:\\path\\file.wav"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "Creates a Source SFX object and an audio file source object and imports its wave file.",
+      "title": "Importing a WAV file to create a Sound SFX object",
+      "result": {}
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "import": {
+              "files": [
+                {
+                  "audioFileBase64": "Sine.wav|UklGRpgDAABXQVZFZm10IBAAAAABAAIARKwAABCxAgAEABAAZGF0YXQDAAAAAAAAjgKOAhoFGgWmB6YHMQoxCrkMuQw+Dz4PwRHBEUAUQBS6FroWMBkwGaAboBsLHgsecCBwIM4iziIkJSQlcydzJ7opuin4K/grLC4sLlgwWDB5MnkykDSQNJs2mzacOJw4kDqQOnk8eTxVPlU+JEAkQOVB5UGZQ5lDP0U/RddG10ZgSGBI2UnZSURLREueTJ5M6U3pTSRPJE9OUE5QZ1FnUXBScFJnU2dTTlROVCJVIlXlVeVVllaWVjVXNVfCV8JXPVg9WKVYpVj7WPtYPlk+WW9Zb1mNWY1ZmVmZWZJZkll4WXhZTFlMWQ1ZDVm8WLxYWFhYWOJX4ldaV1pXv1a/VhNWE1ZUVVRVhFSEVKNTo1OwUrBSq1GrUZZQllBwT3BPOU45TvNM80ycS5xLNUo1Sr9Iv0g6RzpHp0WnRQREBERUQlRClkCWQMo+yj7xPPE8DDsMOxo5GjkdNx03FDUUNQAzADPhMOEwuC64LoYshixKKkoqBSgFKLkluSVkI2QjCCEIIaUepR48HDwczBnMGVgXWBffFN8UYRJhEt8P3w9bDVsN0wrTCkkISQi+Bb4FMQMxA6MAowAW/hb+ifuJ+/z4/Phy9nL26fPp82PxY/Hf7t/uYOxg7OTp5Olt523n++T75I/ij+Ip4Cngyd3J3XHbcdsg2SDZ19bX1pfUl9Rg0mDSMtAy0A7ODs71y/XL58nnyePH48fsxezFAMQAxCHCIcJPwE/Air6KvtK80rwpuym7jrmOuQG4AbiEtoS2FbUVtbezt7NosmiyKbEpsfuv+6/drt2u0a3RrdWs1azqq+qrEasRq0qqSqqVqZWp8ajxqGCoYKjgp+CndKd0pxmnGafRptGmnKacpnmmeaZopmima6ZrpoCmgKanpqem4abhpi6nLqeNp42n/6f/p4KogqgYqRipwKnAqXqqeqpGq0arI6wjrBKtEq0SrhKuI68jr0WwRbB3sXexurK6sg20DbRwtXC14rbitmO4Y7jzufO5kruSuz+9P736vvq+wsDCwJfCl8J6xHrEaMZoxmPIY8hpymnKesx6zJbOls690L3Q7dLt0ibVJtVp12nXs9mz2QbcBtxh3mHewuDC4CnjKeOX5ZflCugK6IPqg+r/7P/sgO+A7wTyBPKL9Iv0FPcU95/5n/ks/Cz8uf65/g=="
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "Creates a Source SFX object and an audio file source object and imports the specified base64 content as a WAV file.",
+      "title": "Importing Base64 content to create a Sound SFX object",
+      "result": {
+        "objects": [
+          {
+            "id": "{811AE2DB-9EA3-4749-A8B9-CB89588D1925}",
+            "name": "Default Work Unit",
+            "import": {
+              "objects": [
+                {
+                  "id": "{46295B27-A02A-4FAB-9BCB-69018995F41C}",
+                  "name": "Sine"
+                },
+                {
+                  "id": "{64C7AA03-7C5C-4554-A5E4-0866DDA133C1}",
+                  "name": "Sine"
+                }
+              ],
+              "logs": [
+                {
+                  "message": "Finalizing Importation...",
+                  "severity": "Message"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "import": {
+              "files": [
+                {
+                  "audioFile": "c:\\path\\file1.wav"
+                },
+                {
+                  "audioFile": "c:\\path\\file2.wav"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "Creates two Sound SFX objects and two audio file source objects and imports their wave files.",
+      "title": "Importing two WAV files to create two Sound SFX objects",
+      "result": {}
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "New Voice",
+                "type": "Sound Voice",
+                "import": {
+                  "files": [
+                    {
+                      "language": "English(US)",
+                      "audioFile": "c:\\path\\file1.wav"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Creates a Sound Voice object and an audio file source object and imports its wave file for English localization.",
+      "title": "Importing a WAV file into a Sound Voice",
+      "result": {}
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "New Sound",
+                "children": [
+                  {
+                    "name": "mySource",
+                    "notes": "newNotes",
+                    "type": "AudioFileSource",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "c:\\path\\file1.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "Sound"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Creates a Sound SFX object and its audio source. The property field Sound object is also set.",
+      "title": "Importing a WAV file into an Audio File Source",
+      "result": {}
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "New Segment",
+                "type": "Segment",
+                "import": {
+                  "files": [
+                    {
+                      "audioFile": "c:\\path\\music.mid"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "description": "Creates a Segment from the imported MIDI file. A Track and a Audio Clip are also created.",
+      "title": "Importing a MIDI file into a Segment to create a Track",
+      "result": {
+        "objects": [
+          {
+            "id": "{6128CF6C-DE55-4E1C-A582-BD27EAD90A13}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{3B6C9C17-1F33-40DB-80EF-9509C5358334}",
+                "name": "New Segment",
+                "type": "Segment",
+                "import": {
+                  "objects": [
+                    {
+                      "id": "{E69EBE64-BE37-4E37-90A1-5B3FBE6BDA8C}",
+                      "name": "music",
+                      "type": "MidiFileSource"
+                    },
+                    {
+                      "id": "{9E1729C9-AAD9-4B07-8640-8B4C9CB6CEA3}",
+                      "name": "music",
+                      "type": "MidiClip"
+                    },
+                    {
+                      "id": "{A114365D-1393-4429-9823-12B11A7755DC}",
+                      "name": "music",
+                      "type": "Track"
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "message": "Finalizing Importation...",
+                      "severity": "Message"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "MultiTrack Segment",
+                "type": "Segment",
+                "import": {
+                  "files": [
+                    {
+                      "audioFile": "c:\\path\\track1.wav"
+                    },
+                    {
+                      "audioFile": "c:\\path\\track2.wav"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "description": "Creates a Segment, and imports two WAV files. Two new Tracks and two Audio Clips are also created.",
+      "title": "Importing two WAV files into a Segment to create two Tracks",
+      "result": {
+        "objects": [
+          {
+            "id": "{6128CF6C-DE55-4E1C-A582-BD27EAD90A13}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{7367EE35-EF2E-4EBC-81AC-6B7C23260BF2}",
+                "name": "MultiTrack Segment",
+                "type": "Segment",
+                "import": {
+                  "objects": [
+                    {
+                      "id": "{DB365588-EDE7-4DF3-8473-9DE29F78B077}",
+                      "name": "track1",
+                      "type": "AudioFileSource"
+                    },
+                    {
+                      "id": "{A07D6617-1275-4CC4-BE37-953F97165052}",
+                      "name": "track1",
+                      "type": "AudioClip"
+                    },
+                    {
+                      "id": "{8CE8D07A-F7E0-4A6E-9FD8-1CD2A2B7BBA3}",
+                      "name": "track1",
+                      "type": "Track"
+                    },
+                    {
+                      "id": "{6D7EE38E-A8B7-4A90-B7B5-EED543C0B396}",
+                      "name": "track2",
+                      "type": "AudioFileSource"
+                    },
+                    {
+                      "id": "{69598206-96C0-48E3-B6D1-01492BDD805F}",
+                      "name": "track2",
+                      "type": "AudioClip"
+                    },
+                    {
+                      "id": "{D9CCB1A3-FAF7-46F8-A14C-18679F78B56E}",
+                      "name": "track2",
+                      "type": "Track"
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "message": "Finalizing Importation...",
+                      "severity": "Message"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "New Segment",
+                "children": [
+                  {
+                    "name": "New Track",
+                    "type": "Track",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "c:\\path\\file1.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "Segment"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "description": "Creates a Segment, a Track, and imports its WAV file. A Track is also created.",
+      "title": "Importing a WAV file into a Track to create an Audio Clip",
+      "result": {
+        "objects": [
+          {
+            "id": "{6128CF6C-DE55-4E1C-A582-BD27EAD90A13}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{610325D4-33C9-4957-B663-AA9E3D797146}",
+                "name": "New Segment",
+                "children": [
+                  {
+                    "id": "{70E2785C-0AE2-4C66-9B79-97C48F487C31}",
+                    "name": "New Track",
+                    "type": "Track",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{23B912A7-E2E2-4F22-B276-E7259BC7BF6D}",
+                          "name": "file1",
+                          "type": "AudioFileSource"
+                        }
+                      ],
+                      "logs": [
+                        {
+                          "message": "Finalizing Importation...",
+                          "severity": "Message"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "Segment"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "Effects": [
+                  {
+                    "Effect": {
+                      "name": "Reverb",
+                      "type": "Effect",
+                      "classId": 8323075,
+                      "import": {
+                        "files": [
+                          {
+                            "audioFile": "C:\\ImpulseResponse.wav"
+                          }
+                        ]
+                      }
+                    },
+                    "name": "",
+                    "type": "EffectSlot"
+                  }
+                ],
+                "name": "Reverb",
+                "type": "Sound",
+                "import": {
+                  "files": [
+                    {
+                      "audioFile": "C:\\wave\\cues\\30.wav"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Creates a Sound and a Convolution Reverb effect plug-in, then imports a WAV file as an impulse response.",
+      "title": "Importing a WAV file into a Convolution Reverb effect plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{88012962-D6A8-4400-BC86-DF1A5980EDFA}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{2DF8A2CA-E676-4A66-B7D4-EEA3CEC818D7}",
+                "name": "Reverb",
+                "import": {
+                  "objects": [
+                    {
+                      "id": "{B0110790-DB1A-4AFA-A0C2-A90E7350D441}",
+                      "name": "30"
+                    }
+                  ],
+                  "logs": [
+                    {
+                      "message": "Finalizing Importation...",
+                      "severity": "Message"
+                    }
+                  ]
+                },
+                "@Effects": [
+                  {
+                    "id": "{494D2556-01CF-4E46-BC4E-5DA41CA1FF0D}",
+                    "name": "",
+                    "@Effect": {
+                      "id": "{4349C021-EE84-4AA7-8D28-617B48DF1065}",
+                      "name": "Reverb",
+                      "import": {}
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "Impacter",
+                "children": [
+                  {
+                    "name": "Impacter",
+                    "type": "SourcePlugin",
+                    "classId": 12058626,
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Sound1.wav"
+                        },
+                        {
+                          "audioFile": "C:\\Sound2.wav"
+                        },
+                        {
+                          "audioFile": "C:\\Sound3.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "Sound"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Creates a Sound and an Impacter source plug-in, then imports WAV files.",
+      "title": "Importing WAV files into Impacter source plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{FF8CD9E6-627F-4760-B0A9-F9AD3B3EB477}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{5EB1DA04-E70C-450A-87C1-EFA673466B6E}",
+                "name": "Impacter",
+                "children": [
+                  {
+                    "id": "{0DF0AE5B-48E0-44B9-A9BB-23296814AE78}",
+                    "name": "Impacter",
+                    "import": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "Grain",
+                "children": [
+                  {
+                    "name": "Grain",
+                    "type": "SourcePlugin",
+                    "classId": 11993090,
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\Sound1.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "Sound"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "Creates a Sound and a Soundseed Grain source plug-in, then imports a WAV file.",
+      "title": "Importing a WAV file into Soundseed Grain source plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{FF8CD9E6-627F-4760-B0A9-F9AD3B3EB477}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{54129975-8649-42C5-B5AE-BE5871C4D373}",
+                "name": "Grain",
+                "children": [
+                  {
+                    "id": "{4A8356D6-C925-4945-8C84-9F67D0B774EB}",
+                    "name": "Grain",
+                    "import": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "listMode": "replaceAll",
+        "objects": [
+          {
+            "Playlist": [
+              {
+                "PlaylistObject": "\\Containers\\External Sources\\Three Numbers in a Row\\1st Number",
+                "name": "",
+                "type": "PlaylistSlot"
+              },
+              {
+                "PlaylistObject": "\\Containers\\External Sources\\Three Numbers in a Row\\2nd Number",
+                "name": "",
+                "type": "PlaylistSlot"
+              },
+              {
+                "PlaylistObject": "\\Containers\\External Sources\\Three Numbers in a Row\\2nd Number",
+                "name": "",
+                "type": "PlaylistSlot"
+              }
+            ],
+            "object": "\\Containers\\External Sources\\Three Numbers in a Row"
+          }
+        ]
+      },
+      "description": "The playlist added to the Random Sequence object is composed of the '1st number' object followed by two times '2nd Number'.",
+      "title": "Changing the playlist of a Random Sequence object",
+      "result": {}
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "Trigger": "\\Triggers\\Default Work Unit\\UniqueTriggerName",
+            "object": "{66666666-7777-8888-9999-AAAAAAAAAAAA}"
+          }
+        ]
+      },
+      "description": "The object field contains the id of the Stinger we want to change.",
+      "title": "Setting the trigger of a Stinger.",
+      "result": {}
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "MarkerInputMode": 2,
+            "Markers": [
+              {
+                "Label": "Waapi Generated",
+                "Time": 1,
+                "name": "",
+                "type": "Marker"
+              }
+            ],
+            "object": "\\Containers\\Default Work Unit\\MySoundSFX\\MyAudioSource",
+            "listMode": "append"
+          }
+        ]
+      },
+      "options": {
+        "return": [
+          "id",
+          "name",
+          "Time",
+          "Label"
+        ]
+      },
+      "description": "In the \"Markers\" list of an audio source, appends a Marker using the given Time and Label properties.",
+      "title": "Adding a Marker to an Audio Source",
+      "result": {
+        "objects": [
+          {
+            "id": "{5A1EC9A4-5C47-4555-82EF-50722C168C0C}",
+            "name": "AudioSource",
+            "@Markers": [
+              {
+                "Label": "Waapi Generated",
+                "Time": 1,
+                "id": "{DAEC2A58-4605-4553-AA67-1090716691DC}",
+                "name": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "listMode": "replaceAll",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "PlaylistRoot": {
+                  "name": "",
+                  "children": [
+                    {
+                      "PlaylistItemType": 1,
+                      "Segment": "\\Containers\\Default Work Unit\\MySequence\\Segment1",
+                      "name": "",
+                      "type": "MusicPlaylistItem"
+                    }
+                  ],
+                  "type": "MusicPlaylistItem"
+                },
+                "name": "MySequence",
+                "children": [
+                  {
+                    "name": "Segment1",
+                    "type": "Segment",
+                    "import": {
+                      "files": [
+                        {
+                          "audioFile": "C:\\wave\\music.wav"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "MusicPlaylistContainer"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a new Music Playlist Container, import a wav file in a Segment and create a playlist.",
+      "title": "Creating a Music Playlist Container with segment and playlist",
+      "result": {
+        "objects": [
+          {
+            "id": "{78C8AE0D-6F8F-4FD3-BF65-436C7647C433}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{8719EFDC-914D-4E95-9017-3DE5A0000E8E}",
+                "name": "MySequence",
+                "children": [
+                  {
+                    "id": "{69CA2921-725B-4D1D-BD7E-2674E70B9CA7}",
+                    "name": "Segment1",
+                    "import": {
+                      "objects": [
+                        {
+                          "id": "{C736DC34-45A9-463F-AAD3-80503B1EAD9F}",
+                          "name": "music"
+                        }
+                      ],
+                      "logs": [
+                        {
+                          "message": "Finalizing Importation...",
+                          "severity": "Message"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "@PlaylistRoot": {
+                  "id": "{97E6D2CD-940D-4CF1-9D41-32FC626711B5}",
+                  "name": "",
+                  "children": [
+                    {
+                      "id": "{DA859307-B176-46E8-8A8A-98D359667C49}",
+                      "name": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "onNameConflict": "merge",
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "name": "MySynthOne",
+                "children": [
+                  {
+                    "name": "SynthOne",
+                    "type": "SourcePlugin",
+                    "classId": 9699330,
+                    "BaseFrequency": 100,
+                    "Osc1Waveform": 0,
+                    "Osc2Waveform": 1
+                  }
+                ],
+                "type": "Sound"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a new Sound with a Synth One Source Plug-in.",
+      "title": "Creating a Sound with Source Plug-in",
+      "result": {
+        "objects": [
+          {
+            "id": "{8D358F4E-6BF1-4C72-9EE7-5B1A53C69E1B}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{32E53900-803E-4067-8F65-E32D8B32CCDB}",
+                "name": "MySynthOne",
+                "children": [
+                  {
+                    "id": "{0B743757-7744-4393-8E2A-D65793CDDD6D}",
+                    "name": "SynthOne"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "Attenuation": "{00000000-0000-0000-0000-000000000000}",
+            "object": "\\Containers\\Default Work Unit\\MySound"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Clears the attenuation reference on the specified object by setting a null GUID.",
+      "title": "Clearing an attenuation reference",
+      "result": {}
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Databases\\User Databases",
+            "children": [
+              {
+                "Paths": [
+                  {
+                    "Path": "C:\\WAV\\FootSteps",
+                    "name": "",
+                    "type": "MediaPoolDatabasePath"
+                  }
+                ],
+                "name": "FootSteps",
+                "type": "MediaPoolDatabase"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Media Pool Database with the specified name and path to an audio file directory. The GUID for the \\c 'User Databases' folder is always \\c '{8452BD49-9264-4A56-A3BB-047FA7F119BE}'.",
+      "title": "Creating a Media Pool Database",
+      "result": {
+        "objects": [
+          {
+            "id": "{8452BD49-9264-4A56-A3BB-047FA7F119BE}",
+            "name": "User Databases",
+            "children": [
+              {
+                "id": "{27497F4A-C9C9-4B68-A109-D54CC182D69A}",
+                "name": "FootSteps",
+                "@Paths": [
+                  {
+                    "id": "{7A5EE645-BE71-44E9-B535-5BAE8E027388}",
+                    "name": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "{B9FE3ECE-667A-43EE-8CAB-732F265DC0FE}",
+            "children": [
+              {
+                "DestinationContextType": 2,
+                "DestinationPlaylistJumpTo": 1,
+                "EnableDestinationFadeIn": "True",
+                "EnableSourceFadeOut": "True",
+                "EnableTransitionFadeIn": "True",
+                "EnableTransitionFadeOut": "True",
+                "SourceContextType": 2,
+                "UseTransitionObject": "True",
+                "DestinationContextObject": "\\Containers\\Default Work Unit\\New Music Switch Container\\New Music Playlist Container",
+                "DestinationFadeIn": {
+                  "FadeOffset": 0.6,
+                  "name": "Destination Fade-in",
+                  "type": "Fade",
+                  "FadeCurve": 1,
+                  "FadeTime": 1.0
+                },
+                "JumpToPlaylistItem": "{58FB78CE-026E-4DD7-8D14-5D4F782A5428}",
+                "SourceContextObject": "\\Containers\\Default Work Unit\\New Music Switch Container\\New Segment",
+                "SourceFadeOut": {
+                  "FadeOffset": 0.6,
+                  "FadeType": 1,
+                  "name": "Source Fade-out",
+                  "type": "Fade",
+                  "FadeCurve": 0,
+                  "FadeTime": 0.5
+                },
+                "TransitionFadeIn": {
+                  "FadeOffset": 0.6,
+                  "name": "Transition Fade-in",
+                  "type": "Fade",
+                  "FadeCurve": 3,
+                  "FadeTime": 1.0
+                },
+                "TransitionFadeOut": {
+                  "FadeOffset": 0.6,
+                  "FadeType": 1,
+                  "name": "Transition Fade-out",
+                  "type": "Fade",
+                  "FadeCurve": 6,
+                  "FadeTime": 2.0
+                },
+                "TransitionObject": "\\Containers\\Default Work Unit\\New Music Switch Container\\New Segment_02",
+                "name": "Transition",
+                "type": "Transition"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Transition as child of an existing TransitionRoot. The TransitionRoot can be obtained from an appropriate music object using the transitionroot accessor (see \\ref ak_wwise_core_object_get_example_getting_the_transitionroot_of_a_music_object).",
+      "title": "Adding a Transition to a TransitionRoot",
+      "result": {
+        "objects": [
+          {
+            "id": "{B9FE3ECE-667A-43EE-8CAB-732F265DC0FE}",
+            "name": "Root",
+            "children": [
+              {
+                "id": "{8417E453-3D7D-4B4D-8E11-7CAE753D926A}",
+                "name": "Transition",
+                "@DestinationFadeIn": {
+                  "id": "{D28D8E5E-8398-4740-9081-35C1AE2E3890}",
+                  "name": "Destination Fade-in"
+                },
+                "@SourceFadeOut": {
+                  "id": "{CDDBB887-8DEC-4340-A96F-E6E3E09FA655}",
+                  "name": "Source Fade-out"
+                },
+                "@TransitionFadeIn": {
+                  "id": "{BE59597C-55A6-416A-85E6-68325BC3BDB8}",
+                  "name": "Transition Fade-in"
+                },
+                "@TransitionFadeOut": {
+                  "id": "{15444241-4F2B-498E-9201-1D3223AFD8AB}",
+                  "name": "Transition Fade-out"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "description.mcp": "Creates a Transition as a child of an existing TransitionRoot. To obtain the TransitionRoot of a music object, call ak.wwise.core.object.get on that object with the transitionroot accessor in its from clause, for example \"from object \"{GUID}\" select transitionroot\"."
+    },
+    {
+      "args": {
+        "objects": [
+          {
+            "object": "\\Containers\\Default Work Unit",
+            "children": [
+              {
+                "StateGroups": [
+                  {
+                    "MusicSyncType": 2,
+                    "StateGroup": "\\States\\Default Work Unit\\MyStateGroup",
+                    "name": "",
+                    "type": "StateGroupInfo"
+                  }
+                ],
+                "name": "MySegment",
+                "type": "Segment"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Creates a Segment and assigns a State Group, in preparation for assigning custom states.",
+      "title": "Creating a Segment and assigning a State Group",
+      "result": {
+        "objects": [
+          {
+            "id": "{B9FE3ECE-667A-43EE-8CAB-732F265DC0FE}",
+            "name": "Default Work Unit",
+            "children": [
+              {
+                "id": "{8417E453-3D7D-4B4D-8E11-7CAE753D926A}",
+                "name": "MySegment",
+                "@StateGroups": [
+                  {
+                    "id": "{210EEDBF-4F86-4D74-B40D-71BBBDDCFB9F}",
+                    "name": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

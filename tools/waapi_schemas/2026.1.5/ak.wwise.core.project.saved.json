@@ -1,0 +1,25 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sent when the project has been saved.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "modifiedPaths": {
+        "description": "Array of paths.",
+        "type": "array",
+        "items": {
+          "description": "Absolute paths to the Work Unit and Project files that were modified.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "modifiedPaths"
+    ]
+  }
+}

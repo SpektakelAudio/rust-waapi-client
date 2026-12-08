@@ -1,0 +1,27 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Exits Wwise. Please note that the project will not be saved before exiting, see \\ref ak_wwise_core_project_save. A socket hangup is to be expected on the client since Wwise will be closing the network connections.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Closes the Wwise application without saving.",
+      "title": "Exiting Wwise",
+      "function": "ak.wwise.core.exit"
+    }
+  ]
+}

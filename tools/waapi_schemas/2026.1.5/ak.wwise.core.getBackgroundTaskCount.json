@@ -1,0 +1,119 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "totalTaskCount": {
+        "description": "Total number of running, pending, and idle background tasks.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "running": {
+        "description": "Background tasks currently running.",
+        "type": "object",
+        "properties": {
+          "taskCount": {
+            "description": "Number of tasks in this bucket.",
+            "$ref": "common_definitions.json#/definitions/uint32"
+          },
+          "taskNameToCount": {
+            "description": "Map of task names to the number of tasks with that name.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "common_definitions.json#/definitions/uint32"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "taskCount",
+          "taskNameToCount"
+        ]
+      },
+      "pending": {
+        "description": "Background tasks waiting to run.",
+        "type": "object",
+        "properties": {
+          "taskCount": {
+            "description": "Number of tasks in this bucket.",
+            "$ref": "common_definitions.json#/definitions/uint32"
+          },
+          "taskNameToCount": {
+            "description": "Map of task names to the number of tasks with that name.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "common_definitions.json#/definitions/uint32"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "taskCount",
+          "taskNameToCount"
+        ]
+      },
+      "idle": {
+        "description": "Idle background tasks waiting to run on the main thread.",
+        "type": "object",
+        "properties": {
+          "taskCount": {
+            "description": "Number of tasks in this bucket.",
+            "$ref": "common_definitions.json#/definitions/uint32"
+          },
+          "taskNameToCount": {
+            "description": "Map of task names to the number of tasks with that name.",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "common_definitions.json#/definitions/uint32"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "taskCount",
+          "taskNameToCount"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "totalTaskCount",
+      "running",
+      "pending",
+      "idle"
+    ]
+  },
+  "description": "Get a summary of tasks queued in the background task manager. The result includes the total number of tasks and running, pending, and idle task buckets. Each bucket includes its task count and a map of task names to the number of tasks with that name.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Gets the current number of background tasks.",
+      "title": "Getting the background task count",
+      "result": {
+        "totalTaskCount": 2,
+        "running": {
+          "taskCount": 1,
+          "taskNameToCount": {
+            "Media file analysis": 1
+          }
+        },
+        "pending": {
+          "taskCount": 1,
+          "taskNameToCount": {
+            "Media file analysis": 1
+          }
+        },
+        "idle": {
+          "taskCount": 0,
+          "taskNameToCount": {}
+        }
+      }
+    }
+  ]
+}

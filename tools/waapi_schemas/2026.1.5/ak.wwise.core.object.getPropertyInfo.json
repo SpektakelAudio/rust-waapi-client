@@ -1,0 +1,625 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of an object to read the property definition from. Use this when the object already exists.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg",
+        "description.mcp": "The ID (GUID), name, or path of an existing object. Prefer this when you already have an object: it needs no class ID."
+      },
+      "property": {
+        "description": "The name of the property to retrieve. For more information, refer to the property list of Wwise Objects listed in \\ref wobjects_index .",
+        "type": "string",
+        "$ref": "waapi_definitions.json#/definitions/propertyName"
+      },
+      "classId": {
+        "description": "The ID (class ID) of the object to retrieve the property from.",
+        "$ref": "common_definitions.json#/definitions/uint32",
+        "description.mcp": "The numeric class ID of the object type. Prefer 'object' or 'objectType' instead: both avoid having to look this number up."
+      },
+      "documentationLanguage": {
+        "description": "The language code in which to retrieve the property documentation. Possible values are 'en', 'ja', 'zh', 'ko'. If not specified, 'en' is used.",
+        "type": "string"
+      },
+      "objectType": {
+        "description": "The name of the object type to retrieve the property from, as returned by \\ref ak_wwise_core_object_gettypes (for example 'RandomSequenceContainer'). Use this when no object of the type exists yet. This is the same argument as in \\ref ak_wwise_core_object_searchproperties.",
+        "type": "string",
+        "description.mcp": "The name of the object type, for example 'RandomSequenceContainer' or 'Sound'. Use this when no object of that type exists yet. If the name is not recognized the error lists the closest matches, so you do not need the full type list. This is the same argument name ak.wwise.core.object.searchProperties uses."
+      }
+    },
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "required": [
+          "object",
+          "property"
+        ]
+      },
+      {
+        "required": [
+          "objectType",
+          "property"
+        ]
+      },
+      {
+        "required": [
+          "classId",
+          "property"
+        ]
+      }
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The fields to return. When omitted, every field except 'documentation' is returned.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "name",
+            "type",
+            "documentation",
+            "audioEngineId",
+            "default",
+            "supports",
+            "display",
+            "dependencies",
+            "dependents",
+            "restriction",
+            "ui"
+          ]
+        },
+        "description.mcp": "The fields to return, to avoid paying for the ones you do not need. When omitted you get everything except 'documentation'. To choose a value for a property, ask for 'restriction' (the allowed values, with their display names), 'dependencies' (the other properties that must be set first, and to what), 'default' and 'documentation'."
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the property.",
+        "type": "string"
+      },
+      "documentation": {
+        "description": "The documentation of the property in markdown format. This is the documentation shown in the Wwise Contextual Help. Use the 'documentationLanguage' argument to specify the language of the documentation. Returned only when requested through the 'return' option.",
+        "type": "string"
+      },
+      "type": {
+        "description": "The type of the property. For more information, refer to the property list of Wwise Objects found in \\ref wobjects_index .",
+        "type": "string"
+      },
+      "display": {
+        "description": "Displays information related to the property.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The full display name of the property. This name is used when the property is not grouped.",
+            "type": "string"
+          },
+          "index": {
+            "description": "The display index of the property.",
+            "type": "integer"
+          },
+          "shortName": {
+            "description": "The short display name of the property, as displayed in the Property Editor, when grouping is used.",
+            "type": "string"
+          },
+          "group": {
+            "description": "The display group of the property, as displayed in the Property Editor. The group can include forward slashes to indicate subgroups.",
+            "type": "string"
+          },
+          "category": {
+            "description": "The display category of the property. Correspond to the top buttons in the Property Editor.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "shortName",
+          "group",
+          "category",
+          "index"
+        ]
+      },
+      "dependencies": {
+        "description": "List of dependencies on other properties with their related action and conditions.",
+        "type": "array",
+        "items": {
+          "description": "A dependency.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "Defines the type of dependency.",
+              "type": "string",
+              "enum": [
+                "override",
+                "property",
+                "reference",
+                "objectType",
+                "isMasterBus"
+              ]
+            },
+            "value": {
+              "description": "The value used by the dependency isMasterBus. For the objectType dependency, false means that the conditions list the object types that are excluded rather than allowed.",
+              "type": "boolean"
+            },
+            "property": {
+              "description": "The name of the property to which the dependency is applied. For more information, refer to the property list of Wwise Objects listed in \\ref wobjects_index .",
+              "type": "string",
+              "$ref": "waapi_definitions.json#/definitions/propertyName"
+            },
+            "action": {
+              "description": "The name of the action that is performed when the conditions are met.",
+              "type": "string"
+            },
+            "context": {
+              "description": "The name of the context in which the dependency is evaluated.",
+              "type": "string"
+            },
+            "conditions": {
+              "description": "An array of conditions related to the dependency.",
+              "type": "array",
+              "items": {
+                "description": "A dependency condition.",
+                "type": "object",
+                "properties": {
+                  "restriction": {
+                    "description": "Used for property dependencies, defines the restriction on which the property must be set.",
+                    "$ref": "#/properties/restriction"
+                  },
+                  "referenceIsSet": {
+                    "description": "Used for reference dependencies, defines if the target reference must be set or not.",
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "oneOf": [
+                  {
+                    "required": [
+                      "referenceIsSet"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "restriction"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "action",
+            "context"
+          ]
+        }
+      },
+      "dependents": {
+        "description": "List of properties that depend on this property.",
+        "type": "array",
+        "items": {
+          "description": "The name (ID) of a dependent property.",
+          "type": "string"
+        }
+      },
+      "audioEngineId": {
+        "description": "The ID (audio engine ID) of the property.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "restriction": {
+        "description": "Restricts the value of the property.",
+        "oneOf": [
+          {
+            "description": "Empty object indicating that the property has no restriction.",
+            "type": "object",
+            "additionalProperties": false
+          },
+          {
+            "description": "Restrictions on the range of values supported by the property.",
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "The value restriction of the property.",
+                "type": "string",
+                "enum": [
+                  "range"
+                ]
+              },
+              "min": {
+                "description": "The minimum value for the property.",
+                "type": "number"
+              },
+              "max": {
+                "description": "The maximum value for the property.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "min",
+              "max"
+            ]
+          },
+          {
+            "description": "Restrictions on the reference object.",
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "The object reference restrictions of the property.",
+                "type": "string",
+                "enum": [
+                  "reference"
+                ]
+              },
+              "restrictions": {
+                "description": "The list of object reference restrictions.",
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "description": "Restrictions on the object type that can be referenced.",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "description": "An array of possible types.",
+                          "type": "array",
+                          "items": {
+                            "description": "Possible object type supported. See \\ref wobjects_index for the list of objects.",
+                            "type": "string"
+                          }
+                        },
+                        "sharedOnlyTypes": {
+                          "description": "An array of types that are only supported as Shared objects (i.e., not Custom) even if the reference can support Custom objects. This is always a subset of \"type\".",
+                          "type": "array",
+                          "items": {
+                            "description": "Possible object type supported as Shared only. See \\ref wobjects_index for the list of objects.",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    {
+                      "description": "Restrictions on the object category from which objects can be referenced.",
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "description": "An array of supported categories.",
+                          "type": "array",
+                          "items": {
+                            "description": "Possible category supported.",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "category"
+                      ]
+                    },
+                    {
+                      "description": "Restrictions on the hierarchy position relative to a parent objects must occupy.",
+                      "type": "object",
+                      "properties": {
+                        "childOfReference": {
+                          "description": "Name of the reference.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "childOfReference"
+                      ]
+                    },
+                    {
+                      "description": "Flag restrictions that, when present, are considered true. <b>notNull</b> indicates that the referenced object must exist; it cannot be null. <b>playable</b> indicates that the referenced object must be playable.",
+                      "type": "string",
+                      "enum": [
+                        "mustChildOf",
+                        "notNull",
+                        "playable"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "restrictions"
+            ]
+          },
+          {
+            "description": "Restrictions of the property values.",
+            "type": "object",
+            "properties": {
+              "type": {
+                "description": "The value restriction of the property.",
+                "type": "string",
+                "enum": [
+                  "enum"
+                ]
+              },
+              "values": {
+                "description": "Array of the possible enumerated values the property is restricted to.",
+                "type": "array",
+                "items": {
+                  "description": "An enumerated value with a name.",
+                  "type": "object",
+                  "properties": {
+                    "displayName": {
+                      "description": "The name associated with the value.",
+                      "type": "string"
+                    },
+                    "value": {
+                      "description": "The enumerated value.",
+                      "oneOf": [
+                        {
+                          "description": "A numerical value.",
+                          "type": "number"
+                        },
+                        {
+                          "description": "A boolean value.",
+                          "type": "boolean"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "values"
+            ]
+          }
+        ]
+      },
+      "default": {
+        "description": "The default value of the property.",
+        "$ref": "common_definitions.json#/definitions/propertyValue"
+      },
+      "supports": {
+        "description": "The features supported by the property.",
+        "type": "object",
+        "properties": {
+          "rtpc": {
+            "description": "The RTPC mode that is supported by the property.",
+            "type": "string",
+            "enum": [
+              "None",
+              "Additive",
+              "Exclusive",
+              "Multiplicative"
+            ]
+          },
+          "randomizer": {
+            "description": "Indicates if the randomizer is supported by the property.",
+            "type": "boolean"
+          },
+          "unlink": {
+            "description": "Indicates if unlink is supported by the property.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ui": {
+        "description": "Information related to how the property is displayed.",
+        "type": "object",
+        "properties": {
+          "value": {
+            "description": "Specifies how the property value is handled by Wwise UI.",
+            "type": "object",
+            "properties": {
+              "min": {
+                "description": "The minimum display value.",
+                "type": "number"
+              },
+              "max": {
+                "description": "The maximum display value.",
+                "type": "number"
+              },
+              "decimals": {
+                "description": "The number of decimals displayed for the value.",
+                "type": "integer"
+              },
+              "step": {
+                "description": "The amount by which the display increments the value.",
+                "type": "number"
+              },
+              "fine": {
+                "description": "The amount by which the display increments the value for fine adjustment.",
+                "type": "number"
+              },
+              "infinity": {
+                "description": "The number used to represent infinity.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "displayAs": {
+            "description": "Describe how the property is displayed.",
+            "type": "object",
+            "properties": {
+              "lrMix": {
+                "description": "Indicates if the property should be displayed as a left-right mix.",
+                "type": "boolean"
+              },
+              "musicNote": {
+                "description": "Indicates if the property should be displayed as a music note (MIDI).",
+                "type": "boolean"
+              },
+              "bitfield": {
+                "description": "Indicates if the property should be displayed as a bitfield.",
+                "type": "boolean"
+              },
+              "percentage": {
+                "description": "Indicates if the property should be displayed as a percentage.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dataMeaning": {
+            "description": "The unit type of the property.",
+            "type": "string",
+            "enum": [
+              "None",
+              "Frequency",
+              "Decibels",
+              "PitchCents"
+            ]
+          },
+          "autoUpdate": {
+            "description": "Indicates if the value of the property is updated while moving the slider.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves information about an object property: its allowed values, the properties it depends on, its default, and its documentation. Identify the property's owner with 'object' (an existing object), 'objectType' (an object type name), or 'classId'. Note that this function does not return the value of a property. To retrieve the value of a property, see \\ref ak_wwise_core_object_get and \\ref waapi_query_return.",
+  "examples": [
+    {
+      "args": {
+        "property": "NormalOrShuffle",
+        "objectType": "RandomSequenceContainer"
+      },
+      "options": {
+        "return": [
+          "name",
+          "default",
+          "restriction",
+          "dependencies",
+          "documentation"
+        ]
+      },
+      "description": "Retrieves the values a property accepts without needing an instance of the type. 'restriction' lists each allowed value with its display name, 'dependencies' lists the properties that must be set first for this one to apply, and 'documentation' explains what the values mean. The 'return' option keeps the reply to those.",
+      "title": "Finding the allowed values of a property, by object type",
+      "result": {
+        "name": "NormalOrShuffle",
+        "documentation": "## Random type\n\n* **Standard**: Keeps the pool of objects within the container intact.\n* **Shuffle**: Removes objects from the pool after they have been played.",
+        "dependencies": [
+          {
+            "type": "property",
+            "property": "RandomOrSequence",
+            "action": "Show",
+            "context": "Self",
+            "conditions": [
+              {
+                "restriction": {
+                  "type": "enum",
+                  "values": [
+                    {
+                      "displayName": "1",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "restriction": {
+          "type": "enum",
+          "values": [
+            {
+              "displayName": "Shuffle",
+              "value": 0
+            },
+            {
+              "displayName": "Standard",
+              "value": 1
+            }
+          ]
+        },
+        "default": 1
+      }
+    },
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MySound",
+        "property": "Volume"
+      },
+      "description": "Retrieves information about a property, using an object that already exists rather than a type name or a class ID.",
+      "title": "Retrieving information about a property of an existing object",
+      "result": {
+        "name": "Volume",
+        "type": "Real64",
+        "restriction": {
+          "type": "range",
+          "min": -200,
+          "max": 200
+        },
+        "default": 0
+      }
+    },
+    {
+      "args": {
+        "property": "Volume",
+        "classId": 65552
+      },
+      "description": "Retrieves information about an object property, using the class ID of the object type.",
+      "title": "Retrieving information about an object property",
+      "result": {
+        "name": "Volume",
+        "type": "Real64",
+        "display": {
+          "name": "Voice Volume",
+          "index": 1816,
+          "shortName": "Volume",
+          "group": "Voice",
+          "category": "General"
+        },
+        "dependencies": [],
+        "dependents": [],
+        "audioEngineId": 0,
+        "restriction": {
+          "type": "range",
+          "min": -200,
+          "max": 200
+        },
+        "default": 0,
+        "supports": {
+          "rtpc": "Additive",
+          "randomizer": true,
+          "unlink": true
+        },
+        "ui": {
+          "value": {
+            "min": -96,
+            "max": 12,
+            "decimals": 1,
+            "step": 1,
+            "fine": 0.1,
+            "infinity": 0
+          },
+          "displayAs": {
+            "lrMix": false,
+            "musicNote": false,
+            "bitfield": false
+          },
+          "dataMeaning": "Decibels",
+          "autoUpdate": false
+        }
+      }
+    }
+  ]
+}

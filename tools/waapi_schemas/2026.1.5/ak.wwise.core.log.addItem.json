@@ -1,0 +1,54 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "description": "The channel on which to add the message. Default is 'general'.",
+        "$ref": "waapi_definitions.json#/definitions/logCentralChannel"
+      },
+      "message": {
+        "description": "The text of the message to add.",
+        "type": "string"
+      },
+      "severity": {
+        "description": "The severity of the message to add. Default is 'Message'.",
+        "$ref": "waapi_definitions.json#/definitions/logCentralSeverity"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "message"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Adds a new item to the logs on the specified channel.",
+  "examples": [
+    {
+      "args": {
+        "message": "This is a message."
+      },
+      "description": "Adds a message to the logs on channel 'general'.",
+      "title": "Adding a message to the logs",
+      "result": {}
+    },
+    {
+      "args": {
+        "channel": "soundbankGenerate",
+        "message": "This is a warning.",
+        "severity": "Warning"
+      },
+      "description": "Adds a warning to the logs on channel 'soundbankGenerate'.",
+      "title": "Adding a warning to the SoundBank Generation channel",
+      "result": {}
+    }
+  ]
+}

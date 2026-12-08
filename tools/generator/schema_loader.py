@@ -2,12 +2,27 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from .config import ENDPOINT_VERSIONS, SCHEMA_DIRS
+from .config import (
+    ENDPOINT_VERSIONS,
+    OBJECT_RETURN_OPTIONS_REF,
+    OBJECT_RETURN_REF,
+    SCHEMA_DIRS,
+)
+
+# Shared definition files (relative to a version dir's Definitions/). Keys are
+# unique across these files, so a fixed search order is safe.
+DEFINITION_FILENAMES = (
+    "waapi_definitions.json",
+    "common_definitions.json",
+    "waapi_ui_definitions.json",
+    "wafm_definitions.json",
+)
 
 
 def _build_ref_uri_map() -> Dict[str, str]:
@@ -208,6 +223,36 @@ def doc_lines(text: str, prefix: str = "") -> List[str]:
     return out
 
 
+# Schema keys whose `required` lists must be tolerant of older Wwise versions: a
+# response/payload field is only required (non-Option) if every version requires
+# it. Args/options are left canonical (latest) since they describe what we send.
+_RESPONSE_SCHEMA_KEYS = ("resultSchema", "responseSchema", "publishSchema")
+
+
+def _walk_required_intersect(a, b):
+    """Relax `a` in place so a field stays `required` only if `b` also requires it.
+
+    Recurse through `properties` and `items`. Fields present in `a` but absent in
+    `b` are left untouched (their parent's `required` list drops them).
+    """
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return
+    req = a.get("required")
+    if req:
+        req_b = set(b.get("required") or [])
+        a["required"] = [k for k in req if k in req_b]
+    pa = a.get("properties")
+    pb = b.get("properties")
+    if isinstance(pa, dict) and isinstance(pb, dict):
+        for k, sub_a in pa.items():
+            if k in pb:
+                _walk_required_intersect(sub_a, pb[k])
+    ia = a.get("items")
+    ib = b.get("items")
+    if isinstance(ia, dict) and isinstance(ib, dict):
+        _walk_required_intersect(ia, ib)
+
+
 class Schemas:
     def __init__(self, root: Path, fallback_roots=()):
         self.root = root
@@ -234,9 +279,34 @@ class Schemas:
 
     def load_endpoint(self, uri: str) -> dict:
         if uri not in self._endpoints:
-            self._endpoints[uri] = json.loads(
-                self._find_file(f"{uri}.json").read_text()
-            )
+            doc = json.loads(self._find_file(f"{uri}.json").read_text())
+            # Dereference top-level response/publish `$ref` into a deep copy so
+            # the requiredness intersection below can reach them. objectReturn
+            # refs are left intact: gen_endpoint_file detects them via `$ref`
+            # and emits an all-Option WwiseObject.
+            for key in _RESPONSE_SCHEMA_KEYS:
+                sch = doc.get(key)
+                if (
+                    isinstance(sch, dict)
+                    and "$ref" in sch
+                    and sch["$ref"] not in (OBJECT_RETURN_REF, OBJECT_RETURN_OPTIONS_REF)
+                ):
+                    resolved = self.resolve(sch["$ref"], doc)
+                    if resolved is not None:
+                        doc[key] = copy.deepcopy(resolved)
+            for fb in self.fallback_roots:
+                older_path = fb / f"{uri}.json"
+                if not older_path.exists():
+                    continue
+                older = json.loads(older_path.read_text())
+                for key in _RESPONSE_SCHEMA_KEYS:
+                    a = doc.get(key)
+                    b = older.get(key)
+                    if isinstance(b, dict) and "$ref" in b:
+                        b = self.resolve(b["$ref"], older)
+                    if isinstance(a, dict) and isinstance(b, dict):
+                        _walk_required_intersect(a, b)
+            self._endpoints[uri] = doc
         return self._endpoints[uri]
 
     @staticmethod
@@ -263,7 +333,43 @@ class Schemas:
         node = self._walk(doc, pointer)
         if node is None and local_root is not None:
             node = self._walk(local_root, pointer)
+        if node is None and pointer.startswith("/definitions/"):
+            # A local ref inside a schema pulled from a definitions file is
+            # relative to that file, not to the endpoint doc (e.g. 2026 moved
+            # captureLog.itemAdded's publishSchema to a `$ref` whose nested
+            # fields still use `#/definitions/gameObject`).
+            for fname in DEFINITION_FILENAMES:
+                try:
+                    defs = self.load_definitions(fname)
+                except (OSError, ValueError):
+                    continue
+                node = self._walk(defs, pointer)
+                if node is not None:
+                    break
         return node
+
+    def normalize_ref(self, ref: str, doc: dict, local_root=None):
+        """Return the file-qualified form of a local `#/definitions/X` ref that
+        resolves against a definitions file, or None.
+
+        REF_TYPES overrides are keyed on file-qualified refs (e.g.
+        `waapi_definitions.json#/definitions/gameObject`), but 2026+ emits some
+        as local refs. This lets callers re-check the override."""
+        fname, _, pointer = ref.partition("#")
+        if fname or not pointer.startswith("/definitions/"):
+            return None
+        if self._walk(doc, pointer) is not None:
+            return None
+        if local_root is not None and self._walk(local_root, pointer) is not None:
+            return None
+        for fname in DEFINITION_FILENAMES:
+            try:
+                defs = self.load_definitions(fname)
+            except (OSError, ValueError):
+                continue
+            if self._walk(defs, pointer) is not None:
+                return f"{fname}#{pointer}"
+        return None
 
 
 class Ctx:

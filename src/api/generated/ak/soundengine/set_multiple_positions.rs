@@ -7,7 +7,7 @@ use crate::api::generated::primitives::*;
 
 /// Arguments for `ak.soundengine.setMultiplePositions`.
 ///
-/// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. See `AK::SoundEngine::SetMultiplePositions`.
+/// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. When used with Rooms and Portals, keep all positions in the same Room. See `AK::SoundEngine::SetMultiplePositions`.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct SoundengineSetMultiplePositionsArgs {
     /// Game Object identifier.

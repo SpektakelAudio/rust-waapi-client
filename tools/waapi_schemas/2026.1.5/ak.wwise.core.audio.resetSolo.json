@@ -1,0 +1,27 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Unsolo all soloed objects.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Unsolo all soloed objects in Wwise.",
+      "title": "Unsolo all objects",
+      "result": {}
+    }
+  ]
+}

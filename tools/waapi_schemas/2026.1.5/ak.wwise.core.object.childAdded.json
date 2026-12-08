@@ -1,0 +1,35 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every child being added.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when an object is added as a child to another object. See \\ref ak_wwise_core_object_structurechanged to receive changes in batch.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "The parent object to which the object is added.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "child": {
+        "description": "The newly added child object.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "child",
+      "parent"
+    ]
+  }
+}

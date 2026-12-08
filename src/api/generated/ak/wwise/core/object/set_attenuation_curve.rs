@@ -10,8 +10,6 @@ use crate::api::generated::primitives::*;
 /// Sets the specified attenuation curve for a given attenuation object.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetAttenuationCurveArgs {
-    /// The attenuation curve.
-    pub points: Vec<CurvePoint2D>,
     /// The ID (GUID), name, or path of attenuation object.
     pub object: ObjectRef,
     /// The ID (GUID) or unique name of the platform to set curves. Set to null-guid for unlinked curve.
@@ -20,6 +18,8 @@ pub struct CoreObjectSetAttenuationCurveArgs {
     /// The type of attenuation curve.
     #[serde(rename = "curveType")]
     pub curve_type: AttenuationCurveType,
+    /// The attenuation curve.
+    pub points: Vec<CurvePoint2D>,
     /// Defines if the curve has no points, has its own set of points, uses those of the VolumeDryUsage curve, or uses the global curve defined in the Project Settings.
     #[serde(rename = "use")]
     pub use_: AttenuationCurveUse,

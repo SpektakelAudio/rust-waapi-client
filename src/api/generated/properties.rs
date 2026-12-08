@@ -69,6 +69,8 @@ pub enum Property {
     AutoDetectThresholdLow,
     /// `AutoDetectThresholdMedium` (Property) (`Real64`).
     AutoDetectThresholdMedium,
+    /// `AutoDucking` (ObjectList).
+    AutoDucking,
     /// `AutoSoundBankAllEvents` (Property) (`bool`).
     AutoSoundBankAllEvents,
     /// `AutoSoundBankEnabled` (Property) (`bool`).
@@ -173,12 +175,18 @@ pub enum Property {
     DestinationContextObject,
     /// `DestinationContextType` (Property) (`int16`).
     DestinationContextType,
+    /// `DestinationFadeIn` (Reference).
+    DestinationFadeIn,
     /// `DestinationJumpPositionPreset` (Property) (`int16`).
     DestinationJumpPositionPreset,
     /// `DestinationPlaylistJumpTo` (Property) (`int16`).
     DestinationPlaylistJumpTo,
     /// `DontPlayAgainTime` (Property) (`Real64`).
     DontPlayAgainTime,
+    /// `DuckedBus` (Reference).
+    DuckedBus,
+    /// `DuckingVolume` (Property) (`Real64`, `Decibels`).
+    DuckingVolume,
     /// `Duration` (Property) (`Uint32`).
     Duration,
     /// `Effect` (Property) (`string`).
@@ -435,6 +443,8 @@ pub enum Property {
     JumpToCustomCueMatchMode,
     /// `JumpToCustomCueMatchName` (Property) (`string`).
     JumpToCustomCueMatchName,
+    /// `JumpToPlaylistItem` (Reference).
+    JumpToPlaylistItem,
     /// `LRMix` (Property) (`Real64`).
     LRMix,
     /// `Label` (Property) (`string`).
@@ -777,7 +787,7 @@ pub enum Property {
     SeekToMarker,
     /// `SeekType` (Property) (`int16`).
     SeekType,
-    /// `Segment` (Reference).
+    /// `Segment` (Property) (`string`).
     Segment,
     /// `Sequences` (ObjectList).
     Sequences,
@@ -845,6 +855,8 @@ pub enum Property {
     SourceContextType,
     /// `SourceControlGeneratedFiles` (Property) (`bool`).
     SourceControlGeneratedFiles,
+    /// `SourceFadeOut` (Reference).
+    SourceFadeOut,
     /// `SourceLanguage` (Property) (`string`).
     SourceLanguage,
     /// `SourceType` (Property) (`string`).
@@ -859,6 +871,8 @@ pub enum Property {
     State,
     /// `StateGroup` (Property) (`string`).
     StateGroup,
+    /// `StateGroups` (ObjectList).
+    StateGroups,
     /// `StatePropertyUsage` (Property) (`int16`).
     StatePropertyUsage,
     /// `Stingers` (ObjectList).
@@ -881,6 +895,8 @@ pub enum Property {
     TargetName,
     /// `TargetObject` (Reference).
     TargetObject,
+    /// `TargetProp` (Property) (`int32`).
+    TargetProp,
     /// `TargetType` (Property) (`int16`).
     TargetType,
     /// `Tempo` (Property) (`Real64`).
@@ -903,6 +919,14 @@ pub enum Property {
     TimeSignatureUpper,
     /// `TrackSequenceSwitch` (Reference).
     TrackSequenceSwitch,
+    /// `TrackType` (Property) (`int16`).
+    TrackType,
+    /// `TransitionFadeIn` (Reference).
+    TransitionFadeIn,
+    /// `TransitionFadeOut` (Reference).
+    TransitionFadeOut,
+    /// `TransitionObject` (Reference).
+    TransitionObject,
     /// `TransitionRoot` (Reference).
     TransitionRoot,
     /// `Trigger` (Property) (`string`).
@@ -1029,6 +1053,7 @@ impl Property {
             Self::AutoDetectThresholdHigh => "AutoDetectThresholdHigh",
             Self::AutoDetectThresholdLow => "AutoDetectThresholdLow",
             Self::AutoDetectThresholdMedium => "AutoDetectThresholdMedium",
+            Self::AutoDucking => "AutoDucking",
             Self::AutoSoundBankAllEvents => "AutoSoundBankAllEvents",
             Self::AutoSoundBankEnabled => "AutoSoundBankEnabled",
             Self::BeginTrimOffset => "BeginTrimOffset",
@@ -1081,9 +1106,12 @@ impl Property {
             Self::Delay => "Delay",
             Self::DestinationContextObject => "DestinationContextObject",
             Self::DestinationContextType => "DestinationContextType",
+            Self::DestinationFadeIn => "DestinationFadeIn",
             Self::DestinationJumpPositionPreset => "DestinationJumpPositionPreset",
             Self::DestinationPlaylistJumpTo => "DestinationPlaylistJumpTo",
             Self::DontPlayAgainTime => "DontPlayAgainTime",
+            Self::DuckedBus => "DuckedBus",
+            Self::DuckingVolume => "DuckingVolume",
             Self::Duration => "Duration",
             Self::Effect => "Effect",
             Self::EffectClassID => "EffectClassID",
@@ -1212,6 +1240,7 @@ impl Property {
             Self::IsZeroLatency => "IsZeroLatency",
             Self::JumpToCustomCueMatchMode => "JumpToCustomCueMatchMode",
             Self::JumpToCustomCueMatchName => "JumpToCustomCueMatchName",
+            Self::JumpToPlaylistItem => "JumpToPlaylistItem",
             Self::LRMix => "LRMix",
             Self::Label => "Label",
             Self::LayerCrossFadeControlInput => "LayerCrossFadeControlInput",
@@ -1421,6 +1450,7 @@ impl Property {
             Self::SourceContextObject => "SourceContextObject",
             Self::SourceContextType => "SourceContextType",
             Self::SourceControlGeneratedFiles => "SourceControlGeneratedFiles",
+            Self::SourceFadeOut => "SourceFadeOut",
             Self::SourceLanguage => "SourceLanguage",
             Self::SourceType => "SourceType",
             Self::SpeakerPanning => "SpeakerPanning",
@@ -1428,6 +1458,7 @@ impl Property {
             Self::StartObject => "StartObject",
             Self::State => "State",
             Self::StateGroup => "StateGroup",
+            Self::StateGroups => "StateGroups",
             Self::StatePropertyUsage => "StatePropertyUsage",
             Self::Stingers => "Stingers",
             Self::SwitchBehavior => "SwitchBehavior",
@@ -1439,6 +1470,7 @@ impl Property {
             Self::TargetEffect => "TargetEffect",
             Self::TargetName => "TargetName",
             Self::TargetObject => "TargetObject",
+            Self::TargetProp => "TargetProp",
             Self::TargetType => "TargetType",
             Self::Tempo => "Tempo",
             Self::Time => "Time",
@@ -1450,6 +1482,10 @@ impl Property {
             Self::TimeSignatureLower => "TimeSignatureLower",
             Self::TimeSignatureUpper => "TimeSignatureUpper",
             Self::TrackSequenceSwitch => "TrackSequenceSwitch",
+            Self::TrackType => "TrackType",
+            Self::TransitionFadeIn => "TransitionFadeIn",
+            Self::TransitionFadeOut => "TransitionFadeOut",
+            Self::TransitionObject => "TransitionObject",
             Self::TransitionRoot => "TransitionRoot",
             Self::Trigger => "Trigger",
             Self::TrimBegin => "TrimBegin",
@@ -1531,6 +1567,7 @@ impl Property {
             Self::AutoDetectThresholdHigh => "@AutoDetectThresholdHigh",
             Self::AutoDetectThresholdLow => "@AutoDetectThresholdLow",
             Self::AutoDetectThresholdMedium => "@AutoDetectThresholdMedium",
+            Self::AutoDucking => "@AutoDucking",
             Self::AutoSoundBankAllEvents => "@AutoSoundBankAllEvents",
             Self::AutoSoundBankEnabled => "@AutoSoundBankEnabled",
             Self::BeginTrimOffset => "@BeginTrimOffset",
@@ -1583,9 +1620,12 @@ impl Property {
             Self::Delay => "@Delay",
             Self::DestinationContextObject => "@DestinationContextObject",
             Self::DestinationContextType => "@DestinationContextType",
+            Self::DestinationFadeIn => "@DestinationFadeIn",
             Self::DestinationJumpPositionPreset => "@DestinationJumpPositionPreset",
             Self::DestinationPlaylistJumpTo => "@DestinationPlaylistJumpTo",
             Self::DontPlayAgainTime => "@DontPlayAgainTime",
+            Self::DuckedBus => "@DuckedBus",
+            Self::DuckingVolume => "@DuckingVolume",
             Self::Duration => "@Duration",
             Self::Effect => "@Effect",
             Self::EffectClassID => "@EffectClassID",
@@ -1714,6 +1754,7 @@ impl Property {
             Self::IsZeroLatency => "@IsZeroLatency",
             Self::JumpToCustomCueMatchMode => "@JumpToCustomCueMatchMode",
             Self::JumpToCustomCueMatchName => "@JumpToCustomCueMatchName",
+            Self::JumpToPlaylistItem => "@JumpToPlaylistItem",
             Self::LRMix => "@LRMix",
             Self::Label => "@Label",
             Self::LayerCrossFadeControlInput => "@LayerCrossFadeControlInput",
@@ -1923,6 +1964,7 @@ impl Property {
             Self::SourceContextObject => "@SourceContextObject",
             Self::SourceContextType => "@SourceContextType",
             Self::SourceControlGeneratedFiles => "@SourceControlGeneratedFiles",
+            Self::SourceFadeOut => "@SourceFadeOut",
             Self::SourceLanguage => "@SourceLanguage",
             Self::SourceType => "@SourceType",
             Self::SpeakerPanning => "@SpeakerPanning",
@@ -1930,6 +1972,7 @@ impl Property {
             Self::StartObject => "@StartObject",
             Self::State => "@State",
             Self::StateGroup => "@StateGroup",
+            Self::StateGroups => "@StateGroups",
             Self::StatePropertyUsage => "@StatePropertyUsage",
             Self::Stingers => "@Stingers",
             Self::SwitchBehavior => "@SwitchBehavior",
@@ -1941,6 +1984,7 @@ impl Property {
             Self::TargetEffect => "@TargetEffect",
             Self::TargetName => "@TargetName",
             Self::TargetObject => "@TargetObject",
+            Self::TargetProp => "@TargetProp",
             Self::TargetType => "@TargetType",
             Self::Tempo => "@Tempo",
             Self::Time => "@Time",
@@ -1952,6 +1996,10 @@ impl Property {
             Self::TimeSignatureLower => "@TimeSignatureLower",
             Self::TimeSignatureUpper => "@TimeSignatureUpper",
             Self::TrackSequenceSwitch => "@TrackSequenceSwitch",
+            Self::TrackType => "@TrackType",
+            Self::TransitionFadeIn => "@TransitionFadeIn",
+            Self::TransitionFadeOut => "@TransitionFadeOut",
+            Self::TransitionObject => "@TransitionObject",
             Self::TransitionRoot => "@TransitionRoot",
             Self::Trigger => "@Trigger",
             Self::TrimBegin => "@TrimBegin",
@@ -2075,6 +2123,7 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "AutoDetectThresholdHigh" => Ok(Property::AutoDetectThresholdHigh),
                     "AutoDetectThresholdLow" => Ok(Property::AutoDetectThresholdLow),
                     "AutoDetectThresholdMedium" => Ok(Property::AutoDetectThresholdMedium),
+                    "AutoDucking" => Ok(Property::AutoDucking),
                     "AutoSoundBankAllEvents" => Ok(Property::AutoSoundBankAllEvents),
                     "AutoSoundBankEnabled" => Ok(Property::AutoSoundBankEnabled),
                     "BeginTrimOffset" => Ok(Property::BeginTrimOffset),
@@ -2129,9 +2178,12 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "Delay" => Ok(Property::Delay),
                     "DestinationContextObject" => Ok(Property::DestinationContextObject),
                     "DestinationContextType" => Ok(Property::DestinationContextType),
+                    "DestinationFadeIn" => Ok(Property::DestinationFadeIn),
                     "DestinationJumpPositionPreset" => Ok(Property::DestinationJumpPositionPreset),
                     "DestinationPlaylistJumpTo" => Ok(Property::DestinationPlaylistJumpTo),
                     "DontPlayAgainTime" => Ok(Property::DontPlayAgainTime),
+                    "DuckedBus" => Ok(Property::DuckedBus),
+                    "DuckingVolume" => Ok(Property::DuckingVolume),
                     "Duration" => Ok(Property::Duration),
                     "Effect" => Ok(Property::Effect),
                     "EffectClassID" => Ok(Property::EffectClassID),
@@ -2266,6 +2318,7 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "IsZeroLatency" => Ok(Property::IsZeroLatency),
                     "JumpToCustomCueMatchMode" => Ok(Property::JumpToCustomCueMatchMode),
                     "JumpToCustomCueMatchName" => Ok(Property::JumpToCustomCueMatchName),
+                    "JumpToPlaylistItem" => Ok(Property::JumpToPlaylistItem),
                     "LRMix" => Ok(Property::LRMix),
                     "Label" => Ok(Property::Label),
                     "LayerCrossFadeControlInput" => Ok(Property::LayerCrossFadeControlInput),
@@ -2501,6 +2554,7 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "SourceContextObject" => Ok(Property::SourceContextObject),
                     "SourceContextType" => Ok(Property::SourceContextType),
                     "SourceControlGeneratedFiles" => Ok(Property::SourceControlGeneratedFiles),
+                    "SourceFadeOut" => Ok(Property::SourceFadeOut),
                     "SourceLanguage" => Ok(Property::SourceLanguage),
                     "SourceType" => Ok(Property::SourceType),
                     "SpeakerPanning" => Ok(Property::SpeakerPanning),
@@ -2510,6 +2564,7 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "StartObject" => Ok(Property::StartObject),
                     "State" => Ok(Property::State),
                     "StateGroup" => Ok(Property::StateGroup),
+                    "StateGroups" => Ok(Property::StateGroups),
                     "StatePropertyUsage" => Ok(Property::StatePropertyUsage),
                     "Stingers" => Ok(Property::Stingers),
                     "SwitchBehavior" => Ok(Property::SwitchBehavior),
@@ -2521,6 +2576,7 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "TargetEffect" => Ok(Property::TargetEffect),
                     "TargetName" => Ok(Property::TargetName),
                     "TargetObject" => Ok(Property::TargetObject),
+                    "TargetProp" => Ok(Property::TargetProp),
                     "TargetType" => Ok(Property::TargetType),
                     "Tempo" => Ok(Property::Tempo),
                     "Time" => Ok(Property::Time),
@@ -2532,6 +2588,10 @@ impl<'de> serde::Deserialize<'de> for Property {
                     "TimeSignatureLower" => Ok(Property::TimeSignatureLower),
                     "TimeSignatureUpper" => Ok(Property::TimeSignatureUpper),
                     "TrackSequenceSwitch" => Ok(Property::TrackSequenceSwitch),
+                    "TrackType" => Ok(Property::TrackType),
+                    "TransitionFadeIn" => Ok(Property::TransitionFadeIn),
+                    "TransitionFadeOut" => Ok(Property::TransitionFadeOut),
+                    "TransitionObject" => Ok(Property::TransitionObject),
                     "TransitionRoot" => Ok(Property::TransitionRoot),
                     "Trigger" => Ok(Property::Trigger),
                     "TrimBegin" => Ok(Property::TrimBegin),

@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the streaming media at a specific profiler capture time. This data can also be found in the Advanced Profiler, under the Streams tab. To ensure the Streams data is received, see `ak.wwise.core.profiler.enableProfilerData`.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetStreamedMediaArgs {
-    /// Time in milliseconds to query for media, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for streamed media data.
     pub time: CursorTime,
 }
 

@@ -10,11 +10,11 @@ use crate::api::generated::primitives::*;
 /// Sets the State Group objects associated with an object. Note, this will remove any previously associated State Group.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetStateGroupsArgs {
+    /// The ID (GUID), name, or path of the object to which to add a State Group.
+    pub object: ObjectRef,
     /// An array of State Group objects to set.
     #[serde(rename = "stateGroups")]
     pub state_groups: Vec<ObjectRef>,
-    /// The ID (GUID), name, or path of the object to which to add a State Group.
-    pub object: ObjectRef,
 }
 
 impl CoreObjectSetStateGroupsArgs {

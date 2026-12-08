@@ -10,11 +10,11 @@ use crate::api::generated::primitives::*;
 /// Generate a WAV file playing a tone with a simple envelope and save it to the specified location. This is provided as a utility to generate test WAV files.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct DebugGenerateToneWavArgs {
-    /// File path to write the generated WAV file. This path normally uses the file extension WAV.
-    pub path: String,
     /// Channel configuration of the audio file. Default is 1.0. Please use the silence waveform for the ambisonics configurations, as the other tone signals will be incompatible with the format.
     #[serde(rename = "channelConfig", skip_serializing_if = "Option::is_none")]
     pub channel_config: Option<ToneChannelConfig>,
+    /// File path to write the generated WAV file. This path normally uses the file extension WAV.
+    pub path: String,
     /// Bit depth of the audio file. Default is int16.
     #[serde(rename = "bitDepth", skip_serializing_if = "Option::is_none")]
     pub bit_depth: Option<ToneBitDepth>,

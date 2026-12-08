@@ -22,7 +22,7 @@
 //! | `ak.wwise.core.object.get` | [`WwiseCoreObjectClient::get`](crate::api::blocking_clients::WwiseCoreObjectClient::get) | [`CoreObjectGetArgs`], [`CoreObjectGetOptions`], [`CoreObjectGetResponse`] |
 //! | `ak.wwise.core.object.getAttenuationCurve` | [`WwiseCoreObjectClient::get_attenuation_curve`](crate::api::blocking_clients::WwiseCoreObjectClient::get_attenuation_curve) | [`CoreObjectGetAttenuationCurveArgs`], [`CoreObjectGetAttenuationCurveResponse`] |
 //! | `ak.wwise.core.object.getPropertyAndReferenceNames` | [`WwiseCoreObjectClient::get_property_and_reference_names`](crate::api::blocking_clients::WwiseCoreObjectClient::get_property_and_reference_names) | [`CoreObjectGetPropertyAndReferenceNamesArgs`], [`CoreObjectGetPropertyAndReferenceNamesResponse`] |
-//! | `ak.wwise.core.object.getPropertyInfo` | [`WwiseCoreObjectClient::get_property_info`](crate::api::blocking_clients::WwiseCoreObjectClient::get_property_info) | [`CoreObjectGetPropertyInfoArgs`], [`CoreObjectGetPropertyInfoResponse`] |
+//! | `ak.wwise.core.object.getPropertyInfo` | [`WwiseCoreObjectClient::get_property_info`](crate::api::blocking_clients::WwiseCoreObjectClient::get_property_info) | [`CoreObjectGetPropertyInfoArgs`], [`CoreObjectGetPropertyInfoOptions`], [`CoreObjectGetPropertyInfoResponse`] |
 //! | `ak.wwise.core.object.getTypes` | [`WwiseCoreObjectClient::get_types`](crate::api::blocking_clients::WwiseCoreObjectClient::get_types) | [`CoreObjectGetTypesResponse`] |
 //! | `ak.wwise.core.object.isLinked` | [`WwiseCoreObjectClient::is_linked`](crate::api::blocking_clients::WwiseCoreObjectClient::is_linked) | [`CoreObjectIsLinkedArgs`], [`CoreObjectIsLinkedResponse`] |
 //! | `ak.wwise.core.object.isPropertyEnabled` | [`WwiseCoreObjectClient::is_property_enabled`](crate::api::blocking_clients::WwiseCoreObjectClient::is_property_enabled) | [`CoreObjectIsPropertyEnabledArgs`], [`CoreObjectIsPropertyEnabledResponse`] |
@@ -34,6 +34,7 @@
 //! | `ak.wwise.core.object.preDeleted` | [`WwiseCoreObjectClient::subscribe_pre_deleted`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_pre_deleted) | [`CoreObjectPreDeletedPayload`], [`CoreObjectPreDeletedOptions`] |
 //! | `ak.wwise.core.object.propertyChanged` | [`WwiseCoreObjectClient::subscribe_property_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_property_changed) | [`CoreObjectPropertyChangedPayload`], [`CoreObjectPropertyChangedOptions`] |
 //! | `ak.wwise.core.object.referenceChanged` | [`WwiseCoreObjectClient::subscribe_reference_changed`](crate::api::blocking_clients::WwiseCoreObjectClient::subscribe_reference_changed) | [`CoreObjectReferenceChangedPayload`], [`CoreObjectReferenceChangedOptions`] |
+//! | `ak.wwise.core.object.searchProperties` | [`WwiseCoreObjectClient::search_properties`](crate::api::blocking_clients::WwiseCoreObjectClient::search_properties) | [`CoreObjectSearchPropertiesArgs`], [`CoreObjectSearchPropertiesOptions`], [`CoreObjectSearchPropertiesResponse`] |
 //! | `ak.wwise.core.object.set` | [`WwiseCoreObjectClient::set`](crate::api::blocking_clients::WwiseCoreObjectClient::set) | [`CoreObjectSetArgs`], [`CoreObjectSetItem`], [`CoreObjectSetOptions`], [`CoreObjectSetResponse`], [`CoreObjectSetObject`] |
 //! | `ak.wwise.core.object.setAttenuationCurve` | [`WwiseCoreObjectClient::set_attenuation_curve`](crate::api::blocking_clients::WwiseCoreObjectClient::set_attenuation_curve) | [`CoreObjectSetAttenuationCurveArgs`] |
 //! | `ak.wwise.core.object.setLinked` | [`WwiseCoreObjectClient::set_linked`](crate::api::blocking_clients::WwiseCoreObjectClient::set_linked) | [`CoreObjectSetLinkedArgs`] |
@@ -81,7 +82,10 @@ pub use get_property_and_reference_names::{
     CoreObjectGetPropertyAndReferenceNamesArgs, CoreObjectGetPropertyAndReferenceNamesResponse,
 };
 mod get_property_info;
-pub use get_property_info::{CoreObjectGetPropertyInfoArgs, CoreObjectGetPropertyInfoResponse};
+pub use get_property_info::{
+    CoreObjectGetPropertyInfoArgs, CoreObjectGetPropertyInfoOptions,
+    CoreObjectGetPropertyInfoResponse,
+};
 mod get_types;
 pub use get_types::CoreObjectGetTypesResponse;
 mod is_linked;
@@ -106,6 +110,11 @@ mod property_changed;
 pub use property_changed::{CoreObjectPropertyChangedOptions, CoreObjectPropertyChangedPayload};
 mod reference_changed;
 pub use reference_changed::{CoreObjectReferenceChangedOptions, CoreObjectReferenceChangedPayload};
+mod search_properties;
+pub use search_properties::{
+    CoreObjectSearchPropertiesArgs, CoreObjectSearchPropertiesOptions,
+    CoreObjectSearchPropertiesResponse,
+};
 mod set;
 pub use set::{
     CoreObjectSetArgs, CoreObjectSetItem, CoreObjectSetObject, CoreObjectSetOptions,

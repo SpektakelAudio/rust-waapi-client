@@ -1,0 +1,141 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of attenuation object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform to get curves. Set to null-guid for unlinked reference.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "curveType": {
+        "description": "Type of attenuation curve.",
+        "type": "string",
+        "enum": [
+          "VolumeDryUsage",
+          "VolumeWetGameUsage",
+          "VolumeWetUserUsage",
+          "LowPassFilterUsage",
+          "HighPassFilterUsage",
+          "DualShelfUsage",
+          "SpreadUsage",
+          "FocusUsage",
+          "ObstructionVolumeUsage",
+          "ObstructionHPFUsage",
+          "ObstructionLPFUsage",
+          "ObstructionDSFUsage",
+          "OcclusionVolumeUsage",
+          "OcclusionHPFUsage",
+          "OcclusionLPFUsage",
+          "OcclusionDSFUsage",
+          "DiffractionVolumeUsage",
+          "DiffractionHPFUsage",
+          "DiffractionLPFUsage",
+          "DiffractionDSFUsage",
+          "TransmissionVolumeUsage",
+          "TransmissionHPFUsage",
+          "TransmissionLPFUsage",
+          "TransmissionDSFUsage"
+        ]
+      }
+    },
+    "required": [
+      "object",
+      "curveType"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "curveType": {
+        "description": "Name of attenuation curve.",
+        "type": "string",
+        "enum": [
+          "VolumeDryUsage",
+          "VolumeWetGameUsage",
+          "VolumeWetUserUsage",
+          "LowPassFilterUsage",
+          "HighPassFilterUsage",
+          "DualShelfUsage",
+          "SpreadUsage",
+          "FocusUsage",
+          "ObstructionVolumeUsage",
+          "ObstructionHPFUsage",
+          "ObstructionLPFUsage",
+          "ObstructionDSFUsage",
+          "OcclusionVolumeUsage",
+          "OcclusionHPFUsage",
+          "OcclusionLPFUsage",
+          "OcclusionDSFUsage",
+          "DiffractionVolumeUsage",
+          "DiffractionHPFUsage",
+          "DiffractionLPFUsage",
+          "DiffractionDSFUsage",
+          "TransmissionVolumeUsage",
+          "TransmissionHPFUsage",
+          "TransmissionLPFUsage",
+          "TransmissionDSFUsage"
+        ]
+      },
+      "points": {
+        "description": "The attenuation curve.",
+        "$ref": "waapi_definitions.json#/definitions/pointsDefinition"
+      },
+      "use": {
+        "description": "Defines whether the curve has no points, has its own set of points, uses those of the VolumeDryUsage curve, or uses the global curve defined in the Project Settings.",
+        "type": "string",
+        "enum": [
+          "None",
+          "Custom",
+          "UseVolumeDry",
+          "UseProject"
+        ]
+      }
+    }
+  },
+  "description": "Gets the specified attenuation curve for a given attenuation object.",
+  "examples": [
+    {
+      "args": {
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "platform": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "curveType": "VolumeDryUsage"
+      },
+      "description": "Gets the \"curve\" from an object specified by \"object\".",
+      "title": "Getting an attenuation curve of an object",
+      "result": {
+        "curveType": "VolumeDryUsage",
+        "points": [
+          {
+            "shape": "Exp3",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "shape": "SCurve",
+            "x": 30,
+            "y": -3
+          },
+          {
+            "shape": "Log1",
+            "x": 60,
+            "y": -5
+          },
+          {
+            "shape": "Linear",
+            "x": 100,
+            "y": -200
+          }
+        ],
+        "use": "Custom"
+      }
+    }
+  ]
+}

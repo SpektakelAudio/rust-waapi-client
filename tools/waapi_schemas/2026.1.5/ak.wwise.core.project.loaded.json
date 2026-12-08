@@ -1,0 +1,13 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sent when the project has been successfully loaded.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

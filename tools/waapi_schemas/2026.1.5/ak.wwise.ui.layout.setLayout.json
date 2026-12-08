@@ -1,0 +1,46 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "The name of the layout to register.",
+        "type": "string"
+      },
+      "layout": {
+        "description": "The layout description in JSON format.",
+        "$ref": "waapi_ui_definitions.json#/definitions/LayoutEntity"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "layout"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Registers a new layout from a JSON format.",
+  "examples": [
+    {
+      "args": {
+        "name": "TemporaryLayout",
+        "layout": {
+          "Layout": {
+            "Name": "TemporaryLayout"
+          }
+        }
+      },
+      "description": "Registers a new layout from a JSON format.",
+      "title": "Register a new temporary layout",
+      "result": {}
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "description": "The channel to clear. Default is 'general'.",
+        "$ref": "waapi_definitions.json#/definitions/logCentralChannel"
+      }
+    },
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Clears the logs on the specified channel.",
+  "examples": [
+    {
+      "args": {
+        "channel": "general"
+      },
+      "description": "Clears the entire log on the channel 'general'.",
+      "title": "Clearing the general log.",
+      "result": {}
+    }
+  ]
+}

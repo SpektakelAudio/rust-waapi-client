@@ -1,0 +1,523 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "maxResults": {
+        "description": "The maximum number of results to return. If not specified, a maximum 50 files are returned.",
+        "type": "integer",
+        "minimum": 0
+      },
+      "databases": {
+        "description": "The list of databases to include. If not specified, all databases are included.",
+        "type": "array",
+        "items": {
+          "description": "The ID (GUID) or path of the database to include in the search. For the database representing the project originals, use the path '\\\\Databases\\\\Project Originals'.",
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      },
+      "filters": {
+        "description": "The list of filters to apply. When not specified, no filters are applied.",
+        "type": "array",
+        "items": {
+          "description": "The filter to apply to the search.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "The type of the filter.",
+              "type": "string",
+              "anyOf": [
+                {
+                  "description": "Filter by a specific field in the Media Pool. See ak.core.mediaPool.getFields for the list of supported fields.",
+                  "enum": [
+                    "field"
+                  ]
+                },
+                {
+                  "description": "Filter by description of the desired audio content. You can also specify a weight for the filter.",
+                  "enum": [
+                    "audioDescription"
+                  ]
+                },
+                {
+                  "description": "Filter by audio similarity, which find files that are similar to the audio file at the specified path. You can also specify a weight for the filter.",
+                  "enum": [
+                    "audioSimilarity"
+                  ]
+                }
+              ]
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "description": "The value to which to compare the field if the field is a text value.",
+                  "type": "string"
+                },
+                {
+                  "description": "The value to which to compare the field if the field is a numeric value.",
+                  "type": "number"
+                },
+                {
+                  "description": "The description text to use when the filter type is audio description.",
+                  "type": "string"
+                },
+                {
+                  "description": "The path to an audio file when the filter type is audio similarity.",
+                  "type": "string"
+                }
+              ]
+            },
+            "field": {
+              "description": "The name of the field by which to filter. Possible fields include standard WAV fields, file system fields, extracted audio features, and metadata fields from the IXML chunk. The supported fields depend on files in the Media Pool databases. See ak.core.mediaPool.getFields for the list of supported fields. Use this property when the type is 'field'.",
+              "$ref": "waapi_definitions.json#/definitions/mediaPoolField"
+            },
+            "operator": {
+              "description": "The type of operator to use to evaluate a field value. Supported operators vary by field type (numeric or text). Use this property when the type is 'field'.",
+              "type": "string",
+              "oneOf": [
+                {
+                  "description": "The field value is exactly equal to the specified value.",
+                  "enum": [
+                    "equals"
+                  ]
+                },
+                {
+                  "description": "The field value is not equal to the specified value.",
+                  "enum": [
+                    "notEquals"
+                  ]
+                },
+                {
+                  "description": "The field value contains the specified text (case-sensitive). Text value only.",
+                  "enum": [
+                    "contains"
+                  ]
+                },
+                {
+                  "description": "The field value begins with the specified text. Text value only.",
+                  "enum": [
+                    "startsWith"
+                  ]
+                },
+                {
+                  "description": "The field value ends with the specified text. Text value only.",
+                  "enum": [
+                    "endsWith"
+                  ]
+                },
+                {
+                  "description": "The field value matches the specified regular expression. Text value only.",
+                  "enum": [
+                    "matchesRegex"
+                  ]
+                },
+                {
+                  "description": "The numeric field value is less than the specified value. Numeric value only.",
+                  "enum": [
+                    "lessThan"
+                  ]
+                },
+                {
+                  "description": "The numeric field value is greater than the specified value. Numeric value only.",
+                  "enum": [
+                    "greaterThan"
+                  ]
+                },
+                {
+                  "description": "The numeric field value is less than or equal to the specified value. Numeric value only.",
+                  "enum": [
+                    "lessThanOrEqual"
+                  ]
+                },
+                {
+                  "description": "The numeric field value is greater than or equal to the specified value. Numeric value only.",
+                  "enum": [
+                    "greaterThanOrEqual"
+                  ]
+                }
+              ]
+            },
+            "weight": {
+              "description": "The weight of the filter. Normally as decimal value between 0 and 1. The higher the weight, the more important the filter is in the search results. If not specified, a default weight of 1 is used. The weight is only used for audio similarity filters.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        }
+      },
+      "searchText": {
+        "description": "The text for the fuzzy search in the Media Pool. The search is case-insensitive. When not specified, all files matching the specified filter and specified databases are returned.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The list of properties to return for each file. If not specified, the following properties are returned: 'Path', 'FileId', 'Db'.",
+        "type": "array",
+        "items": {
+          "description": "A property to return for each file. The name is case-sensitive. Not all properties are available for all files.",
+          "$ref": "waapi_definitions.json#/definitions/mediaPoolReturnOption"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The list of files matching the search criteria. Each file is represented as an object with properties defined by the options.",
+        "type": "array",
+        "items": {
+          "description": "A file in the Media Pool. The properties of the file depend on the options.",
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieve files from Media Pool. Use the return options to specify which properties of the files to return.",
+  "examples": [
+    {
+      "args": {
+        "databases": [
+          "{4BAA7169-B669-4FDC-8711-4E80202396EC}"
+        ]
+      },
+      "description": "Query the media with FootStep database id.",
+      "title": "Getting all files from a specific database in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_01.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{06E33651-DBB1-414E-9771-4969C3A9EF6E}"
+            },
+            "Db": {
+              "id": "{4BAA7169-B669-4FDC-8711-4E80202396EC}",
+              "name": "FootStep"
+            }
+          },
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_02.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{72FDEC4C-5E71-4551-8D74-C306E7BBF4B4}"
+            },
+            "Db": {
+              "id": "{4BAA7169-B669-4FDC-8711-4E80202396EC}",
+              "name": "FootStep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "databases": [
+          "\\Databases\\Project Originals"
+        ]
+      },
+      "description": "Query the media with Project Originals database id.",
+      "title": "Getting all files from the Project Originals database",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\MyProject\\Originals\\SFX\\Concrete_Footstep_01.wav",
+            "FileId": {
+              "dirId": "{00000000-0000-0000-0000-000000000000}",
+              "pathHash": "{2392B2A9-D4A0-4395-A867-57AE8901BC13}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "Project Originals"
+            }
+          },
+          {
+            "Path": "C:\\MyProject\\Originals\\SFX\\Concrete_Footstep_02.wav",
+            "FileId": {
+              "dirId": "{00000000-0000-0000-0000-000000000000}",
+              "pathHash": "{A460921E-24BF-45E1-A934-2336419AF936}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "Project Originals"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "searchText": "Concrete"
+      },
+      "description": "Performs a text search for the keyword 'Concrete' in the Media Pool.",
+      "title": "Searching the Media Pool for files with a specific keyword",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_01.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{E7A5D7C1-3B8F-4B7B-8E2E-1A2B3C4D5E6F}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          },
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_02.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{F3B9A1C5-8A7D-4C6E-9F3A-2B1C8D7E6F5A}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "filters": [
+          {
+            "type": "field",
+            "value": 5,
+            "field": "WAV/Duration",
+            "operator": "greaterThan"
+          }
+        ]
+      },
+      "description": "Retrieves audio files that are longer than 5 seconds.",
+      "title": "Filtering files by duration in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\Ambiance\\Ambiance_Forest_Long.wav",
+            "FileId": {
+              "dirId": "{CB54B90C-7237-4EF1-AF4F-09B9E9658415}",
+              "pathHash": "{A1B2C3D4-5678-9012-3456-789012345678}"
+            },
+            "Db": {
+              "id": "{12345678-ABCD-EFGH-IJKL-MNOPQRSTUVWX}",
+              "name": "Ambiance"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "filters": [
+          {
+            "type": "field",
+            "value": ".*_0[12]\\.wav$",
+            "field": "Filename",
+            "operator": "matchesRegex"
+          }
+        ]
+      },
+      "description": "Retrieves all files ending with '_01.wav' or '_02.wav' using a regex filter on the filename.",
+      "title": "Filtering files by regular expression in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_01.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{E7A5D7C1-3B8F-4B7B-8E2E-1A2B3C4D5E6F}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          },
+          {
+            "Path": "C:\\WAV\\Weapons\\Gun_Shot_02.wav",
+            "FileId": {
+              "dirId": "{B54C3A47-63D1-47AF-9F25-63E54A736970}",
+              "pathHash": "{B2C3D4E5-F6A7-B8C9-D0E1-F2A3B4C5D6E7}"
+            },
+            "Db": {
+              "id": "{ABCDEF12-3456-7890-ABCD-EF1234567890}",
+              "name": "Weapons"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "filters": [
+          {
+            "type": "audioDescription",
+            "value": "a powerful explosion with debris",
+            "weight": 0.8
+          }
+        ]
+      },
+      "description": "Searches for files that match the description 'a powerful explosion with debris'.",
+      "title": "Finding files by audio description in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\Explosions\\Explosion_Large_01.wav",
+            "FileId": {
+              "dirId": "{8FC88D05-3C6A-4692-933E-80AB2D9F4EB2}",
+              "pathHash": "{98765432-10FE-DCBA-9876-543210FEDCBA}"
+            },
+            "Db": {
+              "id": "{FEDCBA98-7654-3210-FEDC-BA9876543210}",
+              "name": "Explosions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "filters": [
+          {
+            "type": "audioSimilarity",
+            "value": "C:\\WAV\\FootStep\\Reference\\Wood_Creak_Reference.wav",
+            "weight": 1.0
+          }
+        ]
+      },
+      "description": "Searches for audio files that sound similar to a specified file.",
+      "title": "Finding files by audio similarity in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\Foley\\Wood_Creak_01.wav",
+            "FileId": {
+              "dirId": "{A7F1067B-72BD-42C8-9075-D3246E442E4D}",
+              "pathHash": "{CDEF1234-5678-90AB-CDEF-1234567890AB}"
+            },
+            "Db": {
+              "id": "{B9A8C7E6-D5F4-A3B2-C1E0-F9A8B7C6D5E4}",
+              "name": "Foley"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "maxResults": 3,
+        "searchText": "footstep"
+      },
+      "description": "Searches for 'footstep' but limits the returned results to the first 3 matches.",
+      "title": "Limiting the number of results in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_01.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{E7A5D7C1-3B8F-4B7B-8E2E-1A2B3C4D5E6F}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          },
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_02.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{32A1B2C3-4D5E-6F7A-8B9C-D0E1F2A3B4C5}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          },
+          {
+            "Path": "C:\\WAV\\FootStep\\Concrete\\Concrete_Footstep_03.wav",
+            "FileId": {
+              "dirId": "{9A69E8E4-0B62-4EB0-9B48-3F5F7C501A11}",
+              "pathHash": "{F3B9A1C5-8A7D-4C6E-9F3A-2B1C8D7E6F5A}"
+            },
+            "Db": {
+              "id": "{D8CFE25E-5600-4120-86BD-9079EFA32F98}",
+              "name": "FootStep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "searchText": "Gun"
+      },
+      "options": {
+        "return": [
+          "Filename",
+          "WAV/Duration",
+          "WAV/Sample Rate"
+        ]
+      },
+      "description": "Searches for files and returns only their filename, duration, and sample rate.",
+      "title": "Customizing the return values in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Filename": "Gun_Shot_01.wav",
+            "WAV/Duration": 0.85,
+            "WAV/Sample Rate": 48000
+          },
+          {
+            "Filename": "Gun_Shot_02.wav",
+            "WAV/Duration": 0.92,
+            "WAV/Sample Rate": 48000
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "databases": [
+          "\\Databases\\Project Originals"
+        ],
+        "filters": [
+          {
+            "type": "field",
+            "value": 2,
+            "field": "WAV/Channels",
+            "operator": "equals"
+          }
+        ],
+        "searchText": "wind"
+      },
+      "options": {
+        "return": [
+          "Path",
+          "WAV/Channel Configuration"
+        ]
+      },
+      "description": "Searches the 'Project Originals' database for stereo files with 'wind' in the name, and returns their path and channel configuration.",
+      "title": "Combining multiple filters with a custom return in the Media Pool",
+      "result": {
+        "return": [
+          {
+            "Path": "C:\\MyProject\\Originals\\SFX\\Ambiance_Wind_Stereo.wav",
+            "WAV/Channel Configuration": "2.0"
+          }
+        ]
+      }
+    }
+  ]
+}

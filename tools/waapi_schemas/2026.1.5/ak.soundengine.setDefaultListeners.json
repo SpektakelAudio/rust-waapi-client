@@ -1,0 +1,45 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "listeners": {
+        "description": "Array of listener game object IDs. Game objects must have been previously registered.",
+        "type": "array",
+        "maxItems": 4294967295,
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/gameObject"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "listeners"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the default active listeners for all subsequent game objects that are registered. See <tt>AK::SoundEngine::SetDefaultListeners</tt>.",
+  "examples": [
+    {
+      "args": {
+        "listeners": [
+          2233445,
+          5566778,
+          123456,
+          11222648
+        ]
+      },
+      "description": "Sets \"listeners\" as the list of default listeners.",
+      "return": {},
+      "title": "Setting the list of default listeners"
+    }
+  ]
+}

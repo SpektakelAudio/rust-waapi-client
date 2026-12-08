@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves active RTPCs at a specific profiler capture time.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetRtpCsArgs {
-    /// Time in milliseconds to query for RTPCs, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for RTPC data.
     pub time: CursorTime,
 }
 

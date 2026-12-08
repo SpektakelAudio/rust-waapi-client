@@ -1,0 +1,62 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "channelConfig": {
+        "description": "Channel configuration associated with volumeOffsets. Use <tt>AK::AkChannelConfig::Serialize</tt> to serialize the value.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "listener": {
+        "description": "Listener game object ID.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "spatialized": {
+        "description": "Spatialization toggle (true: enable spatialization, false: disable spatialization).",
+        "type": "boolean"
+      },
+      "volumeOffsets": {
+        "description": "Array of per-speaker volume offsets, in dB. See AkSpeakerVolumes.h for how to manipulate this array.",
+        "type": "array",
+        "maxItems": 4294967295,
+        "items": {
+          "description": "Per-speaker volume offset.",
+          "type": "number"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "listener",
+      "spatialized",
+      "channelConfig",
+      "volumeOffsets"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets a listener's spatialization parameters. This lets you define listener-specific volume offsets for each audio channel. See <tt>AK::SoundEngine::SetListenerSpatialization</tt>.",
+  "examples": [
+    {
+      "args": {
+        "channelConfig": 12546,
+        "listener": 555,
+        "spatialized": false,
+        "volumeOffsets": [
+          0,
+          -96.3
+        ]
+      },
+      "description": "Sets the spatialization for \"listener\" using \"volumeOffsets\" to pan to the left.",
+      "title": "Setting the listener spatialization",
+      "result": {}
+    }
+  ]
+}

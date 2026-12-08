@@ -1,0 +1,44 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every attenuation curve change.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when an attenuation curve is changed.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "curveType": {
+        "description": "The curve type that changed.",
+        "type": "string",
+        "enum": [
+          "VolumeDryUsage",
+          "VolumeWetGameUsage",
+          "VolumeWetUserUsage",
+          "LowPassFilterUsage",
+          "HighPassFilterUsage",
+          "SpreadUsage",
+          "FocusUsage"
+        ]
+      },
+      "attenuation": {
+        "description": "The attenuation object owning the curve.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "attenuation",
+      "curveType"
+    ]
+  }
+}

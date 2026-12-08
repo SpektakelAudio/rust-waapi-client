@@ -1,0 +1,42 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to set value.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "value": {
+        "description": "The new notes of the object.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the object's notes.",
+  "examples": [
+    {
+      "args": {
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "value": "This object's notes are set."
+      },
+      "description": "Sets the notes of the object defined by \"object\".",
+      "title": "Setting the notes of an object",
+      "result": {}
+    }
+  ]
+}

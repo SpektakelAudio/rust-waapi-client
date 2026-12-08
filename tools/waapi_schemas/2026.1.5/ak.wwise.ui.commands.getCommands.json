@@ -1,0 +1,28 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "commands": {
+        "description": "An array of command ids.",
+        "type": "array",
+        "items": {
+          "description": "Command ids which can be used with ak.wwise.ui.commands.execute.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Gets the list of commands.",
+  "examples": []
+}

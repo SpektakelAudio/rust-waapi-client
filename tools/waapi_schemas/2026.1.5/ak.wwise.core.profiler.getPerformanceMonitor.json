@@ -1,0 +1,102 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for Performance Monitor data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of Performance Monitor counters.",
+        "type": "array",
+        "items": {
+          "description": "Performance Monitor counter.",
+          "$ref": "#/definitions/performanceMonitorCounter"
+        }
+      }
+    },
+    "definitions": {
+      "performanceMonitorCounter": {
+        "description": "Performance Monitor counter values.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "unique Id of the counter.",
+            "type": "string"
+          },
+          "name": {
+            "description": "name of the counter as shown in Wwise Authoring.",
+            "type": "string"
+          },
+          "value": {
+            "description": "value of counter at given time.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "id",
+          "value"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the Performance Monitor statistics at a specific profiler capture time. See \\ref globalcountersids for the available counters.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "description": "Queries the Performance Monitor Counters in the current capture session at the latest capture time. For the purposes of this example only a subset of the returned counters are displayed.",
+      "title": "Querying the Performance Monitor at a point in time.",
+      "result": {
+        "return": [
+          {
+            "id": "CpuTotal",
+            "name": "cpuTotal",
+            "value": 2.21
+          },
+          {
+            "id": "VoicesPhysical",
+            "name": "voicesPhysical",
+            "value": 1
+          },
+          {
+            "id": "VoicesTotal",
+            "name": "voicesTotal",
+            "value": 2
+          },
+          {
+            "id": "ActiveTransitions",
+            "name": "Number of Transitions/Interpolations",
+            "value": 1
+          },
+          {
+            "id": "OutputPeak",
+            "name": "outputPeak",
+            "value": -37.5
+          }
+        ]
+      }
+    }
+  ]
+}

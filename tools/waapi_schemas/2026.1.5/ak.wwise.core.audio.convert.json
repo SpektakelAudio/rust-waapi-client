@@ -1,0 +1,86 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "platforms": {
+        "description": "An array of platforms. Each platform is an ID (GUID) or a unique name.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/platformArg"
+        }
+      },
+      "languages": {
+        "description": "An array of languages. Each language is a unique name.",
+        "type": "array",
+        "items": {
+          "description": "A language is a unique name.",
+          "$ref": "waapi_definitions.json#/definitions/languageArg"
+        }
+      },
+      "objects": {
+        "description": "An array of objects. Each object is an ID (GUID), name, or object path. ",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "objects",
+      "platforms",
+      "languages"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "errors": {
+        "description": "List of logged entries with associated messages and severities.",
+        "type": "array",
+        "items": {
+          "description": "Logged entry with severity and message.",
+          "type": "object",
+          "properties": {
+            "message": {
+              "description": "Message logged by the system (Error or warning).",
+              "type": "string"
+            },
+            "severity": {
+              "description": "Severity of the logged message.",
+              "$ref": "waapi_definitions.json#/definitions/logCentralSeverity"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Creates a converted audio file. When errors occur, this function returns a list of messages with corresponding levels of severity.",
+  "examples": [
+    {
+      "args": {
+        "platforms": [
+          "Windows"
+        ],
+        "languages": [
+          "SFX"
+        ],
+        "objects": [
+          "\\Containers\\Default Work Unit\\Hello"
+        ]
+      },
+      "description": "Converts the audio file of the specified object onto specified platforms and languages.",
+      "title": "Convert a WwiseObject",
+      "result": {
+        "errors": []
+      }
+    }
+  ]
+}

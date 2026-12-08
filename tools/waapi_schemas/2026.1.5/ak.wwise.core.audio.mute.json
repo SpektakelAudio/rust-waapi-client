@@ -1,0 +1,49 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "description": "Whether the object is muted or not.",
+        "type": "boolean"
+      },
+      "objects": {
+        "description": "An array of objects to mute.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "description": "The ID (GUID), name, or path of the object to mute.",
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "objects",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Mutes an object.",
+  "examples": [
+    {
+      "args": {
+        "value": true,
+        "objects": [
+          "\\Containers\\Default Work Unit\\Hello"
+        ]
+      },
+      "description": "Mutes the object specified by \"object\".",
+      "title": "Mute a WwiseObject",
+      "result": {}
+    }
+  ]
+}

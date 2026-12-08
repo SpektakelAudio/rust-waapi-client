@@ -1,0 +1,86 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "host": {
+        "description": "Host name. This value is required for Perforce.",
+        "type": "string"
+      },
+      "provider": {
+        "description": "Source control provider. Allowed values ​​are Perforce, any other source control supported or an empty string. An empty value is the equivalent of choosing No Control Source in the UI.",
+        "type": "string"
+      },
+      "server": {
+        "description": "Server name or address. Default value is localhost.",
+        "type": "string"
+      },
+      "port": {
+        "description": "Server port. This value is required for Perforce.",
+        "type": "string"
+      },
+      "username": {
+        "description": "User name. This value is required for Perforce.",
+        "type": "string"
+      },
+      "password": {
+        "description": "User password or ticket. This value is required for Perforce.",
+        "type": "string"
+      },
+      "workspace": {
+        "description": "Workspace name. This value is required for Perforce.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "provider"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "log": {
+        "description": "The entries of the log.",
+        "$ref": "waapi_definitions.json#/definitions/arrayOfLogCentralItem"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "log"
+    ]
+  },
+  "description": "Change the source control provider and credentials. This is the same setting as the Source Control option in the Project Settings dialog in Wwise.",
+  "examples": [
+    {
+      "args": {
+        "host": "WORKSTATION-01",
+        "provider": "Perforce",
+        "server": "perforce.studio.local",
+        "port": "1666",
+        "username": "sound_designer",
+        "password": "<ticket or password>",
+        "workspace": "MyGame_SoundDesign"
+      },
+      "description": "Sets the source control provider and its credentials, the same setting as Source Control in the Project Settings dialog. Perforce requires port, username, password and workspace; server defaults to localhost. This is a project-wide setting, so change it only when asked to.",
+      "title": "Connecting the project to Perforce",
+      "result": {
+        "log": []
+      }
+    },
+    {
+      "args": {
+        "provider": ""
+      },
+      "description": "An empty provider is the equivalent of choosing No Source Control in the UI. Every other argument is ignored.",
+      "title": "Turning source control off",
+      "result": {
+        "log": []
+      }
+    }
+  ]
+}

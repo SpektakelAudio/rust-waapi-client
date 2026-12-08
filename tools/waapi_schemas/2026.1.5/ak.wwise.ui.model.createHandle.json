@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "description": "The template name (from WAFM).",
+        "type": "string"
+      },
+      "container": {
+        "description": "The ID of the parent container (e.g. window).",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "container",
+      "template"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    }
+  },
+  "description": "Creates a frontend handle and instantiates its widgets.",
+  "examples": []
+}

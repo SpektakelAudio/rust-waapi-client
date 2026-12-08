@@ -1,0 +1,184 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "Game Object identifier.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "positions": {
+        "description": "Array of positions to apply.",
+        "type": "array",
+        "maxItems": 65535,
+        "items": {
+          "description": "Position.",
+          "type": "object",
+          "properties": {
+            "position": {
+              "description": "A 3D position to set for the game object.",
+              "type": "object",
+              "properties": {
+                "position": {
+                  "description": "Position of the listener.",
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "description": "X Position.",
+                      "type": "number"
+                    },
+                    "y": {
+                      "description": "Y Position.",
+                      "type": "number"
+                    },
+                    "z": {
+                      "description": "Z Position.",
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "orientationFront": {
+                  "description": "Orientation of the listener.",
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "description": "X Position.",
+                      "type": "number"
+                    },
+                    "y": {
+                      "description": "Y Position.",
+                      "type": "number"
+                    },
+                    "z": {
+                      "description": "Z Position.",
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "orientationTop": {
+                  "description": "Top orientation of the listener.",
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "description": "X Position.",
+                      "type": "number"
+                    },
+                    "y": {
+                      "description": "Y Position.",
+                      "type": "number"
+                    },
+                    "z": {
+                      "description": "Z Position.",
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "orientationFront",
+                "orientationTop",
+                "position"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "position"
+          ]
+        }
+      },
+      "multiPositionType": {
+        "description": "Uses values from <tt>AkMultiPositionType</tt>.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "gameObject",
+      "positions",
+      "multiPositionType"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. When used with Rooms and Portals, keep all positions in the same Room. See <tt>AK::SoundEngine::SetMultiplePositions</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334,
+        "positions": [
+          {
+            "position": {
+              "position": {
+                "x": 70,
+                "y": 150,
+                "z": 10
+              },
+              "orientationFront": {
+                "x": 5,
+                "y": 20,
+                "z": 10
+              },
+              "orientationTop": {
+                "x": 70,
+                "y": 150,
+                "z": 6
+              }
+            }
+          },
+          {
+            "position": {
+              "position": {
+                "x": 2,
+                "y": -20,
+                "z": 400
+              },
+              "orientationFront": {
+                "x": -50,
+                "y": 80,
+                "z": 15
+              },
+              "orientationTop": {
+                "x": 2,
+                "y": 40,
+                "z": 6
+              }
+            }
+          }
+        ],
+        "multiPositionType": 1
+      },
+      "description": "Sets \"gameObject\" to multiple positions, as defined in \"positions\", to simulate multiple sources for one playing sound.",
+      "title": "Setting multiple positions for a game object",
+      "result": {}
+    }
+  ]
+}

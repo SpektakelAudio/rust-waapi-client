@@ -10,15 +10,15 @@ use crate::api::generated::primitives::*;
 /// Stops the current content, associated to the specified playing ID, from playing. See `AK::SoundEngine::StopPlayingID`.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct SoundengineStopPlayingIdArgs {
+    /// Playing ID to be stopped.
+    #[serde(rename = "playingId")]
+    pub playing_id: u32,
     /// Fade duration (ms).
     #[serde(rename = "transitionDuration")]
     pub transition_duration: i32,
     /// Curve type to be used for the transition. Uses values from `AkCurveInterpolation`.
     #[serde(rename = "fadeCurve")]
     pub fade_curve: AkCurveInterpolation,
-    /// Playing ID to be stopped.
-    #[serde(rename = "playingId")]
-    pub playing_id: u32,
 }
 
 impl SoundengineStopPlayingIdArgs {

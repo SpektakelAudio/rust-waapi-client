@@ -1,0 +1,42 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "child": {
+        "description": "The ID (GUID), name, or path of the object to unassign.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "object": {
+        "description": "The ID (GUID) of the Blend Track.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "child"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.",
+  "examples": [
+    {
+      "args": {
+        "child": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}"
+      },
+      "description": "Equivalent to deleting an entry in the Blend Tracks Editor.",
+      "title": "Removing a Blend Track assignment.",
+      "result": {}
+    }
+  ]
+}

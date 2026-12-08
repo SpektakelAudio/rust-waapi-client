@@ -1,0 +1,74 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "transport": {
+        "description": "The transport object ID to be used with all other ak.wwise.core.transport functions.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "action": {
+        "description": "The action to execute.",
+        "type": "string",
+        "enum": [
+          "play",
+          "stop",
+          "pause",
+          "playStop",
+          "playDirectly"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "action"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Executes an action on the given transport object, or all transport objects if none is specified.",
+  "examples": [
+    {
+      "args": {
+        "transport": 1234,
+        "action": "play"
+      },
+      "description": "Plays the given transport object.",
+      "title": "Playing a transport object",
+      "result": {}
+    },
+    {
+      "args": {
+        "action": "stop"
+      },
+      "description": "Stops all transport objects.",
+      "title": "Stopping all transport objects",
+      "result": {}
+    },
+    {
+      "args": {
+        "transport": 1234,
+        "action": "pause"
+      },
+      "description": "Toggles playback (pause / resume) on the given transport object.",
+      "title": "Toggling playback (pause / resume) on a transport object",
+      "result": {}
+    },
+    {
+      "args": {
+        "transport": 1234,
+        "action": "playStop"
+      },
+      "description": "Toggles playback (play / stop) on the given transport object.",
+      "title": "Toggling playback (play / stop) on a transport object",
+      "result": {}
+    }
+  ]
+}

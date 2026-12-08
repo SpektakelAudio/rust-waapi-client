@@ -14,16 +14,16 @@ pub struct CoreGetProjectInfoResponse {
     pub id: String,
     /// The Project name. Note that the Project name can differ from the WPROJ file name, if the file was renamed after Project creation.
     pub name: String,
-    /// Collection of directories used by Wwise.
-    pub directories: ProjectDirectoriesInfo,
-    /// The absolute path to the WPROJ file.
-    pub path: String,
     /// Array of the Platforms defined in the project.
     #[serde(default)]
     pub platforms: Vec<ProjectPlatformInfo>,
     /// Array of the Languages defined in the project.
     #[serde(default)]
     pub languages: Vec<ProjectLanguageInfo>,
+    /// The absolute path to the WPROJ file.
+    pub path: String,
+    /// Collection of directories used by Wwise.
+    pub directories: ProjectDirectoriesInfo,
     /// The complete text from the Wwise titlebar.
     #[serde(rename = "displayTitle")]
     pub display_title: String,
@@ -49,7 +49,7 @@ pub struct CoreGetProjectInfoResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_work_units: Option<std::collections::HashMap<String, DefaultWorkUnitInfo>>,
-    /// The default location to import WAV and MIDI files as sounds and music segments.
+    /// The default location to import WAV and MIDI files as sounds and segments.
     #[serde(
         rename = "defaultImportWorkUnit",
         default,

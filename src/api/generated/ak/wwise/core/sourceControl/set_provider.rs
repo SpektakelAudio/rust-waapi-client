@@ -10,7 +10,10 @@ use crate::api::generated::primitives::*;
 /// Change the source control provider and credentials. This is the same setting as the Source Control option in the Project Settings dialog in Wwise.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreSourceControlSetProviderArgs {
-    /// Source control provider. Allowed values ​​are Perforce, Subversion, any other source control supported or an empty string. An empty value is the equivalent of choosing No Control Source in the UI.
+    /// Host name. This value is required for Perforce.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub host: Option<String>,
+    /// Source control provider. Allowed values ​​are Perforce, any other source control supported or an empty string. An empty value is the equivalent of choosing No Control Source in the UI.
     pub provider: String,
     /// Server name or address. Default value is localhost.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -27,9 +30,6 @@ pub struct CoreSourceControlSetProviderArgs {
     /// Workspace name. This value is required for Perforce.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workspace: Option<String>,
-    /// Host name. This value is required for Perforce.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub host: Option<String>,
 }
 
 impl CoreSourceControlSetProviderArgs {
@@ -37,13 +37,19 @@ impl CoreSourceControlSetProviderArgs {
     pub fn new(provider: impl Into<String>) -> Self {
         Self {
             provider: provider.into(),
+            host: None,
             server: None,
             port: None,
             username: None,
             password: None,
             workspace: None,
-            host: None,
         }
+    }
+
+    /// Host name. This value is required for Perforce.
+    pub fn host(mut self, host: impl Into<String>) -> Self {
+        self.host = Some(host.into());
+        self
     }
 
     /// Server name or address. Default value is localhost.
@@ -73,12 +79,6 @@ impl CoreSourceControlSetProviderArgs {
     /// Workspace name. This value is required for Perforce.
     pub fn workspace(mut self, workspace: impl Into<String>) -> Self {
         self.workspace = Some(workspace.into());
-        self
-    }
-
-    /// Host name. This value is required for Perforce.
-    pub fn host(mut self, host: impl Into<String>) -> Self {
-        self.host = Some(host.into());
         self
     }
 }

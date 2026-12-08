@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the Meter data for all registered busses, aux busses and devices. Only the Main Audio Bus is registered by default. Use `ak.wwise.core.profiler.registerMeter` for other busses, before retrieval of the meter data.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetMetersArgs {
-    /// Time in milliseconds to query for Performance Monitor data, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for Meter data.
     pub time: CursorTime,
 }
 

@@ -1,0 +1,40 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every object.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when a switch group state has been changed. This function does not require the profiler capture log to be started.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "gameObjectID": {
+        "description": "Game Object ID associated with the switch.",
+        "$ref": "common_definitions.json#/definitions/id64bits"
+      },
+      "switchGroup": {
+        "description": "The switch group object that changed. Default return is id and name.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "switch": {
+        "description": "The new switch used. Default return is id and name.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "switchGroup",
+      "switch",
+      "gameObjectID"
+    ]
+  }
+}

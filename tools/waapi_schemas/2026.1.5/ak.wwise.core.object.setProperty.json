@@ -1,0 +1,64 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to set value.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "value": {
+        "description": "The value of the object.",
+        "$ref": "common_definitions.json#/definitions/propertyValue"
+      },
+      "property": {
+        "description": "The name of the property. For more information, refer to the property list of Wwise Objects listed in \\ref wobjects_index .",
+        "type": "string",
+        "$ref": "waapi_definitions.json#/definitions/propertyName"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform. This is used to set values for unlinked properties. This is an optional argument. When not specified, the current platform is used to set the property.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "property",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets a property value of an object for a specific platform. See \\ref wobjects_index for more information on the properties available on each object type. See \\ref ak_wwise_core_object_setreference to set a reference to an object. See \\ref ak_wwise_core_object_get to obtain the value of a property for an object.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Busses\\Default Work Unit\\Main Audio Bus",
+        "value": -3,
+        "property": "Volume"
+      },
+      "description": "Sets the \"Volume\" property of the object defined by \"object\" to \"Value\".",
+      "title": "Setting the volume",
+      "result": {}
+    },
+    {
+      "args": {
+        "object": "\\Busses\\Default Work Unit\\Main Audio Bus",
+        "value": 5.7,
+        "property": "Volume",
+        "platform": "Windows"
+      },
+      "description": "Sets the \"Volume\" property of the object defined by \"object\" to \"Value\".",
+      "title": "Setting the value of a specified property on the specified platform",
+      "result": {}
+    }
+  ]
+}

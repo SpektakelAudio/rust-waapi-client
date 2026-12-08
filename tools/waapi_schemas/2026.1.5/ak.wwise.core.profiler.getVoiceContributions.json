@@ -1,0 +1,132 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for voice contributions.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      },
+      "voicePipelineID": {
+        "description": "The pipeline ID of the voice to get contributions from.",
+        "$ref": "waapi_definitions.json#/definitions/pipelineID"
+      },
+      "bussesPipelineID": {
+        "description": "An array of bus pipeline IDs.",
+        "type": "array",
+        "items": {
+          "description": "The pipeline IDs of busses belonging to a common voice path. An empty array defaults to the dry path.",
+          "$ref": "waapi_definitions.json#/definitions/pipelineID"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "voicePipelineID",
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The hierarchy of objects with parameters contributing to the voice, ordered from top-level parent to the voice object.",
+        "type": "object",
+        "properties": {
+          "objects": {
+            "description": "A tree of contribution objects.",
+            "type": "array",
+            "items": {
+              "$ref": "waapi_definitions.json#/definitions/voiceContributionsObject"
+            }
+          },
+          "volume": {
+            "description": "The volume difference applied as a contribution.",
+            "type": "number"
+          },
+          "LPF": {
+            "description": "The LPF difference applied as a contribution.",
+            "type": "number"
+          },
+          "HPF": {
+            "description": "The HPF difference applied as a contribution.",
+            "type": "number"
+          },
+          "DSF": {
+            "description": "The DSF difference applied as a contribution.",
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "volume",
+          "LPF",
+          "HPF",
+          "DSF",
+          "objects"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves all parameters affecting voice volume, highpass and lowpass for a voice path, resolved from pipeline IDs.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture",
+        "voicePipelineID": 1
+      },
+      "description": "Resolves everything contributing to a voice's volume, highpass and lowpass at one point in time. 'objects' walks the bus path from the top down to the voice, and each entry's 'parameters' names what set the value and why, so a voice that is quieter than expected can be traced to the object responsible. Get the voicePipelineID from ak.wwise.core.profiler.getVoices.",
+      "title": "Explaining why a voice ends up at the volume it does",
+      "result": {
+        "return": {
+          "objects": [
+            {
+              "name": "Main Audio Bus",
+              "children": [],
+              "parameters": [],
+              "volume": 0.0,
+              "LPF": 0.0,
+              "HPF": 0.0,
+              "DSF": 0.0
+            },
+            {
+              "name": "MySfxBus",
+              "children": [],
+              "parameters": [],
+              "volume": 0.0,
+              "LPF": 0.0,
+              "HPF": 0.0,
+              "DSF": 0.0
+            },
+            {
+              "name": "MySound",
+              "children": [],
+              "parameters": [
+                {
+                  "value": -3.0,
+                  "propertyType": "Volume",
+                  "driver": "SoundBankValue",
+                  "driverValue": -3.0,
+                  "reason": "SoundBankValue"
+                }
+              ],
+              "volume": -3.0,
+              "LPF": 0.0,
+              "HPF": 0.0,
+              "DSF": 0.0
+            }
+          ],
+          "volume": -3.0,
+          "LPF": 0.0,
+          "HPF": 0.0,
+          "DSF": 0.0
+        }
+      }
+    }
+  ]
+}

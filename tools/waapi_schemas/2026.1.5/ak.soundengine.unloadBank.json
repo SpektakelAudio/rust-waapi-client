@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "soundBank": {
+        "description": "Either the ID (GUID), name, or Short ID of the SoundBank.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "soundBank"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Unload a SoundBank. See <tt>AK::SoundEngine::UnloadBank</tt>.",
+  "examples": [
+    {
+      "args": {
+        "soundBank": "MySoundBank"
+      },
+      "description": "Unloads the SoundBank named \"MySoundBank\" from the sound engine.",
+      "title": "Unloading a SoundBank by name",
+      "result": {}
+    }
+  ]
+}

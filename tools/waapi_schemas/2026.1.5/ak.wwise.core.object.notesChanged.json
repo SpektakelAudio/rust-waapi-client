@@ -1,0 +1,40 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every object's note change.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when the object's notes are changed.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The object that had its notes changed.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "newNotes": {
+        "description": "The object's new notes.",
+        "type": "string"
+      },
+      "oldNotes": {
+        "description": "The previous notes of the object.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "newNotes",
+      "oldNotes"
+    ]
+  }
+}

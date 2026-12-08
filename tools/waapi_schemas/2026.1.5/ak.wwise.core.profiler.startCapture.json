@@ -1,0 +1,40 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "sessionSizeMB": {
+        "description": "Size of the capture session in megabytes. This is the space allocated by the memory-mapped file, representing the maximum space the profiler session can use. Defaults to the value defined in the Profiler Settings.",
+        "$ref": "common_definitions.json#/definitions/uint64",
+        "minimum": 10
+      }
+    },
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The value of the Capture Time Cursor in ms.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Starts the profiler capture and returns the time at the beginning of the capture, in milliseconds.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Begins capturing and returns the time at the start of the capture, in milliseconds. Enable the data you intend to read first with ak.wwise.core.profiler.enableProfilerData, because only enabled data types are recorded, and finish with ak.wwise.core.profiler.stopCapture.",
+      "title": "Starting a profiler capture",
+      "result": {
+        "return": 234
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of an existing object to retrieve property and reference names from.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "classId": {
+        "description": "The ID (class ID) of the object to retrieve the property and reference names from.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "objectType": {
+        "description": "The object type name returned by \\ref ak_wwise_core_object_gettypes, for example 'Sound' or 'RandomSequenceContainer'. Case-insensitive. Use this when no object of the type exists yet, without looking up a class ID.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "required": [
+          "object"
+        ]
+      },
+      {
+        "required": [
+          "objectType"
+        ]
+      },
+      {
+        "required": [
+          "classId"
+        ]
+      }
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "An array of all properties and references for the specified object.",
+        "type": "array",
+        "items": {
+          "description": "The name of the property or reference.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the list of property and reference names for an object or object type. Identify the owner with exactly one of 'object' (an existing object), 'objectType' (a type name), or 'classId'.",
+  "examples": [
+    {
+      "args": {
+        "objectType": "Wwise Flanger"
+      },
+      "description": "Retrieves property and reference names without an existing object or a numeric class ID.",
+      "title": "Retrieving property and reference names by type name",
+      "result": {
+        "return": [
+          "DelayTime",
+          "DryLevel",
+          "FeedForwardLevel",
+          "FeedBackLevel",
+          "EnableLFO",
+          "ModDepth",
+          "ModFrequency",
+          "ModWaveform",
+          "ModSmoothing",
+          "ModPWM",
+          "ModPhaseOffset",
+          "ModPhaseMode",
+          "ModPhaseSpread",
+          "WetDryMix",
+          "OutputLevel",
+          "ProcessCenter",
+          "ProcessLFE"
+        ]
+      }
+    }
+  ]
+}

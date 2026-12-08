@@ -1,0 +1,90 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "dataTypes": {
+        "description": "An array of data types.",
+        "type": "array",
+        "items": {
+          "description": "The data type and enable status.",
+          "type": "object",
+          "properties": {
+            "enable": {
+              "description": "Enable (true) or disable (false) capture for this type of profiler data. Defaults to true when not specified.",
+              "type": "boolean"
+            },
+            "dataType": {
+              "description": "Specifies the type of data you want to capture.",
+              "$ref": "waapi_definitions.json#/definitions/profilerDataType"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "dataType"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "dataTypes"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Specifies the type of data you want to capture. Overrides the user's profiler settings.",
+  "examples": [
+    {
+      "args": {
+        "dataTypes": [
+          {
+            "enable": true,
+            "dataType": "voices"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Enable \"Voices Data\".",
+      "title": "Enabling the profiler data",
+      "result": {}
+    },
+    {
+      "args": {
+        "dataTypes": [
+          {
+            "enable": false,
+            "dataType": "voices"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Disable \"Voices Data\".",
+      "title": "Disabling profiler data",
+      "result": {}
+    },
+    {
+      "args": {
+        "dataTypes": [
+          {
+            "dataType": "voices"
+          },
+          {
+            "dataType": "voiceInspector"
+          }
+        ]
+      },
+      "options": {},
+      "description": "Enable \"Voices Data\" and \"Voice Inspector Data\" using the default value (true) for the enable property.",
+      "title": "Enabling profiler data required for ak.wwise.core.profiler.getVoiceContributions",
+      "result": {}
+    }
+  ]
+}

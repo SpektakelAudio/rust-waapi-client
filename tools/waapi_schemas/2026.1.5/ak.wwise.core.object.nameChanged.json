@@ -1,0 +1,40 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The ID (GUID) of the platform.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "return": {
+        "description": "Data to be returned for every name change.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when an object is renamed. Publishes the renamed object. See \\ref ak_wwise_core_object_structurechanged to receive changes in batch.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The object that was renamed.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "newName": {
+        "description": "The new name of the object.",
+        "type": "string"
+      },
+      "oldName": {
+        "description": "The previous name of the object.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "newName",
+      "oldName"
+    ]
+  }
+}

@@ -10,10 +10,10 @@ use crate::api::generated::primitives::*;
 /// Sets the object's notes.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetNotesArgs {
-    /// The new notes of the object.
-    pub value: String,
     /// The ID (GUID), name, or path of the object to set value.
     pub object: ObjectRef,
+    /// The new notes of the object.
+    pub value: String,
 }
 
 impl CoreObjectSetNotesArgs {

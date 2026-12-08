@@ -1,0 +1,30 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "viewID": {
+        "description": "The ID of the view.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "viewID"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "array",
+    "additionalProperties": false,
+    "items": {
+      "description": "The ID of the view handle.",
+      "$ref": "common_definitions.json#/definitions/guid"
+    }
+  },
+  "description": "Gets the frontend handle of an instantiated view.",
+  "examples": []
+}

@@ -1,0 +1,1008 @@
+{
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Data to be returned for the SoundBank generated. See \\ref wobjects_index for more information on the properties available.",
+        "$ref": "waapi_definitions.json#/definitions/returnExpression"
+      },
+      "infoFile": {
+        "description": "Embed the JSON SoundBank info file in the response.",
+        "type": "boolean"
+      },
+      "bankData": {
+        "description": "Embed the base64 SoundBank data in the response.",
+        "type": "boolean"
+      },
+      "pluginInfo": {
+        "description": "Embed the JSON PluginInfo file in the response.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Sent when a single SoundBank is generated. This could be sent multiple times during SoundBank generation, for every SoundBank generated and for every platform. To generate SoundBanks, see \\ref ak_wwise_core_soundbank_generate or \\ref ak_wwise_ui_commands_execute with one of the SoundBank generation commands. See \\ref globalcommandsids for the list of commands.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "platform": {
+        "description": "The platform for which the SoundBank was generated.",
+        "type": "object"
+      },
+      "soundbank": {
+        "description": "The generated SoundBank. Use the return options to obtain specific details.",
+        "$ref": "waapi_definitions.json#/definitions/objectReturn"
+      },
+      "language": {
+        "description": "The language for which the SoundBank was generated. Only present when generating a SoundBank for a specific language.",
+        "type": "object"
+      },
+      "error": {
+        "description": "The error message, if an error occurred. Only present if an error occurred.",
+        "type": "string"
+      },
+      "bankData": {
+        "description": "SoundBank data object containing the actual data encoded in base64 and the size.",
+        "type": "object",
+        "properties": {
+          "size": {
+            "description": "Size of the SoundBank data when decoded.",
+            "type": "integer"
+          },
+          "data": {
+            "description": "Data of the SoundBank encoded in base64.",
+            "type": "string"
+          }
+        }
+      },
+      "pluginInfo": {
+        "description": "PluginInfo file info.",
+        "type": "object",
+        "properties": {
+          "Platform": {
+            "description": "Name of the platform.",
+            "type": "string"
+          },
+          "BasePlatform": {
+            "description": "The base platform the current platform is based off.",
+            "type": "string"
+          },
+          "PluginLibs": {
+            "description": "List of the plugins.",
+            "type": "array",
+            "items": {
+              "description": "Plugin information.",
+              "type": "object",
+              "properties": {
+                "Type": {
+                  "description": "Type of the plugin.",
+                  "type": "string"
+                },
+                "LibName": {
+                  "description": "Display Name of the plugin.",
+                  "type": "string"
+                },
+                "LibId": {
+                  "description": "Short ID of the plugin.",
+                  "type": "string"
+                },
+                "DLL": {
+                  "description": "Name of the DLL for the plugin.",
+                  "type": "string"
+                },
+                "StaticLib": {
+                  "description": "Name of the static lib for the plugin.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "LibName",
+                "LibId",
+                "Type"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "Platform",
+          "BasePlatform"
+        ]
+      },
+      "bankInfo": {
+        "description": "All the information for SoundBank.",
+        "type": "array",
+        "items": {
+          "description": "SoundBank information.",
+          "type": "object",
+          "properties": {
+            "Color": {
+              "$ref": "#/definitions/color"
+            },
+            "Path": {
+              "description": "The file name of the SoundBank.",
+              "type": "string"
+            },
+            "StateGroups": {
+              "description": "List of State Group included in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "State Group information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the State Group.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "States": {
+                    "description": "List of State included in this StateGroup.",
+                    "type": "array",
+                    "items": {
+                      "description": "State information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the State.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "Id": {
+                          "description": "Short ID of the State.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the State.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "Id": {
+                    "description": "Short ID of the State Group.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the State Group.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "Align": {
+              "description": "Required alignment for media file. If not specified then the alignment is 16 bytes.",
+              "type": "string"
+            },
+            "Type": {
+              "description": "SoundBank type. If the SoundBank is defined by the user, then the type is 'User'. Otherwise, the bank was auto defined by Wwise.",
+              "type": "string",
+              "enum": [
+                "User",
+                "Event",
+                "Bus"
+              ]
+            },
+            "Language": {
+              "description": "The name of the language being used in this SoundBank.",
+              "type": "string"
+            },
+            "Busses": {
+              "description": "List of all AuxBus used in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "Bus information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the Bus.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Id": {
+                    "description": "Short ID of the Bus.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the Bus.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "PluginRefs": {
+                    "description": "Array of plug-in references.",
+                    "$ref": "waapi_definitions.json#/definitions/pluginReferenceGroup"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "MaxAttenuation": {
+                    "description": "The max distance for the attenuation of the bus as a floating point value.",
+                    "type": "string"
+                  },
+                  "MaxAttenuationType": {
+                    "description": "The kind of maximum attenuation, possible values: Finite, Infinite, Mixed.",
+                    "type": "string"
+                  },
+                  "MaxFiniteAttenuation": {
+                    "description": "The maximum attenuation as a floating point value. If MaxAttenuationType is \"Finite\" then this is the true value. If MaxAttenuationType is \"Mixed\" then this is the maximum value amongst the objects that do specify an attenuation. If MaxAttenuationType is \"Infinite\" then this value is omitted.",
+                    "type": "string"
+                  },
+                  "AuxBusRefs": {
+                    "description": "List of Aux Busses referenced by this event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Reference to Aux Bus.",
+                      "$ref": "waapi_definitions.json#/definitions/auxBusReference"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "Events": {
+              "description": "All the events included in this SoundBank with their information.",
+              "type": "array",
+              "items": {
+                "description": "Event information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the event.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Id": {
+                    "description": "Short ID of the event.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the event.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "MediaRefs": {
+                    "description": "List of all media files used by this event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Referenced media file entry.",
+                      "$ref": "waapi_definitions.json#/definitions/mediaReference"
+                    }
+                  },
+                  "ExternalSourceRefs": {
+                    "description": "List of all external sources used by this event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Referenced external source entry.",
+                      "$ref": "waapi_definitions.json#/definitions/externalSourceReference"
+                    }
+                  },
+                  "PluginRefs": {
+                    "description": "List of all plug-ins used by this event.",
+                    "$ref": "waapi_definitions.json#/definitions/pluginReferenceGroup"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "MaxAttenuation": {
+                    "description": "The maximum distance for the attenuation of the event as a floating point value.",
+                    "type": "string"
+                  },
+                  "MaxAttenuationType": {
+                    "description": "The kind of maximum attenuation, possible values: Finite, Infinite, Mixed.",
+                    "type": "string"
+                  },
+                  "MaxFiniteAttenuation": {
+                    "description": "The maximum attenuation as a floating point value. If MaxAttenuationType is \"Finite\" then this is the true value. If MaxAttenuationType is \"Mixed\" then this is the maximum value amongst the objects that do specify an attenuation. If MaxAttenuationType is \"Infinite\" then this value is omitted.",
+                    "type": "string"
+                  },
+                  "DurationType": {
+                    "description": "The kind of duration, possible values: OneShot, Unknown, Infinite, Mixed.",
+                    "type": "string"
+                  },
+                  "DurationMin": {
+                    "description": "The minimum value for the duration as a floating point value.",
+                    "type": "string"
+                  },
+                  "DurationMax": {
+                    "description": "The maximum value for the duration as a floating point value.",
+                    "type": "string"
+                  },
+                  "AuxBusRefs": {
+                    "description": "List of all Aux Busses referenced by this event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Reference to Aux Bus.",
+                      "$ref": "waapi_definitions.json#/definitions/auxBusReference"
+                    }
+                  },
+                  "ActionSetState": {
+                    "description": "List of set State actions in Event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Set State Action information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the State.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "GroupId": {
+                          "description": "Short ID of the State Group.",
+                          "type": "string"
+                        },
+                        "Id": {
+                          "description": "Short ID of the State.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the State.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "GroupId",
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "ActionSetSwitch": {
+                    "description": "List of set Switch actions in Event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Set Switch Action information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the Switch.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "GroupId": {
+                          "description": "Short ID of the Switch Group.",
+                          "type": "string"
+                        },
+                        "Id": {
+                          "description": "Short ID of the Switch.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the Switch.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "GroupId",
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "ActionTrigger": {
+                    "description": "List of Trigger actions in Event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Trigger Action information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the Trigger.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "Id": {
+                          "description": "Short ID of the Trigger.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the Trigger.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "ActionSetFX": {
+                    "description": "List of Set Effect actions in Event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Set Effect Action information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the Effect.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "Id": {
+                          "description": "Short ID of the Effect.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the Effect.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "SwitchContainers": {
+                    "description": "List of association of switch container value to its used media.",
+                    "type": "array",
+                    "items": {
+                      "description": "SwitchContainer entry.",
+                      "$ref": "#/definitions/switchContainer"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "GameParameters": {
+              "description": "List of all the Game Parameters/RTPC used in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "GameParameter information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the Game Parameter.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Max": {
+                    "description": "The maximum value of the Game Parameter as a floating point value.",
+                    "type": "string"
+                  },
+                  "Min": {
+                    "description": "The minimum value of the Game Parameter as a floating point value.",
+                    "type": "string"
+                  },
+                  "Id": {
+                    "description": "Short ID of the Game Parameter.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the Game Parameter.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "DefaultValue": {
+                    "description": "The default value of the Game Parameter as a floating point value.",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name",
+                  "Min",
+                  "Max",
+                  "DefaultValue"
+                ]
+              }
+            },
+            "Triggers": {
+              "description": "List of all Triggers used in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "Trigger information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the Trigger.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Id": {
+                    "description": "Short ID of the Trigger.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the Trigger.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "Id": {
+              "description": "Short ID of the resulting bank encoded in a string.",
+              "type": "string"
+            },
+            "GUID": {
+              "description": "GUID of the resulting SoundBank.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "ObjectPath": {
+              "description": "Object path in the project.",
+              "type": "string"
+            },
+            "ShortName": {
+              "description": "The name of the SoundBank.",
+              "type": "string"
+            },
+            "Hash": {
+              "description": "Hash value (128-bit) written to the associated SoundBank .bnk file. Used during SoundBank generation to check existing .bnk files for changes.",
+              "type": "string"
+            },
+            "DeviceMemory": {
+              "description": "Does the media requires device memory or not.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "Media": {
+              "description": "All media files referenced by this SoundBank with their information.",
+              "type": "array",
+              "items": {
+                "$ref": "waapi_definitions.json#/definitions/mediaDescriptor",
+                "additionalProperties": false
+              }
+            },
+            "ExternalSources": {
+              "description": "All external sources referenced by this SoundBank with their information.",
+              "type": "array",
+              "items": {
+                "description": "External source descriptor.",
+                "#ref": "waapi_definitions.json#/definitions/externalSourceDescriptor"
+              }
+            },
+            "Plugins": {
+              "description": "Plug-in descriptors.",
+              "#ref": "waapi_definitions.json#/definitions/pluginDescriptorGroup"
+            },
+            "DialogueEvents": {
+              "description": "All the dialogue events included in this SoundBank with their information.",
+              "type": "array",
+              "items": {
+                "description": "Dialogue Event information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the dialogue event.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Arguments": {
+                    "description": "List of dialogue event's arguments.",
+                    "type": "array",
+                    "items": {
+                      "description": "Argument information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the dialogue event.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "Id": {
+                          "description": "Short ID of the dialogue event.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the dialogue event.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "Id": {
+                    "description": "Short ID of the dialogue event.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the dialogue event.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "AuxBusses": {
+              "description": "List of all AuxBus used in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "AuxBus information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the AuxBus.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Id": {
+                    "description": "Short ID of the AuxBus.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the AuxBus.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "PluginRefs": {
+                    "description": "Array of plug-in references.",
+                    "$ref": "waapi_definitions.json#/definitions/pluginReferenceGroup"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "MaxAttenuation": {
+                    "description": "The max distance for the attenuation of the aux bus as a floating point value.",
+                    "type": "string"
+                  },
+                  "MaxAttenuationType": {
+                    "description": "The kind of maximum attenuation, possible values: Finite, Infinite, Mixed.",
+                    "type": "string"
+                  },
+                  "MaxFiniteAttenuation": {
+                    "description": "The maximum attenuation as a floating point value. If MaxAttenuationType is \"Finite\" then this is the true value. If MaxAttenuationType is \"Mixed\" then this is the maximum value amongst the objects that do specify an attenuation. If MaxAttenuationType is \"Infinite\" then this value is omitted.",
+                    "type": "string"
+                  },
+                  "AuxBusRefs": {
+                    "description": "List of all Aux Busses referenced by this event.",
+                    "type": "array",
+                    "items": {
+                      "description": "Reference to Aux Bus.",
+                      "$ref": "waapi_definitions.json#/definitions/auxBusReference"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "SwitchGroups": {
+              "description": "List of SwitchGroup included in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "SwitchGroup information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the SwitchGroup.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Switches": {
+                    "description": "List of the Switch contained in this SwitchGroup.",
+                    "type": "array",
+                    "items": {
+                      "description": "Switch information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Name of the Switch.",
+                          "type": "string"
+                        },
+                        "Color": {
+                          "$ref": "#/definitions/color"
+                        },
+                        "Id": {
+                          "description": "Short ID of the Switch.",
+                          "type": "string"
+                        },
+                        "GUID": {
+                          "description": "GUID of the Switch.",
+                          "$ref": "common_definitions.json#/definitions/guid"
+                        },
+                        "ObjectPath": {
+                          "description": "Object path in the project.",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "Id",
+                        "Name"
+                      ]
+                    }
+                  },
+                  "Id": {
+                    "description": "Short ID of the SwitchGroup.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the SwitchGroup.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "GameParameterRef": {
+                    "description": "Game Parameter used to control the Switch Group.",
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "description": "Short ID of the Game Parameter.",
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "Id"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            },
+            "AcousticTextures": {
+              "description": "List of all Acoustic Textures used in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "Acoustic texture information.",
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "description": "Name of the Acoustic Texture.",
+                    "type": "string"
+                  },
+                  "Color": {
+                    "$ref": "#/definitions/color"
+                  },
+                  "Id": {
+                    "description": "Short ID of the Acoustic Texture.",
+                    "type": "string"
+                  },
+                  "GUID": {
+                    "description": "GUID of the Acoustic Texture.",
+                    "$ref": "common_definitions.json#/definitions/guid"
+                  },
+                  "ObjectPath": {
+                    "description": "Object path in the project.",
+                    "type": "string"
+                  },
+                  "Properties": {
+                    "description": "List of Acoustic Texture properties.",
+                    "type": "array",
+                    "items": {
+                      "description": "Acoustic Texture property information.",
+                      "type": "object",
+                      "properties": {
+                        "Name": {
+                          "description": "Acoustic Texture property name.",
+                          "type": "string"
+                        },
+                        "Type": {
+                          "description": "Acoustic Texture property type.",
+                          "type": "string"
+                        },
+                        "Value": {
+                          "description": "Acoustic Texture property value.",
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "Id",
+                  "Name"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "Id",
+            "ShortName",
+            "Language"
+          ]
+        }
+      }
+    },
+    "definitions": {
+      "switchContainer": {
+        "description": "Association of switch container value to its used resources.",
+        "type": "object",
+        "properties": {
+          "Children": {
+            "description": "Children of this switch container value.",
+            "type": "array",
+            "items": {
+              "description": "Child entry of the switch container.",
+              "$ref": "#/definitions/switchContainer"
+            }
+          },
+          "SwitchValue": {
+            "description": "Group id and value used for switch container.",
+            "type": "object",
+            "properties": {
+              "Color": {
+                "$ref": "#/definitions/color"
+              },
+              "GroupType": {
+                "description": "Group type.",
+                "type": "string",
+                "enum": [
+                  "Switch",
+                  "State"
+                ]
+              },
+              "Default": {
+                "description": "Whether the Switch/State value is the switch container's default. If not specified then the value is false.",
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ]
+              },
+              "GroupId": {
+                "description": "Switch/State group short Id.",
+                "type": "string"
+              },
+              "Id": {
+                "description": "Switch/State short Id.",
+                "type": "string"
+              },
+              "GUID": {
+                "description": "GUID of the switch container value used.",
+                "$ref": "common_definitions.json#/definitions/guid"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "GroupType",
+              "GroupId",
+              "Id"
+            ]
+          },
+          "MediaRefs": {
+            "description": "List of all media files used by this event.",
+            "type": "array",
+            "items": {
+              "description": "Referenced media file entry.",
+              "$ref": "waapi_definitions.json#/definitions/mediaReference"
+            }
+          },
+          "ExternalSourceRefs": {
+            "description": "List of all external sources used by this event.",
+            "type": "array",
+            "items": {
+              "description": "Referenced external source entry.",
+              "$ref": "waapi_definitions.json#/definitions/externalSourceReference"
+            }
+          },
+          "PluginRefs": {
+            "description": "List of all plug-ins used by this event.",
+            "$ref": "waapi_definitions.json#/definitions/pluginReferenceGroup"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "SwitchValue"
+        ]
+      },
+      "color": {
+        "description": "Color index for this object. To determine the RGB values, consult the theme color definitions in Authoring\\Data\\Themes\\dark\\main.json, and locate the ObjectColor_PaletteColor entries.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "soundbank",
+      "platform"
+    ]
+  }
+}

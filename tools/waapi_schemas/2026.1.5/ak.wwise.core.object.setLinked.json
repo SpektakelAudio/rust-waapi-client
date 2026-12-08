@@ -1,0 +1,55 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to set value.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "property": {
+        "description": "The name of the property. For more information, refer to the property list of Wwise Objects listed in \\ref wobjects_index .",
+        "type": "string",
+        "$ref": "waapi_definitions.json#/definitions/propertyName"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "linked": {
+        "description": "Is it linked.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "property",
+      "platform",
+      "linked"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Link or unlink a property/reference or object list to a particular platform.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MySound",
+        "property": "Volume",
+        "platform": "Windows",
+        "linked": false
+      },
+      "description": "Unlinking Volume on Windows lets that platform hold a different value from the others; the value in place at the moment of unlinking is kept as the starting point. Pass linked true to share one value again, which discards the platform-specific value. Check the current state with ak.wwise.core.object.isLinked.",
+      "title": "Unlink the value of a property for a specific platform",
+      "result": {}
+    }
+  ]
+}

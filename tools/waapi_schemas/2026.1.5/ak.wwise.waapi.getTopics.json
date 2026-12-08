@@ -1,0 +1,28 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "topics": {
+        "description": "Array of topic URIs.",
+        "type": "array",
+        "items": {
+          "description": "Topic URIs retrieved from the Wwise Authoring API schema.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves the list of topics to which a client can subscribe.",
+  "examples": []
+}

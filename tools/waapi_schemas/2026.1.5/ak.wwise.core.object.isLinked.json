@@ -1,0 +1,55 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object on which to query the link or unlink status for the specified properties.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "property": {
+        "description": "The name of the property. For more information, refer to the list of Wwise Object properties in \\ref wobjects_index.",
+        "type": "string"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "property",
+      "platform"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "linked": {
+        "description": "Indicates whether the object is linked for the specified property.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Indicates whether a property, reference, or object list is bound to a particular platform or to all platforms.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MySound",
+        "property": "Volume",
+        "platform": "Windows"
+      },
+      "description": "A linked property holds one value used by every platform. This returns true while Volume is still shared, and false once the platform has been given its own value with ak.wwise.core.object.setLinked.",
+      "title": "Checking whether a property is shared across platforms",
+      "result": {
+        "linked": true
+      }
+    }
+  ]
+}

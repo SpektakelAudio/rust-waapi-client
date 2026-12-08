@@ -7,13 +7,13 @@ use crate::api::generated::primitives::*;
 
 /// Arguments for `ak.wwise.core.blendContainer.addAssignment`.
 ///
-/// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor.
+/// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreBlendContainerAddAssignmentArgs {
-    /// The ID (GUID) of the Blend Track.
-    pub object: String,
     /// The ID (GUID), name, or path of the object to assign. This object must be the child of a Blend Track's Blend Container.
     pub child: ObjectRef,
+    /// The ID (GUID) of the Blend Track.
+    pub object: String,
     /// The index of the child among the Blend Track's assignments. If a value is provided, it will be clamped to the range `[0-n]`, where n is the current number of assignments. If a value is not provided, then the assignment will be added at the end.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub index: Option<i64>,
@@ -48,7 +48,7 @@ impl CoreBlendContainerAddAssignmentArgs {
 
 /// Response from `ak.wwise.core.blendContainer.addAssignment`.
 ///
-/// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor.
+/// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CoreBlendContainerAddAssignmentResponse {
     /// The ID (GUID) the assigned object.

@@ -1,0 +1,47 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to which to add a State Group.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "stateGroups": {
+        "description": "An array of State Group objects to set.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "stateGroups"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the State Group objects associated with an object. Note, this will remove any previously associated State Group.",
+  "examples": [
+    {
+      "args": {
+        "object": "\\Containers\\Default Work Unit\\MySound",
+        "stateGroups": [
+          "\\States\\Default Work Unit\\MyStateGroup"
+        ]
+      },
+      "description": "Adds a State Group to a Sound.",
+      "title": "Adding a State Group to a Sound",
+      "result": {}
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "description": "Value to set for the specified Game Parameter.",
+        "type": "number"
+      },
+      "rtpc": {
+        "description": "Either the ID (GUID), name, or Short ID of the Game Parameter.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      },
+      "gameObject": {
+        "description": "Associated game object ID. Use AK_INVALID_GAME_OBJECT (-1) for the global scope. The default value is transport game object.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "rtpc",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the value of a Game Parameter for real-time parameter control. See <tt>AK::SoundEngine::SetRTPCValue</tt>.",
+  "examples": [
+    {
+      "args": {
+        "value": 74,
+        "rtpc": "Rain_Intensity",
+        "gameObject": 1122334
+      },
+      "description": "Sets the value of \"rtpc\", using its name, to \"value\" for \"gameObject\".",
+      "return": {},
+      "title": "Setting an RTPC value using its name"
+    },
+    {
+      "args": {
+        "value": 1853,
+        "rtpc": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "gameObject": 22556677
+      },
+      "description": "Sets the value of \"rtpc\", using its GUID, to \"value\" for \"gameObject\".",
+      "return": {},
+      "title": "Setting an RTPC value using its GUID"
+    },
+    {
+      "args": {
+        "value": 74,
+        "rtpc": "Rain_Intensity",
+        "gameObject": -1
+      },
+      "description": "Sets the value of \"rtpc\" in the global scope.",
+      "return": {},
+      "title": "Setting a global RTPC value"
+    }
+  ]
+}

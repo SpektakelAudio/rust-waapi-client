@@ -1,0 +1,92 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for Audio Objects data.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      },
+      "busPipelineID": {
+        "description": "The pipeline ID of a Bus instance for which to get Audio Objects.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Members to return for each Audio Object. Defaults to Audio Object ID, Bus Pipeline ID, Instigator Pipeline ID and Effect Class ID.",
+        "$ref": "waapi_definitions.json#/definitions/audioObjectReturnOptions"
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of Audio Objects.",
+        "type": "array",
+        "items": {
+          "description": "Audio Object.",
+          "$ref": "waapi_definitions.json#/definitions/audioObjectReturn"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the Audio Objects at a specific profiler capture time.",
+  "examples": [
+    {
+      "args": {
+        "time": 30000
+      },
+      "options": {
+        "return": [
+          "audioObjectName"
+        ]
+      },
+      "description": "Query instigator ID (pipeline ID) for the Audio Objects in the current capture session at 30 secs (30,000 milliseconds).",
+      "title": "Querying the instigator ID (pipeline ID) for the Audio Objects at a point in time",
+      "result": {
+        "return": [
+          {
+            "audioObjectName": "MyObject"
+          },
+          {
+            "audioObjectName": "MyOtherObject"
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "time": "capture"
+      },
+      "options": {
+        "return": [
+          "gameObjectID",
+          "gameObjectName"
+        ]
+      },
+      "description": "Specifies the Capture Time Cursor as a time to query the Audio Object at the latest time of the capture session when the call is processed.",
+      "title": "Querying the game object properties of Audio Object from the Capture Time Cursor",
+      "result": {
+        "return": [
+          {
+            "gameObjectID": 18446744073709551614,
+            "gameObjectName": "Transport/Soundcaster"
+          }
+        ]
+      }
+    }
+  ]
+}

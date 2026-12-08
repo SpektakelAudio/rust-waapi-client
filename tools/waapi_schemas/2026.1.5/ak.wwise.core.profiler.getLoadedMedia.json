@@ -1,0 +1,95 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "time": {
+        "description": "Time in milliseconds or cursor name to query for loaded media.",
+        "$ref": "waapi_definitions.json#/definitions/cursorTime"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "time"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "Array of Loaded Media.",
+        "type": "array",
+        "items": {
+          "description": "Information about a media file loaded into memory as a result of the PrepareEvent() and PrepareGameSyncs() functions.",
+          "type": "object",
+          "properties": {
+            "mediaId": {
+              "description": "The short ID of the media file.",
+              "type": "integer"
+            },
+            "fileName": {
+              "description": "The name of the media file.",
+              "type": "string"
+            },
+            "format": {
+              "description": "The audio format of the media file.",
+              "type": "string"
+            },
+            "size": {
+              "description": "The size (in bytes) of the media file.",
+              "type": "integer"
+            },
+            "soundBank": {
+              "description": "The name of the SoundBank that contains the media file.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "mediaId",
+            "fileName",
+            "format",
+            "size",
+            "soundBank"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Retrieves the loaded media at a specific profiler capture time. This data can also be found in the Advanced Profiler, under the Loaded Media tab. To ensure the Loaded Media data is received, see \\ref ak_wwise_core_profiler_enableprofilerdata.",
+  "examples": [
+    {
+      "args": {
+        "time": "capture"
+      },
+      "description": "Queries the active Loaded Media in the current capture session at the latest capture time.",
+      "title": "Querying the Loaded Media at a point in time.",
+      "result": {
+        "return": [
+          {
+            "mediaId": 34223551,
+            "fileName": "mySound1.wav",
+            "format": "ptADPCM",
+            "size": 1745238,
+            "soundBank": "mySoundBank1"
+          },
+          {
+            "mediaId": 66326472,
+            "fileName": "mySound2.wav",
+            "format": "VORBIS",
+            "size": 36522,
+            "soundBank": "mySoundBank2"
+          }
+        ]
+      }
+    }
+  ]
+}

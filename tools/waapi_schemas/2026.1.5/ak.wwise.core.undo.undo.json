@@ -1,0 +1,26 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Undoes the last operation in the Undo stack.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Performs an undo.",
+      "title": "Performing an undo",
+      "result": {}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "theme": {
+        "description": "The name of the theme to load.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "theme"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Loads the specified theme, changing the active theme in Wwise.",
+  "examples": [
+    {
+      "args": {
+        "theme": "dark"
+      },
+      "description": "Switches the active theme to dark.",
+      "title": "Loading a theme"
+    }
+  ]
+}

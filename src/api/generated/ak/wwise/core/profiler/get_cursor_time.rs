@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Returns the current time of the specified profiler cursor, in milliseconds.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetCursorTimeArgs {
-    /// Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time Cursor from which to acquire the time.
     pub cursor: ProfilerCursor,
 }
 
@@ -26,7 +26,7 @@ impl CoreProfilerGetCursorTimeArgs {
 /// Returns the current time of the specified profiler cursor, in milliseconds.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CoreProfilerGetCursorTimeResponse {
-    /// The current position of the specified Time Cursor, in ms.
+    /// The current position of the specified Time Cursor, in milliseconds.
     #[serde(rename = "return")]
     pub time: i64,
 }

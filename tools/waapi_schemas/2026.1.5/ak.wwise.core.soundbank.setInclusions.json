@@ -1,0 +1,100 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "description": "Determines how the 'inclusions' argument is used to modify the SoundBank's inclusion list; 'inclusions' may be used to add to / remove from / replace the SoundBank's inclusion list.",
+        "type": "string",
+        "enum": [
+          "add",
+          "remove",
+          "replace"
+        ]
+      },
+      "soundbank": {
+        "description": "The ID (GUID), name, or path of the SoundBank to add an inclusion to.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "inclusions": {
+        "description": "An array of SoundBank inclusions.",
+        "type": "array",
+        "items": {
+          "description": "A SoundBank inclusion.",
+          "type": "object",
+          "properties": {
+            "object": {
+              "description": "The ID (GUID), name, or path of the object to add to / remove from the SoundBank's inclusion list.",
+              "$ref": "waapi_definitions.json#/definitions/objectArg"
+            },
+            "filter": {
+              "description": "An array of inclusion types defining what to include.",
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "description": "One of the possible inclusion types.",
+                "type": "string",
+                "enum": [
+                  "events",
+                  "structures",
+                  "media"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "object",
+            "filter"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "soundbank",
+      "inclusions",
+      "operation"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Modifies a SoundBank's inclusion list. The 'operation' argument determines how the 'inclusions' argument modifies the SoundBank's inclusion list; 'inclusions' may be added to / removed from / replace the SoundBank's inclusion list.",
+  "examples": [
+    {
+      "args": {
+        "operation": "add",
+        "soundbank": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "inclusions": [
+          {
+            "object": "{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}",
+            "filter": [
+              "events",
+              "structures"
+            ]
+          }
+        ]
+      },
+      "description": "Adds an object to the SoundBank's inclusion list.  The 'media' filter is left out.",
+      "title": "Adding an object to the inclusion list",
+      "result": {}
+    },
+    {
+      "args": {
+        "operation": "replace",
+        "soundbank": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "inclusions": []
+      },
+      "description": "The SoundBank's inclusion list is cleared via the 'replace' operation and an empty 'inclusions' list.",
+      "title": "Clearing the inclusion list",
+      "result": {}
+    }
+  ]
+}

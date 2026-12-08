@@ -1,0 +1,86 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "soundbank": {
+        "description": "The ID (GUID), name, or path of the SoundBank to add an inclusion to.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "soundbank"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "inclusions": {
+        "description": "An array of inclusions.",
+        "type": "array",
+        "items": {
+          "description": "A SoundBank inclusion.",
+          "type": "object",
+          "properties": {
+            "object": {
+              "description": "The ID (GUID) of the object to add to / remove from the SoundBank's inclusion list.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "filter": {
+              "description": "Specifies what relations are being included.",
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "description": "Specifies one of the inclusion types.",
+                "type": "string",
+                "enum": [
+                  "events",
+                  "structures",
+                  "media"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "object",
+            "filter"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Retrieves a SoundBank's inclusion list.",
+  "examples": [
+    {
+      "args": {
+        "soundbank": "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+      },
+      "description": "Gets a SoundBank's inclusion list.",
+      "title": "Retrieving a SoundBank's inclusion list",
+      "result": {
+        "inclusions": [
+          {
+            "object": "{1111AAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}",
+            "filter": [
+              "events"
+            ]
+          },
+          {
+            "object": "{2222AAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}",
+            "filter": [
+              "structures",
+              "media"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

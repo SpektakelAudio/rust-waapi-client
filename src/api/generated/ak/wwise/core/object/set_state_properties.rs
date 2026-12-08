@@ -10,11 +10,11 @@ use crate::api::generated::primitives::*;
 /// Set the state properties of an object. Note, this will remove any previous state property, including the default ones.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreObjectSetStatePropertiesArgs {
+    /// The ID (GUID), name, or path of the object to which to set the state properties.
+    pub object: ObjectRef,
     /// An array of state properties to set.
     #[serde(rename = "stateProperties")]
     pub state_properties: Vec<String>,
-    /// The ID (GUID), name, or path of the object to which to set the state properties.
-    pub object: ObjectRef,
 }
 
 impl CoreObjectSetStatePropertiesArgs {

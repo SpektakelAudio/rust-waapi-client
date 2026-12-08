@@ -21,18 +21,24 @@ pub struct CoreObjectChildAddedPayload {
 /// Sent when an object is added as a child to another object. See `ak.wwise.core.object.structureChanged` to receive changes in batch.
 #[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct CoreObjectChildAddedOptions {
-    /// Data to be returned for every child being added.
-    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
-    pub return_fields: Option<Vec<ObjectReturnField>>,
     /// The ID (GUID) of the platform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
+    /// Data to be returned for every child being added.
+    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
+    pub return_fields: Option<Vec<ObjectReturnField>>,
 }
 
 impl CoreObjectChildAddedOptions {
     /// Creates a new [`CoreObjectChildAddedOptions`] with all fields unset.
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// The ID (GUID) of the platform.
+    pub fn platform(mut self, platform: impl Into<String>) -> Self {
+        self.platform = Some(platform.into());
+        self
     }
 
     /// Data to be returned for every child being added.
@@ -44,11 +50,5 @@ impl CoreObjectChildAddedOptions {
     /// Alias for [`Self::return_fields`].
     pub fn return_(self, return_fields: impl Into<Vec<ObjectReturnField>>) -> Self {
         self.return_fields(return_fields)
-    }
-
-    /// The ID (GUID) of the platform.
-    pub fn platform(mut self, platform: impl Into<String>) -> Self {
-        self.platform = Some(platform.into());
-        self
     }
 }

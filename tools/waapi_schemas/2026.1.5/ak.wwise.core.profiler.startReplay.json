@@ -1,0 +1,69 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "profFile": {
+        "description": "The path to the profiling session file (.prof) to replay.",
+        "type": "string"
+      },
+      "startTime": {
+        "description": "The replay start time in milliseconds. It's an absolute value in the capture's timeframe and not an offset from the beginning. Default is 0.",
+        "type": "integer",
+        "default": 0
+      },
+      "ignoreBankCommands": {
+        "description": "Don't replay bank commands. Useful when replaying from Authoring directly with Live Edit. Default is false.",
+        "type": "boolean",
+        "default": false
+      },
+      "loop": {
+        "description": "When reaching the end of the file, restart again. Default is false.",
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "profFile"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Starts replay of a profiling session file. This allows replaying captured profiling data for analysis and debugging.",
+  "examples": [
+    {
+      "args": {
+        "profFile": "C:/MyProject/Profiling/session_2024-01-15.prof"
+      },
+      "description": "Starts replay of a profiling session file from the beginning.",
+      "title": "Starting replay of a profiling session",
+      "result": {}
+    },
+    {
+      "args": {
+        "profFile": "C:/MyProject/Profiling/session_2024-01-15.prof",
+        "startTime": 5000
+      },
+      "description": "Starts replay and fast-forwards to 5 seconds into the session.",
+      "title": "Starting replay with fast-forward",
+      "result": {}
+    },
+    {
+      "args": {
+        "profFile": "C:/MyProject/Profiling/session_2024-01-15.prof",
+        "loop": true
+      },
+      "description": "Starts replay with looping enabled.",
+      "title": "Starting looped replay",
+      "result": {}
+    }
+  ]
+}

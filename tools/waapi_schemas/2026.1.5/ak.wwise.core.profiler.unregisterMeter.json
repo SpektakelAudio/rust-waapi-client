@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to receive meter data. This object must be a bus, an aux bus or a device.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Unregisters a bus or device that was registered with \\ref ak_wwise_core_profiler_registermeter.",
+  "examples": [
+    {
+      "args": {
+        "object": "Bus:MusicBus"
+      },
+      "description": "Unregisters a specific bus for metering.",
+      "title": "Unregistering a bus for metering",
+      "result": {}
+    }
+  ]
+}

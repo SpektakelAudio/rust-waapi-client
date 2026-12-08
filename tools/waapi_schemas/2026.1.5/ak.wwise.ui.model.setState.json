@@ -1,0 +1,50 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "description": "The widgets and attributes to set.",
+        "type": "array",
+        "items": {
+          "description": "The widget and attributes to set.",
+          "type": "object",
+          "properties": {
+            "state": {
+              "description": "The new state to apply to the widget.",
+              "type": "array",
+              "items": {
+                "$ref": "waapi_ui_definitions.json#/definitions/widgetAttributeEntry"
+              }
+            },
+            "widgetID": {
+              "description": "The ID of the widget.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "handleID": {
+        "description": "The ID of the handle.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "handleID",
+      "state"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the state of widgets.",
+  "examples": []
+}

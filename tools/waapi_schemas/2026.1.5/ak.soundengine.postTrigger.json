@@ -1,0 +1,50 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "Associated game object ID. Its default value is the transport game object.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "trigger": {
+        "description": "Either the ID (GUID), name, or Short ID of the Trigger.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "trigger"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Posts the specified Trigger. See <tt>AK::SoundEngine::PostTrigger</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334,
+        "trigger": "MyTrigger"
+      },
+      "description": "Posts the specified \"trigger\" by name to be applied on \"gameObject\".",
+      "title": "Posting a Trigger by name",
+      "result": {}
+    },
+    {
+      "args": {
+        "gameObject": 1122334,
+        "trigger": "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+      },
+      "description": "Posts the specified \"trigger\" by GUID to be applied on \"gameObject\".",
+      "title": "Posting a Trigger by GUID",
+      "result": {}
+    }
+  ]
+}

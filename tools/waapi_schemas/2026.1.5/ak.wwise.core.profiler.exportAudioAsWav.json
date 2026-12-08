@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "description": "File path to a .wav file.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "file"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Exports the audio captured by the profiler to a 16-bit PCM WAV file, according to the given file path. Requires the \"audio\" profiler data type to have been enabled during the capture, either from the Profiler Settings or with ak.wwise.core.profiler.enableProfilerData. The captured packets are concatenated as they were received: idle periods are not padded with silence, so the file can be shorter than the capture duration. The file uses the widest channel configuration found in the capture; packets with fewer channels have their extra channels filled with silence.",
+  "examples": [
+    {
+      "args": {
+        "file": "C:\\MyProject\\capture.wav"
+      },
+      "description": "Exports the audio of the current profiler capture to the file \"capture.wav\".",
+      "title": "Exporting the captured audio",
+      "result": {}
+    }
+  ]
+}

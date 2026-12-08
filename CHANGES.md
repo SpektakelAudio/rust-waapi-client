@@ -14,6 +14,16 @@ forced through their named constructor functions.
   object (preferring `Id`, then `Path`, then `Name`), so a returned object can be
   passed straight back into object references without manually rebuilding an
   `ObjectRef` from its `id`/`path`/`name` strings.
+- **Wwise 2026.1.5 support**: the multi-version union now also covers Wwise
+  2026.1.5, adding 11 new endpoints (`ak.wwise.core.exit`,
+  `ak.wwise.core.getBackgroundTaskCount`, `ak.wwise.core.object.searchProperties`,
+  `ak.wwise.core.profiler.captureLog.getItems`,
+  `ak.wwise.core.profiler.exportAudioAsWav`,
+  `ak.wwise.core.profiler.startReplay`, `ak.wwise.core.profiler.stopReplay`,
+  `ak.wwise.mcp.getToolExamples`, `ak.wwise.ui.getAvailableThemes`,
+  `ak.wwise.ui.getObjectColorPalette`, `ak.wwise.ui.loadTheme`) and 10 renamed
+  `ObjectType` aliases (`Segment`, `Track`, `Transition`, `Stinger`, `Fade`,
+  `TrackSequence`, `Cue`, `AudioClip`, `MidiClip`, `EventCue`).
 
 ### Changed
 - **Sealed the variants of 7 reference/query/value enums** with
@@ -61,6 +71,31 @@ forced through their named constructor functions.
   `call`/`call_raw`/`subscribe`/`subscribe_raw` escape hatches. `subscribe_typed`
   remains public (it is a user-facing convenience, not used by the generated
   code).
+- **`getPropertyInfo` now supports `objectType` and return-field options**:
+  Wwise 2026 added `objectType` (a third `oneOf` alternative alongside `object`
+  and `classId`) and an `optionsSchema` (`return` fields). `CoreObjectGetPropertyInfoArgs`
+  now exposes `object()`, `object_type()`, and `class_id()` constructors, and
+  `get_property_info` takes a `CoreObjectGetPropertyInfoOptions` argument (pass
+  `Default` when calling older Wwise versions, which ignore it).
+
+### Fixed
+- **`$ref` resolution in topic payload schemas**: the generator now
+  dereferences top-level `$ref` in `publishSchema` and resolves local
+  `#/definitions/...` references against the shared definition files. This fixes
+  the 2026 `ak.wwise.core.profiler.captureLog.itemAdded` payload, whose schema
+  moved to `waapi_definitions.json#/definitions/captureLogItem`; the payload now
+  correctly carries its fields (including the new `typeId`) and types
+  `gameObjectId` as `GameObjectRef` again.
+- **`resolve_authoring_dir` checks the system-wide library path**: the schema
+  fetch script now searches `/Library/Application Support/Audiokinetic` in
+  addition to `~/Library`, so it finds the Authoring definition files Wwise
+  installs on macOS.
+- **Response `required` fields are intersected across schema versions**: the
+  generator now keeps a response field required only if every covered version
+  requires it. This prevents fields added in a newer Wwise (such as
+  `getProjectInfo` `platforms[].shortId` in 2026) from being emitted as
+  mandatory and failing deserialization of older-version responses; such fields
+  now become `Option` with a serde default.
 
 ## [0.2.1]
 

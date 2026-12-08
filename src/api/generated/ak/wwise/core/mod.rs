@@ -10,6 +10,8 @@
 //! | WAAPI URI | Client Method | Types |
 //! |---|---|---|
 //! | `ak.wwise.core.executeLuaScript` | [`WwiseCoreClient::execute_lua_script`](crate::api::blocking_clients::WwiseCoreClient::execute_lua_script) | [`CoreExecuteLuaScriptArgs`], [`CoreExecuteLuaScriptResponse`] |
+//! | `ak.wwise.core.exit` | [`WwiseCoreClient::exit`](crate::api::blocking_clients::WwiseCoreClient::exit) | `()` |
+//! | `ak.wwise.core.getBackgroundTaskCount` | [`WwiseCoreClient::get_background_task_count`](crate::api::blocking_clients::WwiseCoreClient::get_background_task_count) | [`CoreGetBackgroundTaskCountResponse`] |
 //! | `ak.wwise.core.getInfo` | [`WwiseCoreClient::get_info`](crate::api::blocking_clients::WwiseCoreClient::get_info) | [`CoreGetInfoResponse`] |
 //! | `ak.wwise.core.getProjectInfo` | [`WwiseCoreClient::get_project_info`](crate::api::blocking_clients::WwiseCoreClient::get_project_info) | [`CoreGetProjectInfoResponse`] |
 //! | `ak.wwise.core.ping` | [`WwiseCoreClient::ping`](crate::api::blocking_clients::WwiseCoreClient::ping) | [`CorePingResponse`] |
@@ -40,6 +42,9 @@ pub mod undo;
 #[allow(non_snake_case)]
 pub mod workUnit;
 pub use execute_lua_script::{CoreExecuteLuaScriptArgs, CoreExecuteLuaScriptResponse};
+mod exit;
+mod get_background_task_count;
+pub use get_background_task_count::CoreGetBackgroundTaskCountResponse;
 mod get_info;
 pub use get_info::CoreGetInfoResponse;
 mod get_project_info;

@@ -1,0 +1,138 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "position": {
+        "description": "The 3D position to set for the game object.",
+        "type": "object",
+        "properties": {
+          "position": {
+            "description": "Position of the listener.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "X Position.",
+                "type": "number"
+              },
+              "y": {
+                "description": "Y Position.",
+                "type": "number"
+              },
+              "z": {
+                "description": "Z Position.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "orientationFront": {
+            "description": "Orientation of the listener.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "X Position.",
+                "type": "number"
+              },
+              "y": {
+                "description": "Y Position.",
+                "type": "number"
+              },
+              "z": {
+                "description": "Z Position.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "orientationTop": {
+            "description": "Top orientation of the listener.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "X Position.",
+                "type": "number"
+              },
+              "y": {
+                "description": "Y Position.",
+                "type": "number"
+              },
+              "z": {
+                "description": "Z Position.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "orientationFront",
+          "orientationTop",
+          "position"
+        ]
+      },
+      "gameObject": {
+        "description": "Game Object identifier.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "gameObject",
+      "position"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the position of a game object. See <tt>AK::SoundEngine::SetPosition</tt>.",
+  "examples": [
+    {
+      "args": {
+        "position": {
+          "position": {
+            "x": 5,
+            "y": 10,
+            "z": 100
+          },
+          "orientationFront": {
+            "x": 100,
+            "y": 200,
+            "z": 0
+          },
+          "orientationTop": {
+            "x": 0,
+            "y": 0,
+            "z": 200
+          }
+        },
+        "gameObject": 1122334
+      },
+      "description": "Sets the position of \"gameObject\" to \"position/position\" with the provided orientation.",
+      "return": {},
+      "title": "Setting the position of a game object"
+    }
+  ]
+}

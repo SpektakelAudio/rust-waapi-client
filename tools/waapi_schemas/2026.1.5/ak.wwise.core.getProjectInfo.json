@@ -1,0 +1,604 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Project id.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "name": {
+        "description": "The Project name. Note that the Project name can differ from the WPROJ file name, if the file was renamed after Project creation.",
+        "type": "string"
+      },
+      "platforms": {
+        "description": "Array of the Platforms defined in the project.",
+        "type": "array",
+        "items": {
+          "description": "Platform defined in the project.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Platform unique id.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "shortId": {
+              "description": "Platform short id (32-bit).",
+              "$ref": "common_definitions.json#/definitions/uint32"
+            },
+            "name": {
+              "description": "Platform name defined in the Project.",
+              "type": "string"
+            },
+            "baseName": {
+              "description": "The name of the deployment platform used in file system.",
+              "type": "string"
+            },
+            "baseDisplayName": {
+              "description": "The official name of the deployment platform. The name could contain special characters.",
+              "type": "string"
+            },
+            "soundBankPath": {
+              "description": "The path on which the SoundBank files are generated for this Platform.",
+              "type": "string"
+            },
+            "copiedMediaPath": {
+              "description": "The path on which the SoundBank media files are copied for this Platform.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "shortId",
+            "baseName",
+            "baseDisplayName",
+            "soundBankPath",
+            "copiedMediaPath"
+          ]
+        }
+      },
+      "languages": {
+        "description": "Array of the Languages defined in the project.",
+        "type": "array",
+        "items": {
+          "description": "Language defined in the project.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Language unique id.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "shortId": {
+              "description": "The short ID (32-bit) of the language.",
+              "$ref": "common_definitions.json#/definitions/uint32"
+            },
+            "name": {
+              "description": "Language name.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "shortId"
+          ]
+        }
+      },
+      "path": {
+        "description": "The absolute path to the WPROJ file.",
+        "type": "string"
+      },
+      "directories": {
+        "description": "Collection of directories used by Wwise.",
+        "type": "object",
+        "properties": {
+          "properties": {
+            "description": "The root directory of the project. See \\ref defining_custom_properties for more information.",
+            "type": "string"
+          },
+          "commands": {
+            "description": "The Commands directory of the project. See \\ref defining_custom_commands for more information.",
+            "type": "string"
+          },
+          "cache": {
+            "description": "The .cache directory of the project, as specified in the Project Settings. The .cache directory contains converted media files (WEM files).",
+            "type": "string"
+          },
+          "root": {
+            "description": "The root directory of the project, where is located the wproj file.",
+            "type": "string"
+          },
+          "originals": {
+            "description": "The Originals directory of the project, as specified in the Project Settings. The Originals directory contains the project's WAV files, separated by languages.",
+            "type": "string"
+          },
+          "soundBankOutputRoot": {
+            "description": "The SoundBank output root directory of the project, as specified in the Project Settings. This directory contains the Project's SoundBank C++ header, XML and JSON files. See the 'platforms' section for Platform specific directories.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "root",
+          "cache",
+          "originals",
+          "soundBankOutputRoot",
+          "commands",
+          "properties"
+        ]
+      },
+      "displayTitle": {
+        "description": "The complete text from the Wwise titlebar.",
+        "type": "string"
+      },
+      "isDirty": {
+        "description": "True if the Project or any of the Work Units have unsaved changes.",
+        "type": "boolean"
+      },
+      "currentLanguageId": {
+        "description": "The current Language set in the user interface.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "referenceLanguageId": {
+        "description": "The reference Language set in the Language settings.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "currentPlatformId": {
+        "description": "The current Platform set in the user interface.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "defaultConversion": {
+        "description": "The default Conversion Settings object used in the Project.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Conversion Settings unique id.",
+            "$ref": "common_definitions.json#/definitions/guid"
+          },
+          "name": {
+            "description": "Conversion Settings object name.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "defaultWorkUnits": {
+        "description": "Default work units organized by category.",
+        "type": "object",
+        "properties": {
+          "Effects": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "States": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Busses": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Containers": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Events": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Switches": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "SoundBanks": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "GameParameters": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Devices": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Presets": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "SoundcasterSessions": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "MixingSessions": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Queries": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Triggers": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Attenuations": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "DynamicDialogue": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Conversions": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Modulators": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "ControlSurfaceSessions": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "VirtualAcoustics": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "Metadatas": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          },
+          "SidechainMixes": {
+            "$ref": "#/definitions/defaultWorkUnit"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "Busses",
+          "Containers",
+          "Events",
+          "Switches",
+          "States",
+          "SoundBanks",
+          "GameParameters",
+          "Effects",
+          "Devices",
+          "Presets",
+          "SoundcasterSessions",
+          "MixingSessions",
+          "Queries",
+          "Triggers",
+          "Attenuations",
+          "DynamicDialogue",
+          "Conversions",
+          "Modulators",
+          "ControlSurfaceSessions",
+          "VirtualAcoustics",
+          "Metadatas",
+          "SidechainMixes"
+        ]
+      },
+      "defaultImportWorkUnit": {
+        "description": "The default location to import WAV and MIDI files as sounds and segments.",
+        "$ref": "#/definitions/defaultWorkUnit"
+      }
+    },
+    "definitions": {
+      "defaultWorkUnit": {
+        "description": "The work unit information.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Work Unit unique id.",
+            "$ref": "common_definitions.json#/definitions/guid"
+          },
+          "name": {
+            "description": "Name of the Work Unit in the Project.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path in the Project.",
+            "type": "string"
+          },
+          "filePath": {
+            "description": "Absolute path in file system.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "path",
+          "filePath"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "displayTitle",
+      "path",
+      "id",
+      "isDirty",
+      "currentLanguageId",
+      "referenceLanguageId",
+      "languages",
+      "currentPlatformId",
+      "platforms",
+      "defaultConversion",
+      "directories"
+    ]
+  },
+  "description": "Retrieve information about the current project opened, including platforms, languages and project directories.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Gets information about the current opened project.",
+      "title": "Getting the information about the current Project",
+      "result": {
+        "id": "{4DA5940A-0C59-43B3-A8FD-8AFFC0DA0711}",
+        "name": "IntegrationDemo",
+        "platforms": [
+          {
+            "id": "{A2D401DE-0000-0000-0000-000000000000}",
+            "shortId": 2731803102,
+            "name": "Android",
+            "baseName": "Android",
+            "baseDisplayName": "Android™",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\Android\\assets\\GeneratedSoundBanks\\Android\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\Android\\assets\\GeneratedSoundBanks\\Android\\Media"
+          },
+          {
+            "id": "{ECE03DB4-0000-0000-0000-000000000000}",
+            "shortId": 3974118836,
+            "name": "iOS",
+            "baseName": "iOS",
+            "baseDisplayName": "iOS",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\iOS\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\iOS\\Media"
+          },
+          {
+            "id": "{BD0BDF13-0000-0000-0000-000000000000}",
+            "shortId": 3171671827,
+            "name": "Linux",
+            "baseName": "Linux",
+            "baseDisplayName": "Linux",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Linux\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Linux\\Media"
+          },
+          {
+            "id": "{9C6217D5-0000-0000-0000-000000000000}",
+            "shortId": 2623674325,
+            "name": "Mac",
+            "baseName": "Mac",
+            "baseDisplayName": "Mac®",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Mac\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Mac\\Media"
+          },
+          {
+            "id": "{3AF9B9B6-0000-0000-0000-000000000000}",
+            "shortId": 989444534,
+            "name": "PS4",
+            "baseName": "PS4",
+            "baseDisplayName": "PlayStation®4",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\PS4\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\PS4\\Media"
+          },
+          {
+            "id": "{D5ED7120-0000-0000-0000-000000000000}",
+            "shortId": 3589108000,
+            "name": "PS5",
+            "baseName": "PS5",
+            "baseDisplayName": "PlayStation®5",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\PS5\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\PS5\\Media"
+          },
+          {
+            "id": "{EE08C214-0000-0000-0000-000000000000}",
+            "shortId": 3993551380,
+            "name": "Switch",
+            "baseName": "Switch",
+            "baseDisplayName": "Switch™",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Switch\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Switch\\Media"
+          },
+          {
+            "id": "{6E0CB257-0000-0000-0000-000000000000}",
+            "shortId": 1846325847,
+            "name": "Windows",
+            "baseName": "Windows",
+            "baseDisplayName": "Windows®",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Windows\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\Windows\\Media"
+          },
+          {
+            "id": "{B131584B-0000-0000-0000-000000000000}",
+            "shortId": 2972801099,
+            "name": "XboxOne",
+            "baseName": "XboxOne",
+            "baseDisplayName": "Xbox One™",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\XboxOne\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\XboxOne\\Media"
+          },
+          {
+            "id": "{DCABC33B-0000-0000-0000-000000000000}",
+            "shortId": 3702244155,
+            "name": "XboxSeriesX",
+            "baseName": "XboxSeriesX",
+            "baseDisplayName": "Xbox Series X™",
+            "soundBankPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\XboxSeriesX\\",
+            "copiedMediaPath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\XboxSeriesX\\Media"
+          }
+        ],
+        "languages": [
+          {
+            "id": "{C7DD1F00-ECD1-4598-B60F-EAE32C06EC46}",
+            "shortId": 684519430,
+            "name": "English(US)"
+          },
+          {
+            "id": "{87AD0603-CBEB-4D18-89B0-EBA48B97FA28}",
+            "shortId": 1024389618,
+            "name": "French(Canada)"
+          }
+        ],
+        "path": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\IntegrationDemo.wproj",
+        "directories": {
+          "properties": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Add-ons\\Properties",
+          "commands": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Add-ons\\Commands",
+          "cache": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\.cache\\",
+          "root": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\",
+          "originals": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Originals\\",
+          "soundBankOutputRoot": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\GeneratedSoundBanks\\"
+        },
+        "displayTitle": "IntegrationDemo - Wwise 2022.1.0",
+        "isDirty": false,
+        "currentLanguageId": "{C7DD1F00-ECD1-4598-B60F-EAE32C06EC46}",
+        "referenceLanguageId": "{C7DD1F00-ECD1-4598-B60F-EAE32C06EC46}",
+        "currentPlatformId": "{A2D401DE-0000-0000-0000-000000000000}",
+        "defaultConversion": {
+          "id": "{3A429FCB-87D8-458B-B315-DBE8023064B3}",
+          "name": "SFX"
+        },
+        "defaultWorkUnits": {
+          "Effects": {
+            "id": "{CBCD5E47-0326-4499-8DD7-96BFD532DF8F}",
+            "name": "Default Work Unit",
+            "path": "\\Effects\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Effects\\Default Work Unit.wwu"
+          },
+          "States": {
+            "id": "{633EFFDB-EB40-4378-90D1-C968054DF884}",
+            "name": "Default Work Unit",
+            "path": "\\States\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\States\\Default Work Unit.wwu"
+          },
+          "Busses": {
+            "id": "{6A41A86E-9442-4E79-BA2C-7B5E7EBC9CCA}",
+            "name": "Default Work Unit",
+            "path": "\\Busses\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Busses\\Default Work Unit.wwu"
+          },
+          "Containers": {
+            "id": "{FC28479A-3582-4585-B42A-656601E22FCC}",
+            "name": "Default Work Unit",
+            "path": "\\Containers\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Containers\\Default Work Unit.wwu"
+          },
+          "Events": {
+            "id": "{3F70CB5C-8329-4427-B01A-C0F6F1CDFCCE}",
+            "name": "Default Work Unit",
+            "path": "\\Events\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Events\\Default Work Unit.wwu"
+          },
+          "Switches": {
+            "id": "{C04FB53E-A068-4453-9430-448E1EFED02F}",
+            "name": "Default Work Unit",
+            "path": "\\Switches\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Switches\\Default Work Unit.wwu"
+          },
+          "SoundBanks": {
+            "id": "{4497965E-B1E4-45BD-9AFA-107280A5515D}",
+            "name": "Default Work Unit",
+            "path": "\\SoundBanks\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\SoundBanks\\Default Work Unit.wwu"
+          },
+          "GameParameters": {
+            "id": "{ECE24441-CE46-4300-ACF9-59D9C6727C71}",
+            "name": "Default Work Unit",
+            "path": "\\Game Parameters\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Game Parameters\\Default Work Unit.wwu"
+          },
+          "Devices": {
+            "id": "{39D4D710-63AC-4C47-9017-5F756B012DFA}",
+            "name": "Default Work Unit",
+            "path": "\\Devices\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Devices\\Default Work Unit.wwu"
+          },
+          "Presets": {
+            "id": "{6ADCC75D-D3E3-483C-B4C9-B5C6E220E7DB}",
+            "name": "Default Work Unit",
+            "path": "\\Presets\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Presets\\Default Work Unit.wwu"
+          },
+          "SoundcasterSessions": {
+            "id": "{492075B7-B4F2-4154-8113-F03A5E467F05}",
+            "name": "Default Work Unit",
+            "path": "\\Soundcaster Sessions\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Soundcaster Sessions\\Default Work Unit.wwu"
+          },
+          "MixingSessions": {
+            "id": "{82564C28-846F-4828-8AF3-6F3697EFB9F8}",
+            "name": "Default Work Unit",
+            "path": "\\Mixing Sessions\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Mixing Sessions\\Default Work Unit.wwu"
+          },
+          "Queries": {
+            "id": "{7929FD5A-9809-401E-AAA3-9DDA26B18A6A}",
+            "name": "Default Work Unit",
+            "path": "\\Queries\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Queries\\Default Work Unit.wwu"
+          },
+          "Triggers": {
+            "id": "{F7DA67E3-8A00-458C-BEB0-267219FE8ABC}",
+            "name": "Default Work Unit",
+            "path": "\\Triggers\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Triggers\\Default Work Unit.wwu"
+          },
+          "Attenuations": {
+            "id": "{77D439CE-825D-4F52-A68D-B377BBD7A6A2}",
+            "name": "Default Work Unit",
+            "path": "\\Attenuations\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Attenuations\\Default Work Unit.wwu"
+          },
+          "DynamicDialogue": {
+            "id": "{F806CF67-874A-4A26-BE5C-16C6F4874DDF}",
+            "name": "Default Work Unit",
+            "path": "\\Dynamic Dialogue\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Dynamic Dialogue\\Default Work Unit.wwu"
+          },
+          "Conversions": {
+            "id": "{01366D8F-3858-4A39-8F82-63F1D6374160}",
+            "name": "Default Work Unit",
+            "path": "\\Conversion Settings\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Conversion Settings\\Default Work Unit.wwu"
+          },
+          "Modulators": {
+            "id": "{185DD539-ACB5-4BBD-8862-C787ADC1E53D}",
+            "name": "Default Work Unit",
+            "path": "\\Modulators\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Modulators\\Default Work Unit.wwu"
+          },
+          "ControlSurfaceSessions": {
+            "id": "{F3D62182-FF3F-47AD-9F94-AFAB371C0C48}",
+            "name": "Default Work Unit",
+            "path": "\\Control Surface Sessions\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Control Surface Sessions\\Default Work Unit.wwu"
+          },
+          "VirtualAcoustics": {
+            "id": "{632D7D54-5E6C-462B-8062-C1DF2D8F8932}",
+            "name": "Default Work Unit",
+            "path": "\\Virtual Acoustics\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Virtual Acoustics\\Default Work Unit.wwu"
+          },
+          "Metadatas": {
+            "id": "{4179DDCC-0852-427B-8BB2-0A1177160A21}",
+            "name": "Default Work Unit",
+            "path": "\\Metadata\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Metadata\\Default Work Unit.wwu"
+          },
+          "SidechainMixes": {
+            "id": "{F7DA67E3-8A00-458C-BEB0-267219FE8ABC}",
+            "name": "Default Work Unit",
+            "path": "\\Sidechain Mixes\\Default Work Unit",
+            "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Sidechain Mixes\\Default Work Unit.wwu"
+          }
+        },
+        "defaultImportWorkUnit": {
+          "id": "{FC28479A-3582-4585-B42A-656601E22FCC}",
+          "name": "Default Work Unit",
+          "path": "\\Containers\\Default Work Unit",
+          "filePath": "C:\\Wwise\\SDK\\samples\\IntegrationDemo\\WwiseProject\\Containers\\Default Work Unit.wwu"
+        }
+      }
+    }
+  ]
+}

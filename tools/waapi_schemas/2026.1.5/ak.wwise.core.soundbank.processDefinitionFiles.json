@@ -1,0 +1,44 @@
+{
+  "argsSchema": {
+    "description": "The path to the SoundBank Definition File.",
+    "type": "object",
+    "properties": {
+      "files": {
+        "description": "An array of SoundBank definition files.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "description": "SoundBank Definition Files.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "files"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Imports SoundBank definitions from the specified file. Multiple files can be specified. See the WAAPI log for status messages.",
+  "examples": [
+    {
+      "args": {
+        "files": [
+          "soundbank_definitions_1-3.txt",
+          "soundbank_definitions_4-401"
+        ]
+      },
+      "description": "Imports the SoundBank Definitions from the specified text files.",
+      "title": "Import SoundBank Definitions from file."
+    }
+  ]
+}

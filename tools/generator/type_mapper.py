@@ -118,6 +118,16 @@ def rust_type(
             return mapped
         if ref == "#" and self_name:
             return self_name
+        # A local `#/definitions/X` ref inside a schema pulled from a
+        # definitions file may have a REF_TYPES override keyed on the
+        # file-qualified form (e.g. `#/definitions/gameObject` ->
+        # `waapi_definitions.json#/definitions/gameObject` -> `GameObjectRef`).
+        normalized = ctx.schemas.normalize_ref(ref, ctx.doc, ctx.local_root)
+        if normalized is not None and normalized in REF_TYPES:
+            mapped = REF_TYPES[normalized]
+            if mapped == "serde_json::Value":
+                _record_fallback(ctx, field_context, f"REF_TYPES[{normalized}]")
+            return mapped
         resolved = ctx.schemas.resolve(ref, ctx.doc, ctx.local_root)
         if resolved is None:
             _record_fallback(ctx, field_context, f"unresolved $ref {ref}")

@@ -1,0 +1,305 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "For internal use only! The ID (GUID) to assign to the newly created Object.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "name": {
+        "description": "The name of the new object.",
+        "type": "string"
+      },
+      "notes": {
+        "description": "The notes or comments of the new object.",
+        "type": "string"
+      },
+      "parent": {
+        "description": "The ID (GUID), name, or path of the parent of the new object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "children": {
+        "$ref": "#/definitions/children"
+      },
+      "list": {
+        "description": "The name of the list in which to insert the object. If this argument is set, the object gets inserted in a list owned by the parent and not as a child.",
+        "type": "string"
+      },
+      "type": {
+        "description": "The type of the new object. See \\ref wobjects_index for possible object types.",
+        "type": "string"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform used when setting properties via this command. Not specifying a platform sets the value for all linked platforms.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "autoAddToSourceControl": {
+        "description": "Determines if Wwise automatically performs an Add source control operation for affected work units. Defaults to true.",
+        "type": "boolean"
+      },
+      "onNameConflict": {
+        "description": "The action to take if \"parent\" already has a child with the same name. Default value is \"fail\". See \\ref waapi_create_objects_modes for more information.",
+        "type": "string",
+        "oneOf": [
+          {
+            "description": "The new object receives a unique name, which is the name of the existing object with numbers appended.",
+            "enum": [
+              "rename"
+            ]
+          },
+          {
+            "description": "The object at the destination is deleted (including its children), and a new object is created.",
+            "enum": [
+              "replace"
+            ]
+          },
+          {
+            "description": "No changes are made, and an error is returned. This is the default value.",
+            "enum": [
+              "fail"
+            ]
+          },
+          {
+            "description": "Merges the new or modified properties, references, and children into the object at the destination, and does not change any unmodified aspects of the existing object.",
+            "enum": [
+              "merge"
+            ]
+          }
+        ]
+      }
+    },
+    "definitions": {
+      "children": {
+        "description": "An array of child objects to be created.",
+        "type": "array",
+        "items": {
+          "description": "A child object to be created.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "For internal use only! The ID (GUID) to assign to the newly created Object.",
+              "$ref": "common_definitions.json#/definitions/guid"
+            },
+            "name": {
+              "description": "The name of the new object.",
+              "type": "string"
+            },
+            "notes": {
+              "description": "The notes or comments of the new object.",
+              "type": "string"
+            },
+            "children": {
+              "description": "An array of child objects to be created (Recursive).",
+              "$ref": "#/definitions/children"
+            },
+            "type": {
+              "description": "The type of the new object. See \\ref wobjects_index for possible object types or \\ref wobjectnodetypes for possible node types.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "common_definitions.json#/definitions/propertyValue"
+          },
+          "patternProperties": {
+            "^@[:_a-zA-Z0-9]+$": {
+              "description": "Sets the value of property \\@propertyName. See \\ref wobjects_index for property names.",
+              "$ref": "common_definitions.json#/definitions/propertyValue"
+            }
+          },
+          "required": [
+            "type",
+            "name"
+          ]
+        }
+      }
+    },
+    "additionalProperties": {
+      "$ref": "common_definitions.json#/definitions/propertyValue"
+    },
+    "patternProperties": {
+      "^@[:_a-zA-Z0-9]+$": {
+        "description": "Sets the value of property \\@propertyName. See \\ref wobjects_index for property names.",
+        "$ref": "common_definitions.json#/definitions/propertyValue"
+      }
+    },
+    "required": [
+      "type",
+      "name",
+      "parent"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "The ID (GUID) of the newly created Object.",
+        "$ref": "common_definitions.json#/definitions/guid"
+      },
+      "name": {
+        "description": "The name of the newly created Object.",
+        "type": "string"
+      },
+      "children": {
+        "description": "The children of objects created.",
+        "type": "array",
+        "items": {
+          "description": "An object created.",
+          "$ref": "#"
+        }
+      }
+    }
+  },
+  "description": "Creates an object of type 'type', as a child of 'parent'. See \\ref waapi_import for more information about creating objects. Also see \\ref ak_wwise_core_audio_import to import audio files to Wwise. To create Effect or Source plug-ins, use \\ref ak_wwise_core_object_set, and see \\ref wobjects_index for the classId.",
+  "examples": [
+    {
+      "args": {
+        "name": "Boom",
+        "parent": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+        "type": "Sound"
+      },
+      "description": "Creates a new Sound object called 'Boom' under the specified parent.",
+      "title": "Creating a Sound object",
+      "result": {
+        "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "name": "Boom"
+      }
+    },
+    {
+      "args": {
+        "name": "Foot Steps",
+        "parent": "\\Containers\\Default Work Unit",
+        "type": "Folder",
+        "onNameConflict": "rename"
+      },
+      "description": "Creates a new virtual folder called 'Guns' under the default work unit. If a folder with the same name already exists, it automatically finds a unique name.",
+      "title": "Creating a Virtual Folder",
+      "result": {
+        "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "name": "Foot Steps"
+      }
+    },
+    {
+      "args": {
+        "name": "My Property Container",
+        "parent": "{A9129D80-07E0-11E7-93AE-92361F002671}",
+        "type": "PropertyContainer"
+      },
+      "description": "Creates a new virtual folder called 'Guns' under the default work unit. If a folder with the same name already exists, it automatically finds a unique name.",
+      "title": "Creating a Property Container",
+      "result": {
+        "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "name": "My Property Container"
+      }
+    },
+    {
+      "args": {
+        "name": "WAAPI",
+        "parent": "\\Events\\Default Work Unit",
+        "children": [
+          {
+            "name": "Play_SFX",
+            "children": [
+              {
+                "ActionType": 1,
+                "Target": "\\Containers\\Default Work Unit\\SFX",
+                "name": "",
+                "type": "Action"
+              }
+            ],
+            "type": "Event"
+          }
+        ],
+        "type": "Folder",
+        "onNameConflict": "merge"
+      },
+      "description": "Creates an event called 'Play_SFX' under the virtual folder 'WAAPI', with Play action on the SFX sound object. See \\ref wwiseobject_action for the list of possible event properties and action types.",
+      "title": "Creating a Play Event on a Sound",
+      "result": {
+        "id": "{6114659F-9274-4031-B90E-F369568532E0}",
+        "name": "WAAPI",
+        "children": [
+          {
+            "id": "{F546017D-201A-49BD-8D4E-0A28F5DBB28D}",
+            "name": "Play_SFX",
+            "children": [
+              {
+                "id": "{400D0354-0FDB-48B4-B341-9DFA0B76078D}",
+                "name": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "RandomOrSequence": 1,
+        "name": "Boom",
+        "parent": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+        "children": [
+          {
+            "name": "A",
+            "type": "Sound"
+          },
+          {
+            "name": "B",
+            "type": "Sound"
+          }
+        ],
+        "type": "RandomSequenceContainer"
+      },
+      "description": "Creates a Random Container called 'Boom' under the specified parent, with two Sound objects 'A' and 'B'.",
+      "title": "Creating a Random Container with two Sound objects",
+      "result": {
+        "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "name": "Boom",
+        "children": [
+          {
+            "id": "{46813545-2168-3547-8328-681AB678D6F5}",
+            "name": "A"
+          },
+          {
+            "id": "{68465134-2548-2377-3541-321354318ABD}",
+            "name": "B"
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "CueType": 2,
+        "TimeMs": 1200,
+        "name": "My Cue",
+        "parent": "\\Containers\\Default Work Unit\\My Segment",
+        "list": "Cues",
+        "type": "Cue"
+      },
+      "description": "Creates a Custom Cue inside an existing Segment with the specified name and time in milliseconds.",
+      "title": "Adding a Custom Cue to an existing Segment",
+      "result": {
+        "id": "{1629938A-24F7-451F-B01F-49F448CED8FF}",
+        "name": "My Cue"
+      }
+    },
+    {
+      "args": {
+        "Metadata": "{F3FCCECA-170B-4958-9CDF-14CE25C58EBC}",
+        "name": "",
+        "parent": "\\Containers\\Default Work Unit\\MySound",
+        "list": "Metadata",
+        "type": "MetadataSlot"
+      },
+      "description": "Creates a Metadata entry in the Metadata object list inside an existing Sound SFX. The Metadata is a shareset with the specified GUID.",
+      "title": "Adding a Metadata shareset to an existing Sound SFX",
+      "result": {
+        "id": "{8E795E58-95F9-42F1-BB24-1D36283362A2}",
+        "name": ""
+      }
+    }
+  ]
+}

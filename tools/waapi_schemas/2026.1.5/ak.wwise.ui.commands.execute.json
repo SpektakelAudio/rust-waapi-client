@@ -1,0 +1,109 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "description": "A value to pass to the command. Some commands can take a value as an argument. See the commands for more information.",
+        "$ref": "common_definitions.json#/definitions/propertyValue"
+      },
+      "platforms": {
+        "description": "An array of platform. Each platform is an ID (GUID) or a unique name. Some commands can take platforms as arguments. See the commands for more information.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/platformArg"
+        }
+      },
+      "command": {
+        "description": "The ID of the command to execute. See \\ref globalcommandsids for the lists of commands.",
+        "type": "string"
+      },
+      "objects": {
+        "description": "An array of objects. Each object is an ID (GUID), name, or path of the object. Some commands can take objects as arguments. See the commands for more information.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/objectArg"
+        }
+      },
+      "files": {
+        "description": "An array of files. Each object is an path to a file. Some commands can take files as arguments. See the commands for more information.",
+        "type": "array",
+        "items": {
+          "description": "A path to a file. Some commands can take files as arguments. See the commands for more information.",
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "command"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Executes a command. Some commands can take a list of objects as parameters. See \\ref globalcommandsids for the available commands.",
+  "examples": [
+    {
+      "args": {
+        "command": "FindInProjectExplorerSyncGroup1",
+        "objects": [
+          "{83D27335-6B94-4939-A01F-F00BEEB36E24}",
+          "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+        ]
+      },
+      "description": "Finds the specified objects in the Project Explorer view (Selection Channel 1), and selects them.",
+      "title": "Finding and selecting objects in Project Explorer",
+      "result": {}
+    },
+    {
+      "args": {
+        "command": "ConvertCurrentPlatform",
+        "objects": [
+          "{83D27335-6B94-4939-A01F-F00BEEB36E24}",
+          "{A076AA65-B71A-45BB-8841-5A20C52CE727}"
+        ]
+      },
+      "description": "Executes \"ConvertCurrentPlatform\" on objects defined by \"objects\" GUID's.",
+      "title": "Executing a command requiring the object's parameter",
+      "result": {}
+    },
+    {
+      "args": {
+        "command": "ResetAllMutes"
+      },
+      "description": "Executes the \"ResetAllMutes\" command.",
+      "title": "Executing a command not requiring the object's parameter",
+      "result": {}
+    },
+    {
+      "args": {
+        "value": true,
+        "command": "Mute",
+        "objects": [
+          "\\Containers\\Default Work Unit\\MySound"
+        ]
+      },
+      "description": "Executes the \"Mute\" command and specify the mute state.",
+      "title": "Muting the specified object",
+      "result": {}
+    },
+    {
+      "args": {
+        "command": "Mute",
+        "objects": [
+          "\\Containers\\Default Work Unit\\MySound"
+        ]
+      },
+      "description": "Executes the \"Mute\" command without specifying a value to toggle the current state.",
+      "title": "Toggling the Mute state on the specified object",
+      "result": {}
+    }
+  ]
+}

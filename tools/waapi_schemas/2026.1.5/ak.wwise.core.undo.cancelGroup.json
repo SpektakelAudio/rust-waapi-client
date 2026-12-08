@@ -1,0 +1,32 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "undo": {
+        "description": "Specify if the operations are undone. False when not specified.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "required": []
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Cancels the last undo group.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Cancels an undo group.",
+      "title": "Canceling an undo group",
+      "result": {}
+    }
+  ]
+}

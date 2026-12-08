@@ -15,20 +15,20 @@ pub struct CoreObjectCreateArgs {
     pub id: Option<String>,
     /// The name of the new object.
     pub name: String,
-    /// The type of the new object. See the Wwise Objects Reference for possible object types.
-    #[serde(rename = "type")]
-    pub object_type: ObjectType,
     /// The notes or comments of the new object.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     /// The ID (GUID), name, or path of the parent of the new object.
     pub parent: ObjectRef,
-    /// The name of the list in which to insert the object. If this argument is set, the object gets inserted in a list owned by the parent and not as a child.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub list: Option<String>,
     /// An array of child objects to be created.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<ChildObject>>,
+    /// The name of the list in which to insert the object. If this argument is set, the object gets inserted in a list owned by the parent and not as a child.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub list: Option<String>,
+    /// The type of the new object. See the Wwise Objects Reference for possible object types.
+    #[serde(rename = "type")]
+    pub object_type: ObjectType,
     /// The ID (GUID) or unique name of the platform used when setting properties via this command. Not specifying a platform sets the value for all linked platforms.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<PlatformRef>,
@@ -55,8 +55,8 @@ impl CoreObjectCreateArgs {
             name: name.into(),
             id: None,
             notes: None,
-            list: None,
             children: None,
+            list: None,
             platform: None,
             auto_add_to_source_control: None,
             on_name_conflict: None,
@@ -76,15 +76,15 @@ impl CoreObjectCreateArgs {
         self
     }
 
-    /// The name of the list in which to insert the object. If this argument is set, the object gets inserted in a list owned by the parent and not as a child.
-    pub fn list(mut self, list: impl Into<String>) -> Self {
-        self.list = Some(list.into());
-        self
-    }
-
     /// An array of child objects to be created.
     pub fn children(mut self, children: impl Into<Vec<ChildObject>>) -> Self {
         self.children = Some(children.into());
+        self
+    }
+
+    /// The name of the list in which to insert the object. If this argument is set, the object gets inserted in a list owned by the parent and not as a child.
+    pub fn list(mut self, list: impl Into<String>) -> Self {
+        self.list = Some(list.into());
         self
     }
 

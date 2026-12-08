@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves all parameters affecting voice volume, highpass and lowpass for a voice path, resolved from pipeline IDs.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetVoiceContributionsArgs {
-    /// Time in milliseconds to query for voices, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for voice contributions.
     pub time: CursorTime,
     /// The pipeline ID of the voice to get contributions from.
     #[serde(rename = "voicePipelineID")]

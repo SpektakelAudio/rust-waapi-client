@@ -1,0 +1,73 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "gameObject": {
+        "description": "The unique ID of the game object. When not specified, <tt>AK_INVALID_GAME_OBJECT</tt> is used.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "event": {
+        "description": "Either the ID (GUID), name, or Short ID of the Event.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "event"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "return": {
+        "description": "The playing ID of the Event launched, or \\c AK_INVALID_PLAYING_ID if posting the event failed.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "return"
+    ]
+  },
+  "description": "Asynchronously post an Event to the sound engine (by event ID). See <tt>AK::SoundEngine::PostEvent</tt>.",
+  "examples": [
+    {
+      "args": {
+        "gameObject": 1122334,
+        "event": "Play_Music"
+      },
+      "description": "Posts an Event to the sound engine using the Event's name.",
+      "title": "Posting an Event by name",
+      "result": {
+        "return": 8
+      }
+    },
+    {
+      "args": {
+        "gameObject": 1122334,
+        "event": 2932040671
+      },
+      "description": "Posts an Event to the sound engine using the Event's Short ID.",
+      "title": "Posting an Event by Short ID",
+      "result": {
+        "return": 8
+      }
+    },
+    {
+      "args": {
+        "gameObject": 1122334,
+        "event": "{FF59687C-48CF-4385-B1C5-CE84B0A63880}"
+      },
+      "description": "Posts an Event to the sound engine using the Event's GUID.",
+      "title": "Posting an Event by object GUID",
+      "result": {
+        "return": 8
+      }
+    }
+  ]
+}

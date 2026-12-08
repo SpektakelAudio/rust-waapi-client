@@ -1,0 +1,51 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "The ID of the splitter to move.",
+        "type": "string"
+      },
+      "delta": {
+        "description": "The delta, in pixels, to add to the splitter position.",
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "delta"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Moves a splitter by a delta given in pixels.",
+  "examples": [
+    {
+      "args": {
+        "id": "{6609D1BA-0E47-48F4-B3B6-3DA1C345B66E}",
+        "delta": 100
+      },
+      "description": "Moves a splitter to the right or the bottom, by a delta given in pixels.",
+      "title": "Moving a layout splitter forward",
+      "result": {}
+    },
+    {
+      "args": {
+        "id": "{6609D1BA-0E47-48F4-B3B6-3DA1C345B66E}",
+        "delta": -100
+      },
+      "description": "Moves a splitter to the left or the top, by a delta given in pixels.",
+      "title": "Moving a layout splitter backward",
+      "result": {}
+    }
+  ]
+}

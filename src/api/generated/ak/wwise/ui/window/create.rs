@@ -10,10 +10,10 @@ use crate::api::generated::primitives::*;
 /// Creates a window in which a frontend handle can be instantiated.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct UiWindowCreateArgs {
-    /// The size of the window.
-    pub size: WindowSize,
     /// The name of the window.
     pub title: String,
+    /// The size of the window.
+    pub size: WindowSize,
 }
 
 impl UiWindowCreateArgs {

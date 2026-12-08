@@ -1,0 +1,68 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "The WAAPI function URI to get examples for (e.g. ak.soundengine.postEvent).",
+        "type": "string"
+      },
+      "keywords": {
+        "description": "Optional space-separated words. An example is returned if any of the words appears (case-insensitive) in its title or description.",
+        "type": "string"
+      },
+      "maxResults": {
+        "description": "Maximum number of examples to return; prevents large output. Must be at least 1. Defaults to 10.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "uri"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "examples": {
+        "description": "The matching examples for the function.",
+        "type": "array",
+        "items": {
+          "description": "An example of the function.",
+          "type": "object",
+          "properties": {
+            "description": {
+              "description": "The example description.",
+              "type": "string"
+            },
+            "title": {
+              "description": "The example title.",
+              "type": "string"
+            },
+            "arguments": {
+              "description": "The sample arguments to call the function with.",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "description",
+            "arguments"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "examples"
+    ]
+  },
+  "description": "Returns usage examples (title, description and arguments) of a WAAPI function, optionally filtered by keywords."
+}

@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "description": "The message to display.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "message"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Display a message in the Profiler's Capture Log view.",
+  "examples": [
+    {
+      "args": {
+        "message": "This is a message."
+      },
+      "description": "Sends the \"message\" to the Profiler.",
+      "title": "Sending a message to the profiler",
+      "result": {}
+    }
+  ]
+}

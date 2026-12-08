@@ -1,0 +1,24 @@
+{
+  "optionsSchema": {
+    "description": "Specifies the return options for every returned object.",
+    "$ref": "waapi_definitions.json#/definitions/objectReturnOptions"
+  },
+  "description": "Sent when the selection changes in the project.",
+  "publishSchema": {
+    "type": "object",
+    "properties": {
+      "objects": {
+        "description": "The selected objects, in the format specified in the options. Can be empty if no object is selected.",
+        "type": "array",
+        "items": {
+          "description": "The selected objects. You can use the options to specify which data to return. Default returns id and name.",
+          "$ref": "waapi_definitions.json#/definitions/objectReturn"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "objects"
+    ]
+  }
+}

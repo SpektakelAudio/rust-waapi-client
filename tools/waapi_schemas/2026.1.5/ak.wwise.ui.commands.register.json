@@ -1,0 +1,84 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "commands": {
+        "description": "Data for the commands to be registered.",
+        "$ref": "waapi_definitions.json#/definitions/addOnsCommands"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "commands"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Registers an array of add-on commands. Registered commands remain until the Wwise process is terminated. See \\ref defining_custom_commands for more information about registering commands. Also see \\ref ak_wwise_ui_commands_executed.",
+  "examples": [
+    {
+      "args": {
+        "commands": [
+          {
+            "id": "sample.programlessregistration",
+            "displayName": "Programless registration"
+          }
+        ]
+      },
+      "description": "Registers a command that has no program. Typically used as a callback in Waapi. Simplest example.",
+      "title": "Registering a command with no program",
+      "result": {}
+    },
+    {
+      "args": {
+        "commands": [
+          {
+            "args": "${filePath}",
+            "id": "ak.edit_in_vscode",
+            "displayName": "Edit in Visual Studio Code",
+            "defaultShortcut": "C",
+            "program": "code",
+            "startMode": "MultipleSelectionSingleProcessSpaceSeparated",
+            "cwd": "",
+            "contextMenu": {
+              "basePath": "Editors",
+              "enabledFor": "Sound,PropertyContainer,SwitchContainer,RandomSequenceContainer"
+            },
+            "mainMenu": {
+              "basePath": "Extra"
+            }
+          }
+        ]
+      },
+      "description": "Registers a command that's shown in a new Extra menu.",
+      "title": "Registering a command to edit in Visual Studio Code",
+      "result": {}
+    },
+    {
+      "args": {
+        "commands": [
+          {
+            "args": "${originalWavFilePath}",
+            "id": "ak.open_in_wavosaur",
+            "displayName": "Edit in Wavosaur",
+            "defaultShortcut": "W",
+            "program": "c:\\Wavosaur.1.1.0.0-x64(en)\\Wavosaur.exe",
+            "cwd": "",
+            "contextMenu": {}
+          }
+        ]
+      },
+      "description": "Registers a command that's shown in the contextual menu only.",
+      "title": "Registering a command to edit in Wavosaur",
+      "result": {}
+    }
+  ]
+}

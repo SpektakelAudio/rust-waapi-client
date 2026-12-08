@@ -1,0 +1,200 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "platforms": {
+        "description": "List of platforms to generate. If you don't specify any platforms, all the platforms will be generated.",
+        "type": "array",
+        "items": {
+          "description": "The ID (GUID) or the name of the platforms.",
+          "type": "string"
+        }
+      },
+      "languages": {
+        "description": "List of languages to generate. If you don't specify any languages, all the languages will be generated.",
+        "type": "array",
+        "items": {
+          "description": "The ID (GUID) or name of the language.",
+          "$ref": "waapi_definitions.json#/definitions/languageArg"
+        }
+      },
+      "soundbanks": {
+        "description": "List of user-defined SoundBanks to generate. If the array is empty then all user-defined SoundBanks are generated. Note that auto-defined SoundBanks cannot be specified, and all auto-defined SoundBanks are generated regardless of this parameter.",
+        "type": "array",
+        "items": {
+          "description": "SoundBank Info.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "The name of the user-defined SoundBank to generate. A temporary SoundBank will be created if the SoundBank doesn't exist. Auto-defined SoundBanks cannot be specified.",
+              "type": "string"
+            },
+            "inclusions": {
+              "description": "List of inclusion type to use for this SoundBank. Not required if the bank already exists.",
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "structure",
+                  "media"
+                ]
+              }
+            },
+            "events": {
+              "description": "List of events to include in this SoundBank. Not required if the bank already exists.",
+              "type": "array",
+              "items": {
+                "description": "The ID (GUID), name, or path of the event to include in the SoundBank.",
+                "$ref": "waapi_definitions.json#/definitions/objectArg"
+              }
+            },
+            "auxBusses": {
+              "description": "List of AuxBus to include in this SoundBank.",
+              "type": "array",
+              "items": {
+                "description": "The ID (GUID), name, or path of the Auxiliary Bus to include in the SoundBank.",
+                "$ref": "waapi_definitions.json#/definitions/objectArg"
+              }
+            },
+            "rebuild": {
+              "description": "Force rebuild of this particular SoundBank. Default value: false",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      },
+      "skipLanguages": {
+        "description": "By default, if you don't specify any languages all languages will be generated. If you set this parameter to true, no localized SoundBank will be generated.",
+        "type": "boolean"
+      },
+      "rebuildInitBank": {
+        "description": "If you don't use rebuildSoundBanks, use this option to force a rebuild of the Init bank for each specified platform.",
+        "type": "boolean"
+      },
+      "rebuildSoundBanks": {
+        "description": "Will rebuild all SoundBanks if true. If you want to clear the converted media as well, use clearAudioFileCache parameter. Default value: false.",
+        "type": "boolean"
+      },
+      "clearAudioFileCache": {
+        "description": "Deletes the content of the Wwise audio file cache folder prior to converting source files and generating SoundBanks, which ensures that all source files are reconverted. Note that the whole cache is cleared, for all platforms, regardless of the platforms arguments. Default value: false.",
+        "type": "boolean"
+      },
+      "writeToDisk": {
+        "description": "Use the normal SoundBank generation process and write the sound bank and info file to disk. Default value: false.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "error": {
+        "description": "First error message from the SoundBank generation log.",
+        "type": "string"
+      },
+      "logs": {
+        "description": "The SoundBank generation log. The log is empty when used in WwiseConsole.",
+        "type": "array",
+        "items": {
+          "$ref": "waapi_definitions.json#/definitions/logCentralItem"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "description": "Generate a list of SoundBanks with the import definition specified in the WAAPI request. If you do not write the SoundBanks to disk, subscribe to \\ref ak_wwise_core_soundbank_generated to receive SoundBank structure info and the bank data as base64. Note: This is a synchronous operation.",
+  "examples": [
+    {
+      "args": {
+        "platforms": [
+          "Windows",
+          "Linux"
+        ],
+        "languages": [
+          "English(US)"
+        ],
+        "soundbanks": [
+          {
+            "name": "SampleBank"
+          },
+          {
+            "name": "AnotherBank"
+          }
+        ]
+      },
+      "description": "Generating SoundBanks already in project and have the bank data streamed via WAAPI. See \\ref ak_wwise_core_soundbank_generated to learn how to retrieve the SoundBank data.",
+      "title": "Generating several existing SoundBanks without writing them to disk",
+      "result": {},
+      "description.mcp": "Generates SoundBanks already in the project without writing them to disk, streaming the bank data over WAAPI instead. That data is delivered on the ak.wwise.core.soundbank.generated topic, which WAMP clients subscribe to but MCP cannot: through MCP this call reports only the log. To obtain the banks themselves, pass writeToDisk true and read them from the SoundBanks output folder."
+    },
+    {
+      "args": {
+        "platforms": [
+          "Windows",
+          "Linux"
+        ],
+        "soundbanks": [
+          {
+            "name": "SampleBank",
+            "inclusions": [
+              "event",
+              "structure",
+              "media"
+            ],
+            "events": [
+              "Event:Play_Footsteps",
+              "Event:Play_Music"
+            ],
+            "auxBusses": [
+              "AuxBus:Cavern"
+            ]
+          }
+        ]
+      },
+      "description": "Sample call that import a new SoundBank and then generate it, the SoundBank will not be saved in the project. See \\ref ak_wwise_core_soundbank_generated to learn how to retrieve the SoundBank data.",
+      "title": "Generating a new SoundBank by specifying inclusions",
+      "description.mcp": "Defines a new SoundBank and its inclusions, then generates it without saving the SoundBank in the project. The bank data is delivered on the ak.wwise.core.soundbank.generated topic, which WAMP clients subscribe to but MCP cannot: through MCP this call reports only the log. To obtain the bank itself, pass writeToDisk true and read it from the SoundBanks output folder."
+    },
+    {
+      "args": {
+        "platforms": [
+          "Windows",
+          "Linux"
+        ],
+        "soundbanks": [
+          {
+            "name": "SampleBank",
+            "inclusions": [
+              "event",
+              "structure",
+              "media"
+            ],
+            "events": [
+              "Event:Play_Footsteps",
+              "Event:Play_Music"
+            ],
+            "auxBusses": [
+              "AuxBus:Cavern"
+            ],
+            "rebuild": true
+          }
+        ],
+        "clearAudioFileCache": true,
+        "writeToDisk": true
+      },
+      "description": "Import a new SoundBank, generate it and then write it to disk in the SoundBank generation folder.",
+      "title": "Generating a new SoundBank on disk by specifying inclusions"
+    }
+  ]
+}

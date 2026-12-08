@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the busses at a specific profiler capture time.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetBussesArgs {
-    /// Time in milliseconds to query for busses, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for busses.
     pub time: CursorTime,
     /// The pipeline ID of a single bus instance to get.
     #[serde(rename = "busPipelineID", skip_serializing_if = "Option::is_none")]

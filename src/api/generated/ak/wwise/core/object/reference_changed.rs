@@ -28,18 +28,24 @@ pub struct CoreObjectReferenceChangedPayload {
 /// Sent when an object reference is changed.
 #[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct CoreObjectReferenceChangedOptions {
-    /// Data to be returned for the object, the old reference and the new reference.
-    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
-    pub return_fields: Option<Vec<ObjectReturnField>>,
     /// The ID (GUID) of the platform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
+    /// Data to be returned for the object, the old reference and the new reference.
+    #[serde(rename = "return", skip_serializing_if = "Option::is_none")]
+    pub return_fields: Option<Vec<ObjectReturnField>>,
 }
 
 impl CoreObjectReferenceChangedOptions {
     /// Creates a new [`CoreObjectReferenceChangedOptions`] with all fields unset.
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// The ID (GUID) of the platform.
+    pub fn platform(mut self, platform: impl Into<String>) -> Self {
+        self.platform = Some(platform.into());
+        self
     }
 
     /// Data to be returned for the object, the old reference and the new reference.
@@ -51,11 +57,5 @@ impl CoreObjectReferenceChangedOptions {
     /// Alias for [`Self::return_fields`].
     pub fn return_(self, return_fields: impl Into<Vec<ObjectReturnField>>) -> Self {
         self.return_fields(return_fields)
-    }
-
-    /// The ID (GUID) of the platform.
-    pub fn platform(mut self, platform: impl Into<String>) -> Self {
-        self.platform = Some(platform.into());
-        self
     }
 }

@@ -10,7 +10,7 @@ use crate::api::generated::primitives::*;
 /// Retrieves the Performance Monitor statistics at a specific profiler capture time. See the Wwise global counter IDs reference for the available counters.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct CoreProfilerGetPerformanceMonitorArgs {
-    /// Time in milliseconds to query for Performance Monitor data, or a Time Cursor from which to acquire the time. The User Time Cursor is the one that can be manipulated by the user, while the Capture Time Cursor represents the latest time of the current capture.
+    /// Time in milliseconds or cursor name to query for Performance Monitor data.
     pub time: CursorTime,
 }
 

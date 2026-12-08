@@ -1,0 +1,51 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "description": "Either the ID (GUID), name, or Short ID of the State.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      },
+      "stateGroup": {
+        "description": "Either the ID (GUID), name, or Short ID of the State Group.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "stateGroup",
+      "state"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the State of a State Group. See <tt>AK::SoundEngine::SetState</tt>.",
+  "examples": [
+    {
+      "args": {
+        "state": "Happy",
+        "stateGroup": "Character"
+      },
+      "description": "Sets \"stateGroup\" to \"state\".",
+      "return": {},
+      "title": "Setting the State Group to another State using names"
+    },
+    {
+      "args": {
+        "state": 1208172755,
+        "stateGroup": 1270826848
+      },
+      "description": "Sets \"stateGroup\" to \"state\".",
+      "return": {},
+      "title": "Setting the State Group to another State using Short IDs"
+    }
+  ]
+}

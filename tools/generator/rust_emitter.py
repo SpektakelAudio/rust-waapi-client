@@ -2937,6 +2937,18 @@ def is_empty_schema(sch):
     return not sch.get("properties") and "$ref" not in sch
 
 
+def _deref_schema(ctx, schema):
+    """Resolve a top-level `$ref` (e.g. a topic `publishSchema` pointing into a
+    definitions file). Returns the target schema, or the input unchanged if the
+    reference is dangling."""
+    while isinstance(schema, dict) and "$ref" in schema:
+        resolved = ctx.schemas.resolve(schema["$ref"], ctx.doc)
+        if resolved is None:
+            break
+        schema = resolved
+    return schema
+
+
 def _compose_struct_doc(header, desc):
     desc = clean_doc(desc)
     if desc:
@@ -3041,7 +3053,7 @@ def gen_topic_file(ctx):
     base = endpoint_base_name(ctx.uri)
     topic_desc = clean_doc(ctx.doc.get("description", ""))
     options_schema = ctx.doc.get("optionsSchema", {})
-    publish_schema = ctx.doc.get("publishSchema", {})
+    publish_schema = _deref_schema(ctx, ctx.doc.get("publishSchema", {}))
 
     has_options = not is_empty_schema(options_schema)
     options_is_object_return = options_schema.get("$ref") == OBJECT_RETURN_OPTIONS_REF

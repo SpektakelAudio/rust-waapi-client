@@ -1,0 +1,36 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "displayName": {
+        "description": "The name that is displayed in the history for this undo group.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "displayName"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Ends the last undo group.",
+  "examples": [
+    {
+      "args": {
+        "displayName": "My Undo Group"
+      },
+      "description": "Ends an undo group.",
+      "title": "Ending an undo group",
+      "result": {}
+    }
+  ]
+}

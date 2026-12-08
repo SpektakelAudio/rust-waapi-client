@@ -1,0 +1,89 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "position": {
+        "description": "Desired position where playback should restart, in milliseconds.",
+        "$ref": "common_definitions.json#/definitions/int32"
+      },
+      "gameObject": {
+        "description": "Associated game object ID; use <tt>AK_INVALID_GAME_OBJECT</tt> to affect all game objects. When not specified, <tt>AK_INVALID_GAME_OBJECT</tt> is used.",
+        "$ref": "waapi_definitions.json#/definitions/gameObject"
+      },
+      "event": {
+        "description": "Either the ID (GUID), name, or Short ID of the Event.",
+        "$ref": "waapi_definitions.json#/definitions/soundEngineObjectArg"
+      },
+      "playingId": {
+        "description": "Specifies the playing ID for which the seek is to be applied. This results in the seek being applied only to active actions of the playing ID. Use \\c AK_INVALID_PLAYING_ID or nothing, to seek on all active Actions of this Event ID.",
+        "$ref": "common_definitions.json#/definitions/uint32"
+      },
+      "percent": {
+        "description": "Desired position where playback should restart, expressed in a percentage of the file's total duration, between 0 and 1.f. See note above about infinite looping sounds.",
+        "type": "number"
+      },
+      "seekToNearestMarker": {
+        "description": "If true, the final seeking position is made equal to the nearest marker.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "required": [
+          "event",
+          "gameObject",
+          "position",
+          "seekToNearestMarker",
+          "playingId"
+        ]
+      },
+      {
+        "required": [
+          "event",
+          "gameObject",
+          "percent",
+          "seekToNearestMarker",
+          "playingId"
+        ]
+      }
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Seeks inside all playing objects that are referenced in Play Actions of the specified Event. See <tt>AK::SoundEngine::SeekOnEvent</tt>.",
+  "examples": [
+    {
+      "args": {
+        "position": 1000,
+        "gameObject": 1122334,
+        "event": "MyEventName",
+        "playingId": 0,
+        "seekToNearestMarker": false
+      },
+      "description": "Seeks on \"gameObject\" referenced in the Play Action of \"event\" at 1 second.",
+      "return": {},
+      "title": "Seeking to position 1 s"
+    },
+    {
+      "args": {
+        "gameObject": 1122334,
+        "event": 5566123,
+        "playingId": 321654,
+        "percent": 0.35,
+        "seekToNearestMarker": false
+      },
+      "description": "Seeks on \"gameObject\" referenced in the Play Action of \"event\" at 35% of the duration.",
+      "return": {},
+      "title": "Seeking to 35% of duration"
+    }
+  ]
+}

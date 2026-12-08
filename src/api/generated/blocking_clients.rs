@@ -36,6 +36,7 @@ use crate::api::generated::ak::soundengine::{
 use crate::api::generated::ak::soundengine::{
     SoundenginePostEventArgs, SoundenginePostEventResponse,
 };
+use crate::api::generated::ak::wwise::core::CoreGetBackgroundTaskCountResponse;
 use crate::api::generated::ak::wwise::core::CoreGetInfoResponse;
 use crate::api::generated::ak::wwise::core::CoreGetProjectInfoResponse;
 use crate::api::generated::ak::wwise::core::CorePingResponse;
@@ -129,7 +130,8 @@ use crate::api::generated::ak::wwise::core::object::{
     CoreObjectGetPropertyAndReferenceNamesArgs, CoreObjectGetPropertyAndReferenceNamesResponse,
 };
 use crate::api::generated::ak::wwise::core::object::{
-    CoreObjectGetPropertyInfoArgs, CoreObjectGetPropertyInfoResponse,
+    CoreObjectGetPropertyInfoArgs, CoreObjectGetPropertyInfoOptions,
+    CoreObjectGetPropertyInfoResponse,
 };
 use crate::api::generated::ak::wwise::core::object::{
     CoreObjectIsLinkedArgs, CoreObjectIsLinkedResponse,
@@ -157,21 +159,30 @@ use crate::api::generated::ak::wwise::core::object::{
     CoreObjectReferenceChangedOptions, CoreObjectReferenceChangedPayload,
 };
 use crate::api::generated::ak::wwise::core::object::{
+    CoreObjectSearchPropertiesArgs, CoreObjectSearchPropertiesOptions,
+    CoreObjectSearchPropertiesResponse,
+};
+use crate::api::generated::ak::wwise::core::object::{
     CoreObjectSetArgs, CoreObjectSetOptions, CoreObjectSetResponse,
 };
 use crate::api::generated::ak::wwise::core::object::{
     CoreObjectStructureChangedOptions, CoreObjectStructureChangedPayload,
 };
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerEnableProfilerDataArgs;
+use crate::api::generated::ak::wwise::core::profiler::CoreProfilerExportAudioAsWavArgs;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerGameObjectRegisteredPayload;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerGameObjectResetPayload;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerGameObjectUnregisteredPayload;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerRegisterMeterArgs;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerSaveCaptureArgs;
-use crate::api::generated::ak::wwise::core::profiler::CoreProfilerStartCaptureResponse;
+use crate::api::generated::ak::wwise::core::profiler::CoreProfilerStartReplayArgs;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerStopCaptureResponse;
 use crate::api::generated::ak::wwise::core::profiler::CoreProfilerUnregisterMeterArgs;
 use crate::api::generated::ak::wwise::core::profiler::captureLog::CoreProfilerCaptureLogSaveArgs;
+use crate::api::generated::ak::wwise::core::profiler::captureLog::{
+    CoreProfilerCaptureLogGetItemsArgs, CoreProfilerCaptureLogGetItemsOptions,
+    CoreProfilerCaptureLogGetItemsResponse,
+};
 use crate::api::generated::ak::wwise::core::profiler::captureLog::{
     CoreProfilerCaptureLogItemAddedOptions, CoreProfilerCaptureLogItemAddedPayload,
 };
@@ -217,6 +228,9 @@ use crate::api::generated::ak::wwise::core::profiler::{
 };
 use crate::api::generated::ak::wwise::core::profiler::{
     CoreProfilerSetCursorTimeArgs, CoreProfilerSetCursorTimeResponse,
+};
+use crate::api::generated::ak::wwise::core::profiler::{
+    CoreProfilerStartCaptureArgs, CoreProfilerStartCaptureResponse,
 };
 use crate::api::generated::ak::wwise::core::profiler::{
     CoreProfilerStateChangedOptions, CoreProfilerStateChangedPayload,
@@ -312,7 +326,10 @@ use crate::api::generated::ak::wwise::debug::DebugEnableAutomationModeArgs;
 use crate::api::generated::ak::wwise::debug::DebugGenerateToneWavArgs;
 use crate::api::generated::ak::wwise::debug::DebugGetWalTreeResponse;
 use crate::api::generated::ak::wwise::debug::DebugValidateCallArgs;
+use crate::api::generated::ak::wwise::mcp::{McpGetToolExamplesArgs, McpGetToolExamplesResponse};
+use crate::api::generated::ak::wwise::ui::UiGetAvailableThemesResponse;
 use crate::api::generated::ak::wwise::ui::UiGetSelectedFilesResponse;
+use crate::api::generated::ak::wwise::ui::UiLoadThemeArgs;
 use crate::api::generated::ak::wwise::ui::cli::UiCliLaunchArgs;
 use crate::api::generated::ak::wwise::ui::cli::{
     UiCliExecuteLuaScriptArgs, UiCliExecuteLuaScriptResponse,
@@ -367,6 +384,9 @@ use crate::api::generated::ak::wwise::ui::window::UiWindowCloseArgs;
 use crate::api::generated::ak::wwise::ui::window::UiWindowPresentArgs;
 use crate::api::generated::ak::wwise::ui::window::{UiWindowCreateArgs, UiWindowCreateResponse};
 use crate::api::generated::ak::wwise::ui::{UiCaptureScreenArgs, UiCaptureScreenResponse};
+use crate::api::generated::ak::wwise::ui::{
+    UiGetObjectColorPaletteArgs, UiGetObjectColorPaletteResponse,
+};
 use crate::api::generated::ak::wwise::ui::{
     UiGetSelectedObjectsOptions, UiGetSelectedObjectsResponse,
 };
@@ -607,7 +627,7 @@ impl<'a> SoundengineClient<'a> {
         Ok(())
     }
 
-    /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. See `AK::SoundEngine::SetMultiplePositions`.
+    /// Sets multiple positions for a single game object. Setting multiple positions for a single game object is a way to simulate multiple emission sources while using the resources of only one voice. This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area. When used with Rooms and Portals, keep all positions in the same Room. See `AK::SoundEngine::SetMultiplePositions`.
     ///
     /// WAAPI endpoint: `ak.soundengine.setMultiplePositions`.
     pub fn set_multiple_positions(
@@ -767,6 +787,13 @@ impl<'a> WwiseClient<'a> {
         }
     }
 
+    /// Access the `ak.wwise.mcp` WAAPI namespace.
+    pub fn mcp(&self) -> WwiseMcpClient<'a> {
+        WwiseMcpClient {
+            client: self.client,
+        }
+    }
+
     /// Access the `ak.wwise.ui` WAAPI namespace.
     pub fn ui(&self) -> WwiseUiClient<'a> {
         WwiseUiClient {
@@ -922,6 +949,26 @@ impl<'a> WwiseCoreClient<'a> {
         )
     }
 
+    /// Exits Wwise. Please note that the project will not be saved before exiting, see `ak.wwise.core.project.save`. A socket hangup is to be expected on the client since Wwise will be closing the network connections.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.exit`.
+    pub fn exit(&self) -> WaapiResult<()> {
+        self.client
+            .call_typed_void::<(), ()>(WaapiFunction::ak_wwise_core_exit, None, None)?;
+        Ok(())
+    }
+
+    /// Get a summary of tasks queued in the background task manager. The result includes the total number of tasks and running, pending, and idle task buckets. Each bucket includes its task count and a map of task names to the number of tasks with that name.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.getBackgroundTaskCount`.
+    pub fn get_background_task_count(&self) -> WaapiResult<CoreGetBackgroundTaskCountResponse> {
+        self.client.call_typed::<(), (), _>(
+            WaapiFunction::ak_wwise_core_getBackgroundTaskCount,
+            None,
+            None,
+        )
+    }
+
     /// Retrieve global Wwise information.
     ///
     /// WAAPI endpoint: `ak.wwise.core.getInfo`.
@@ -1057,6 +1104,28 @@ impl<'a> WwiseDebugClient<'a> {
     }
 }
 
+/// Blocking client for the `ak.wwise.mcp` WAAPI namespace.
+#[derive(Clone, Copy)]
+pub struct WwiseMcpClient<'a> {
+    client: &'a WaapiClient,
+}
+
+impl<'a> WwiseMcpClient<'a> {
+    /// Returns usage examples (title, description and arguments) of a WAAPI function, optionally filtered by keywords.
+    ///
+    /// WAAPI endpoint: `ak.wwise.mcp.getToolExamples`.
+    pub fn get_tool_examples(
+        &self,
+        args: McpGetToolExamplesArgs,
+    ) -> WaapiResult<McpGetToolExamplesResponse> {
+        self.client.call_typed::<_, (), _>(
+            WaapiFunction::ak_wwise_mcp_getToolExamples,
+            Some(args),
+            None,
+        )
+    }
+}
+
 /// Blocking client for the `ak.wwise.ui` WAAPI namespace.
 #[derive(Clone, Copy)]
 pub struct WwiseUiClient<'a> {
@@ -1139,6 +1208,31 @@ impl<'a> WwiseUiClient<'a> {
         )
     }
 
+    /// Retrieves the list of themes available in Wwise.
+    ///
+    /// WAAPI endpoint: `ak.wwise.ui.getAvailableThemes`.
+    pub fn get_available_themes(&self) -> WaapiResult<UiGetAvailableThemesResponse> {
+        self.client.call_typed::<(), (), _>(
+            WaapiFunction::ak_wwise_ui_getAvailableThemes,
+            None,
+            None,
+        )
+    }
+
+    /// Retrieves the object color palette as an array of hex RGB color strings for the current theme. This can be used to determine the actual colors that will be applied to objects based on their palette index (0-27) and the current theme. The palette includes both normal and saturated variants of each color. Use the Color property on Wwise objects to obtain the palette index. Use the ColorRGB accessor on Wwise objects to get the actual color applied to an object based on its palette index and the current theme. This function is not available when using the Wwise Console.
+    ///
+    /// WAAPI endpoint: `ak.wwise.ui.getObjectColorPalette`.
+    pub fn get_object_color_palette(
+        &self,
+        args: UiGetObjectColorPaletteArgs,
+    ) -> WaapiResult<UiGetObjectColorPaletteResponse> {
+        self.client.call_typed::<_, (), _>(
+            WaapiFunction::ak_wwise_ui_getObjectColorPalette,
+            Some(args),
+            None,
+        )
+    }
+
     /// Retrieves the list of files currently selected by the user in the active view. Note that this function is not available in WwiseConsole.
     ///
     /// WAAPI endpoint: `ak.wwise.ui.getSelectedFiles`.
@@ -1159,6 +1253,18 @@ impl<'a> WwiseUiClient<'a> {
             None,
             Some(options),
         )
+    }
+
+    /// Loads the specified theme, changing the active theme in Wwise.
+    ///
+    /// WAAPI endpoint: `ak.wwise.ui.loadTheme`.
+    pub fn load_theme(&self, args: UiLoadThemeArgs) -> WaapiResult<()> {
+        self.client.call_typed_void::<_, ()>(
+            WaapiFunction::ak_wwise_ui_loadTheme,
+            Some(args),
+            None,
+        )?;
+        Ok(())
     }
 
     /// Sent when the selection changes in the project.
@@ -1371,7 +1477,7 @@ pub struct WwiseCoreBlendContainerClient<'a> {
 }
 
 impl<'a> WwiseCoreBlendContainerClient<'a> {
-    /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor.
+    /// Adds a new assignment to a Blend Track. Equivalent to performing a drag-and-drop operation in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI endpoint: `ak.wwise.core.blendContainer.addAssignment`.
     pub fn add_assignment(
@@ -1399,7 +1505,7 @@ impl<'a> WwiseCoreBlendContainerClient<'a> {
         )
     }
 
-    /// Returns a list of a Blend Track assignments.
+    /// Returns the list of assignments of a Blend Track. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI endpoint: `ak.wwise.core.blendContainer.getAssignments`.
     pub fn get_assignments(
@@ -1413,7 +1519,7 @@ impl<'a> WwiseCoreBlendContainerClient<'a> {
         )
     }
 
-    /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor.
+    /// Removes an assignment from a Blend Track. Equivalent to deleting an entry in the Blend Tracks Editor. A Blend Track is a separate object from the Blend Container and is not included among its children. To retrieve blend track IDs, call ak.wwise.core.object.get on the container with 'blendTracks' in the return options.
     ///
     /// WAAPI endpoint: `ak.wwise.core.blendContainer.removeAssignment`.
     pub fn remove_assignment(
@@ -1618,7 +1724,7 @@ impl<'a> WwiseCoreObjectClient<'a> {
         )
     }
 
-    /// Retrieves the list of property and reference names for an object.
+    /// Retrieves the list of property and reference names for an object or object type. Identify the owner with exactly one of 'object' (an existing object), 'objectType' (a type name), or 'classId'.
     ///
     /// WAAPI endpoint: `ak.wwise.core.object.getPropertyAndReferenceNames`.
     pub fn get_property_and_reference_names(
@@ -1632,17 +1738,18 @@ impl<'a> WwiseCoreObjectClient<'a> {
         )
     }
 
-    /// Retrieves information about an object property. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
+    /// Retrieves information about an object property: its allowed values, the properties it depends on, its default, and its documentation. Identify the property's owner with 'object' (an existing object), 'objectType' (an object type name), or 'classId'. Note that this function does not return the value of a property. To retrieve the value of a property, see `ak.wwise.core.object.get` and the WAAPI query return options documentation.
     ///
     /// WAAPI endpoint: `ak.wwise.core.object.getPropertyInfo`.
     pub fn get_property_info(
         &self,
         args: CoreObjectGetPropertyInfoArgs,
+        options: CoreObjectGetPropertyInfoOptions,
     ) -> WaapiResult<CoreObjectGetPropertyInfoResponse> {
-        self.client.call_typed::<_, (), _>(
+        self.client.call_typed(
             WaapiFunction::ak_wwise_core_object_getPropertyInfo,
             Some(args),
-            None,
+            Some(options),
         )
     }
 
@@ -1708,6 +1815,21 @@ impl<'a> WwiseCoreObjectClient<'a> {
         Ok(())
     }
 
+    /// Searches for properties and references of a specific Wwise object type using keywords in english. Searches within the property name, display name, short name, and documentation. Returns a focused list of properties with requested fields.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.object.searchProperties`.
+    pub fn search_properties(
+        &self,
+        args: CoreObjectSearchPropertiesArgs,
+        options: CoreObjectSearchPropertiesOptions,
+    ) -> WaapiResult<CoreObjectSearchPropertiesResponse> {
+        self.client.call_typed(
+            WaapiFunction::ak_wwise_core_object_searchProperties,
+            Some(args),
+            Some(options),
+        )
+    }
+
     /// Allows for batch processing of the following operations: Object creation in a child hierarchy, Object creation in a list, Setting name, notes, properties and references. See the WAAPI Import documentation for more information about creating objects. Also see `ak.wwise.core.audio.import` to import audio files to Wwise.
     ///
     /// WAAPI endpoint: `ak.wwise.core.object.set`.
@@ -1750,7 +1872,7 @@ impl<'a> WwiseCoreObjectClient<'a> {
         Ok(())
     }
 
-    /// Renames an object.
+    /// Renames an object. Work Units are an exception: because they are backed by.wwu files, renaming them requires moving the corresponding file with ak.wwise.core.sourceControl.move. This preserves the source control history.
     ///
     /// WAAPI endpoint: `ak.wwise.core.object.setName`.
     pub fn set_name(&self, args: CoreObjectSetNameArgs) -> WaapiResult<()> {
@@ -2017,6 +2139,18 @@ impl<'a> WwiseCoreProfilerClient<'a> {
         Ok(())
     }
 
+    /// Exports the audio captured by the profiler to a 16-bit PCM WAV file, according to the given file path. Requires the "audio" profiler data type to have been enabled during the capture, either from the Profiler Settings or with ak.wwise.core.profiler.enableProfilerData. The captured packets are concatenated as they were received: idle periods are not padded with silence, so the file can be shorter than the capture duration. The file uses the widest channel configuration found in the capture; packets with fewer channels have their extra channels filled with silence.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.profiler.exportAudioAsWav`.
+    pub fn export_audio_as_wav(&self, args: CoreProfilerExportAudioAsWavArgs) -> WaapiResult<()> {
+        self.client.call_typed_void::<_, ()>(
+            WaapiFunction::ak_wwise_core_profiler_exportAudioAsWav,
+            Some(args),
+            None,
+        )?;
+        Ok(())
+    }
+
     /// Retrieves the Audio Objects at a specific profiler capture time.
     ///
     /// WAAPI endpoint: `ak.wwise.core.profiler.getAudioObjects`.
@@ -2227,7 +2361,7 @@ impl<'a> WwiseCoreProfilerClient<'a> {
         Ok(())
     }
 
-    /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
+    /// Sets the user time cursor of the profiler to the specified time, in milliseconds, and returns the new time. Use the time obtained from the other profiler functions. Note that the specified time will be snapped to a buffer interval (~10ms). This sets the cursor position in the profiler views. To move the cursor to the first, last, next, or previous captured frame, use `ak.wwise.core.profiler.moveCursor`. To synchronize the user time cursor to the latest capture time, use `ak.wwise.ui.commands.execute` with `ToggleFollowCapture`.
     ///
     /// WAAPI endpoint: `ak.wwise.core.profiler.setCursorTime`.
     pub fn set_cursor_time(
@@ -2244,12 +2378,27 @@ impl<'a> WwiseCoreProfilerClient<'a> {
     /// Starts the profiler capture and returns the time at the beginning of the capture, in milliseconds.
     ///
     /// WAAPI endpoint: `ak.wwise.core.profiler.startCapture`.
-    pub fn start_capture(&self) -> WaapiResult<CoreProfilerStartCaptureResponse> {
-        self.client.call_typed::<(), (), _>(
+    pub fn start_capture(
+        &self,
+        args: CoreProfilerStartCaptureArgs,
+    ) -> WaapiResult<CoreProfilerStartCaptureResponse> {
+        self.client.call_typed::<_, (), _>(
             WaapiFunction::ak_wwise_core_profiler_startCapture,
-            None,
+            Some(args),
             None,
         )
+    }
+
+    /// Starts replay of a profiling session file. This allows replaying captured profiling data for analysis and debugging.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.profiler.startReplay`.
+    pub fn start_replay(&self, args: CoreProfilerStartReplayArgs) -> WaapiResult<()> {
+        self.client.call_typed_void::<_, ()>(
+            WaapiFunction::ak_wwise_core_profiler_startReplay,
+            Some(args),
+            None,
+        )?;
+        Ok(())
     }
 
     /// Stops the profiler capture and returns the time at the end of the capture, in milliseconds.
@@ -2261,6 +2410,18 @@ impl<'a> WwiseCoreProfilerClient<'a> {
             None,
             None,
         )
+    }
+
+    /// Stops the current replay session.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.profiler.stopReplay`.
+    pub fn stop_replay(&self) -> WaapiResult<()> {
+        self.client.call_typed_void::<(), ()>(
+            WaapiFunction::ak_wwise_core_profiler_stopReplay,
+            None,
+            None,
+        )?;
+        Ok(())
     }
 
     /// Unregisters a bus or device that was registered with `ak.wwise.core.profiler.registerMeter`.
@@ -3500,6 +3661,21 @@ pub struct WwiseCoreProfilerCaptureLogClient<'a> {
 }
 
 impl<'a> WwiseCoreProfilerCaptureLogClient<'a> {
+    /// Retrieves the capture log items at a specific profiler capture time. The returned `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
+    ///
+    /// WAAPI endpoint: `ak.wwise.core.profiler.captureLog.getItems`.
+    pub fn get_items(
+        &self,
+        args: CoreProfilerCaptureLogGetItemsArgs,
+        options: CoreProfilerCaptureLogGetItemsOptions,
+    ) -> WaapiResult<CoreProfilerCaptureLogGetItemsResponse> {
+        self.client.call_typed(
+            WaapiFunction::ak_wwise_core_profiler_captureLog_getItems,
+            Some(args),
+            Some(options),
+        )
+    }
+
     /// Saves the content of the capture log to a text file according to the given file path.
     ///
     /// WAAPI endpoint: `ak.wwise.core.profiler.captureLog.save`.
@@ -3512,7 +3688,7 @@ impl<'a> WwiseCoreProfilerCaptureLogClient<'a> {
         Ok(())
     }
 
-    /// Sent when a new entry is added to the capture log. Note that all entries are being sent. No filtering is applied as opposed to the Capture Log view.
+    /// Sent when a new entry is added to the capture log. When no `types` option is specified, all entries are sent. The published `type` field matches the localized text shown in the Capture Log UI. Use `typeId` for a stable, non-localized WAAPI type identifier.
     ///
     /// Subscribes to the `ak.wwise.core.profiler.captureLog.itemAdded` WAAPI topic and returns `(subscription_id, receiver)`.
     pub fn subscribe_item_added(

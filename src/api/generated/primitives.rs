@@ -170,11 +170,11 @@ pub enum ObjectReturnField {
     OriginalWavFilePath,
     /// Absolute path to the generated SoundBank file associated with the SoundBank object. Only valid for SoundBank objects. To use WAAPI on Mac, please refer to the WAAPI Mac path documentation.
     SoundbankBnkFilePath,
-    /// (DEPRECATED) The music transition root containing all other music transitions recursively. Note, this is deprecated. The TransitionRoot reference should be used instead.
+    /// (DEPRECATED) The transition root containing all other transitions recursively. Note, this is deprecated. The TransitionRoot reference should be used instead.
     MusicTransitionRoot,
     /// (DEPRECATED) The music playlist root containing all other music playlist items recursively. This applies to Music Playlist Containers only. Note, this is deprecated. The PlaylistRoot reference should be used instead.
     MusicPlaylistRoot,
-    /// The music transition segment.
+    /// (DEPRECATED) The transition segment.
     MusicTransitionObject,
     /// The transition segment.
     TransitionObject,
@@ -216,7 +216,7 @@ pub enum ObjectReturnField {
     Points,
     /// `states`.
     States,
-    /// `stateProperties`.
+    /// An array of state properties to set.
     StateProperties,
     /// The State Group objects associated with this object.
     StateGroups,
@@ -679,13 +679,13 @@ pub struct WwiseObject {
     /// The amount of space (in bytes) the meta-data of the object and all of its children take up in a SoundBank. This does not include media files. Note that SoundBanks need to be generated for this value to be accurate.
     #[serde(rename = "structureSize", default)]
     pub structure_size: Option<i64>,
-    /// (DEPRECATED) The music transition root containing all other music transitions recursively. Note, this is deprecated. The TransitionRoot reference should be used instead.
+    /// (DEPRECATED) The transition root containing all other transitions recursively. Note, this is deprecated. The TransitionRoot reference should be used instead.
     #[serde(rename = "musicTransitionRoot", default)]
     pub music_transition_root: Option<serde_json::Value>,
     /// (DEPRECATED) The music playlist root containing all other music playlist items recursively. This applies to Music Playlist Containers only. Note, this is deprecated. The PlaylistRoot reference should be used instead.
     #[serde(rename = "musicPlaylistRoot", default)]
     pub music_playlist_root: Option<serde_json::Value>,
-    /// The music transition segment.
+    /// (DEPRECATED) The transition segment.
     #[serde(rename = "musicTransitionObject", default)]
     pub music_transition_object: Option<serde_json::Value>,
     /// The transition segment.
@@ -730,109 +730,109 @@ pub struct WwiseObject {
     /// Language associated to the audio source. This only applies to Audio Source objects directly.
     #[serde(rename = "audioSourceLanguage", default)]
     pub audio_source_language: Option<WwiseObjectRef>,
-    /// The total number of channels present in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The total number of channels present in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalTotalChannelCount", default)]
     pub original_total_channel_count: Option<f64>,
-    /// The number of channels in the normal plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of channels in the normal plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalNormalChannelCount", default)]
     pub original_normal_channel_count: Option<f64>,
-    /// The number of channels in the height plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of channels in the height plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalHeightChannelCount", default)]
     pub original_height_channel_count: Option<f64>,
-    /// The number of low frequency channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of low frequency channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalLFEChannelCount", default)]
     pub original_lfe_channel_count: Option<f64>,
-    /// The number of normal and height channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of normal and height channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalNonLFEChannelCount", default)]
     pub original_non_lfe_channel_count: Option<f64>,
-    /// The number of anonymous channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of anonymous channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalAnonymousChannelCount", default)]
     pub original_anonymous_channel_count: Option<f64>,
-    /// The number of ambisonics channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of ambisonics channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalAmbisonicsChannelCount", default)]
     pub original_ambisonics_channel_count: Option<f64>,
-    /// The configuration of the channels in the audio source (Ex: 7.1.4). For anonymous channels, returns Anonymous. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The configuration of the channels in the audio source (Ex: 7.1.4). For anonymous channels, returns Anonymous. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalChannelConfig", default)]
     pub original_channel_config: Option<String>,
-    /// The mask associated with the channel's configuration. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The mask associated with the channel's configuration. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalChannelMask", default)]
     pub original_channel_mask: Option<f64>,
-    /// The sample rate for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The sample rate for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalSampleRate", default)]
     pub original_sample_rate: Option<f64>,
-    /// The sample rate for the audio source. Either 16 or 24. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The sample rate for the audio source. Either 16 or 24. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalBitDepth", default)]
     pub original_bit_depth: Option<f64>,
-    /// The file size in bytes for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The file size in bytes for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalFileSize", default)]
     pub original_file_size: Option<f64>,
-    /// The data size for bytes the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The data size for bytes the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalDataSize", default)]
     pub original_data_size: Option<f64>,
-    /// The number of samples in the audio file. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of samples in the audio file. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalSampleCount", default)]
     pub original_sample_count: Option<f64>,
-    /// The file duration in seconds. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The file duration in seconds. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalDuration", default)]
     pub original_duration: Option<f64>,
-    /// The audio file's codec. For original files, it will always be PCM. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The audio file's codec. For original files, it will always be PCM. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "originalCodec", default)]
     pub original_codec: Option<String>,
-    /// The total number of channels present in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The total number of channels present in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedTotalChannelCount", default)]
     pub converted_total_channel_count: Option<f64>,
-    /// The number of channels in the normal plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of channels in the normal plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedNormalChannelCount", default)]
     pub converted_normal_channel_count: Option<f64>,
-    /// The number of channels in the height plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of channels in the height plane of the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedHeightChannelCount", default)]
     pub converted_height_channel_count: Option<f64>,
-    /// The number of low frequency channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of low frequency channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedLFEChannelCount", default)]
     pub converted_lfe_channel_count: Option<f64>,
-    /// The number of normal and height channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of normal and height channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedNonLFEChannelCount", default)]
     pub converted_non_lfe_channel_count: Option<f64>,
-    /// The number of anonymous channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of anonymous channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedAnonymousChannelCount", default)]
     pub converted_anonymous_channel_count: Option<f64>,
-    /// The number of ambisonics channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of ambisonics channels in the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedAmbisonicsChannelCount", default)]
     pub converted_ambisonics_channel_count: Option<f64>,
-    /// The configuration of the channels in the audio source (Ex: 7.1.4). For anonymous channels, returns Anonymous. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The configuration of the channels in the audio source (Ex: 7.1.4). For anonymous channels, returns Anonymous. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedChannelConfig", default)]
     pub converted_channel_config: Option<String>,
-    /// The mask associated with the channel's configuration. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The mask associated with the channel's configuration. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedChannelMask", default)]
     pub converted_channel_mask: Option<f64>,
-    /// The sample rate for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The sample rate for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedSampleRate", default)]
     pub converted_sample_rate: Option<f64>,
-    /// The sample rate for the audio source, expressed as a string. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The sample rate for the audio source, expressed as a string. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedSampleRateSetting", default)]
     pub converted_sample_rate_setting: Option<String>,
-    /// The sample rate for the audio source. Either 16 or 24. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The sample rate for the audio source. Either 16 or 24. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedBitDepth", default)]
     pub converted_bit_depth: Option<f64>,
-    /// The file size in bytes for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The file size in bytes for the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedFileSize", default)]
     pub converted_file_size: Option<f64>,
-    /// The data size for bytes the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The data size for bytes the audio source. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedDataSize", default)]
     pub converted_data_size: Option<f64>,
-    /// The number of samples in the audio file. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The number of samples in the audio file. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedSampleCount", default)]
     pub converted_sample_count: Option<f64>,
-    /// The file duration in seconds. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The file duration in seconds. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedDuration", default)]
     pub converted_duration: Option<f64>,
-    /// The duration (in seconds) of the trimmed audio source. Differs from generic Duration field because the original file does not include Trim Begind/End. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The duration (in seconds) of the trimmed audio source. Differs from generic Duration field because the original file does not include Trim Begind/End. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedTrimmedDuration", default)]
     pub converted_trimmed_duration: Option<f64>,
-    /// The audio file's codec. For original files, it will always be PCM. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The audio file's codec. For original files, it will always be PCM. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "convertedCodec", default)]
     pub converted_codec: Option<String>,
-    /// The format specified in the Conversion Settings for the associated audio source. This differs from convertedCodec because the file does not have to be converted. This accessor works for Sounds, Audio File Source, Plugin-Media and Music Clips.
+    /// The format specified in the Conversion Settings for the associated audio source. This differs from convertedCodec because the file does not have to be converted. This accessor works for Sounds, Audio File Source, Plugin-Media and Audio Clips.
     #[serde(rename = "conversionFormat", default)]
     pub conversion_format: Option<String>,
     /// True if the work unit is the default.
@@ -873,10 +873,10 @@ pub struct WwiseObject {
     pub is_language_included: Option<bool>,
     /// This only applies to Curve objects.
     #[serde(default)]
-    pub points: Option<serde_json::Value>,
-    /// `stateProperties`.
+    pub points: Vec<CurvePoint2D>,
+    /// An array of state properties to set.
     #[serde(rename = "stateProperties", default)]
-    pub state_properties: Option<serde_json::Value>,
+    pub state_properties: Vec<String>,
     /// The State Group objects associated with this object.
     #[serde(rename = "stateGroups", default)]
     pub state_groups: Vec<WwiseObjectRef>,
@@ -1073,8 +1073,8 @@ impl<'de> serde::Deserialize<'de> for WwiseObject {
                 let mut is_implicit_solo: Option<bool> = None;
                 let mut is_included: Option<bool> = None;
                 let mut is_language_included: Option<bool> = None;
-                let mut points: Option<serde_json::Value> = None;
-                let mut state_properties: Option<serde_json::Value> = None;
+                let mut points: Option<Vec<CurvePoint2D>> = None;
+                let mut state_properties: Option<Vec<String>> = None;
                 let mut state_groups: Option<Vec<WwiseObjectRef>> = None;
                 let mut custom_states: Option<Vec<WwiseObjectRef>> = None;
                 let mut original_state: Option<WwiseObjectRef> = None;
@@ -1314,8 +1314,8 @@ impl<'de> serde::Deserialize<'de> for WwiseObject {
                     is_implicit_solo,
                     is_included,
                     is_language_included,
-                    points,
-                    state_properties,
+                    points: points.unwrap_or_default(),
+                    state_properties: state_properties.unwrap_or_default(),
                     state_groups: state_groups.unwrap_or_default(),
                     custom_states: custom_states.unwrap_or_default(),
                     original_state,
@@ -1635,6 +1635,9 @@ pub struct DirectoriesInfo {
 pub struct ProjectPlatformInfo {
     /// Platform unique id.
     pub id: String,
+    /// Platform short id (32-bit).
+    #[serde(rename = "shortId", default)]
+    pub short_id: Option<u32>,
     /// Platform name defined in the Project.
     pub name: String,
     /// The name of the deployment platform used in file system.
@@ -1656,11 +1659,11 @@ pub struct ProjectPlatformInfo {
 pub struct ProjectLanguageInfo {
     /// Language unique id.
     pub id: String,
-    /// Language name.
-    pub name: String,
     /// The short ID (32-bit) of the language.
     #[serde(rename = "shortId")]
     pub short_id: u32,
+    /// Language name.
+    pub name: String,
 }
 
 /// Collection of project directories returned by `getProjectInfo`.
@@ -1974,13 +1977,13 @@ impl ImportDefaults {
 /// One entry in the audio import log.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ImportLogEntry {
-    /// The severity level of the log entry.
-    pub severity: LogSeverity,
-    /// The description message of the log item.
-    pub message: String,
     /// The index of the import command to which the log applies.
     #[serde(default)]
     pub index: Option<f64>,
+    /// The description message of the log item.
+    pub message: String,
+    /// The severity level of the log entry.
+    pub severity: LogSeverity,
 }
 
 /// Action to execute on a Wwise transport object.
@@ -2728,6 +2731,12 @@ pub enum LogChannel {
     /// `lua`.
     #[serde(rename = "lua")]
     Lua,
+    /// `internal`.
+    #[serde(rename = "internal")]
+    Internal,
+    /// `import`.
+    #[serde(rename = "import")]
+    Import,
 }
 
 /// A source file to convert (`soundbank.convertExternalSources`).
@@ -2904,6 +2913,9 @@ pub enum ProfilerDataType {
     /// `customerSupportData`.
     #[serde(rename = "customerSupportData")]
     CustomerSupportData,
+    /// `audio`.
+    #[serde(rename = "audio")]
+    Audio,
 }
 
 /// Entry configuring a profiler data type in `ak.wwise.core.profiler.enableProfilerData`.
@@ -3287,6 +3299,12 @@ pub enum MeterSource {
     /// `DeviceSystemAudioObjects`.
     #[serde(rename = "DeviceSystemAudioObjects")]
     DeviceSystemAudioObjects,
+    /// `BusInput`.
+    #[serde(rename = "BusInput")]
+    BusInput,
+    /// `BusOutput`.
+    #[serde(rename = "BusOutput")]
+    BusOutput,
 }
 
 /// Channel configuration type for a profiler meter (`getMeters`).

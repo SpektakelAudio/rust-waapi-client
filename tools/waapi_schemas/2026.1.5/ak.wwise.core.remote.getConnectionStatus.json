@@ -1,0 +1,82 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "description": "The current connection status in text.",
+        "type": "string"
+      },
+      "isConnected": {
+        "description": "Indicates if the Wwise Authoring application is connected to a Wwise Sound Engine process.",
+        "type": "boolean"
+      },
+      "console": {
+        "description": "Describe the remote process.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name of the remote console as returned by the executable.",
+            "type": "string"
+          },
+          "platform": {
+            "description": "Platform of the remote console as returned by the executable.",
+            "type": "string"
+          },
+          "host": {
+            "description": "The IPv4 of the connected host. This can also be a file path if Wwise is connected to a local file (profiler session).",
+            "type": "string"
+          },
+          "appName": {
+            "description": "The name of the connected application as returned by the executable.",
+            "type": "string"
+          },
+          "customPlatform": {
+            "description": "Platform, as defined in the project platforms of the remote console, as returned by the executable.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "platform",
+          "customPlatform",
+          "host",
+          "appName"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "isConnected",
+      "status"
+    ]
+  },
+  "description": "Retrieves the connection status.",
+  "examples": [
+    {
+      "args": {},
+      "description": "Retrieves the current connection status. In this example, Wwise is connected to the Integration Demo.",
+      "title": "Getting the connection status",
+      "result": {
+        "status": "Connected to PC-USERNAME (Windows - Local host) Integration Demo",
+        "isConnected": true,
+        "console": {
+          "name": "PC-USERNAME",
+          "platform": "Windows",
+          "host": "127.0.0.1",
+          "appName": "Integration Demo",
+          "customPlatform": "Windows"
+        }
+      }
+    }
+  ]
+}

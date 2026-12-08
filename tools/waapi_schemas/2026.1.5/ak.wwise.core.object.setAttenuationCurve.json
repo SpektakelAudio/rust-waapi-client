@@ -1,0 +1,108 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of attenuation object.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "platform": {
+        "description": "The ID (GUID) or unique name of the platform to set curves. Set to null-guid for unlinked curve.",
+        "$ref": "waapi_definitions.json#/definitions/platformArg"
+      },
+      "curveType": {
+        "description": "The type of attenuation curve.",
+        "type": "string",
+        "enum": [
+          "VolumeDryUsage",
+          "VolumeWetGameUsage",
+          "VolumeWetUserUsage",
+          "LowPassFilterUsage",
+          "HighPassFilterUsage",
+          "HighShelfUsage",
+          "SpreadUsage",
+          "FocusUsage",
+          "ObstructionVolumeUsage",
+          "ObstructionHPFUsage",
+          "ObstructionLPFUsage",
+          "ObstructionHSFUsage",
+          "OcclusionVolumeUsage",
+          "OcclusionHPFUsage",
+          "OcclusionLPFUsage",
+          "OcclusionHSFUsage",
+          "DiffractionVolumeUsage",
+          "DiffractionHPFUsage",
+          "DiffractionLPFUsage",
+          "DiffractionHSFUsage",
+          "TransmissionVolumeUsage",
+          "TransmissionHPFUsage",
+          "TransmissionLPFUsage",
+          "TransmissionHSFUsage"
+        ]
+      },
+      "points": {
+        "description": "The attenuation curve.",
+        "$ref": "waapi_definitions.json#/definitions/pointsDefinition"
+      },
+      "use": {
+        "description": "Defines if the curve has no points, has its own set of points, uses those of the VolumeDryUsage curve, or uses the global curve defined in the Project Settings.",
+        "type": "string",
+        "enum": [
+          "None",
+          "Custom",
+          "UseVolumeDry",
+          "UseProject"
+        ],
+        "description.mcp": "Defines the usage mode of the curve: 'None' means the curve is disabled and has no points; 'Custom' means the curve has its own specific set of points provided in the call; 'UseVolumeDry' means it inherits the points defined in the VolumeDryUsage curve; and 'UseProject' means it uses the global curve defined in the Project Settings."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "curveType",
+      "use",
+      "points"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Sets the specified attenuation curve for a given attenuation object.",
+  "examples": [
+    {
+      "args": {
+        "object": "{A076AA65-B71A-45BB-8841-5A20C52CE727}",
+        "platform": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+        "curveType": "VolumeDryUsage",
+        "points": [
+          {
+            "shape": "Exp1",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "shape": "SCurve",
+            "x": 8,
+            "y": -1
+          },
+          {
+            "shape": "Constant",
+            "x": 25,
+            "y": -2
+          }
+        ],
+        "use": "Custom"
+      },
+      "description": "Defines the \"object\"'s attenuation curve for \"curveType\" by setting a series of \"points\".",
+      "title": "Defining an attenuation curve of an object",
+      "result": {}
+    }
+  ]
+}

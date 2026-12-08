@@ -1,0 +1,42 @@
+{
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "description": "The ID (GUID), name, or path of the object to rename.",
+        "$ref": "waapi_definitions.json#/definitions/objectArg"
+      },
+      "value": {
+        "description": "The new name of the object.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "object",
+      "value"
+    ]
+  },
+  "optionsSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "resultSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "description": "Renames an object. Work Units are an exception: because they are backed by .wwu files, renaming them requires moving the corresponding file with ak.wwise.core.sourceControl.move. This preserves the source control history.",
+  "examples": [
+    {
+      "args": {
+        "object": "{24979032-B170-43E3-A2E4-469E0193E2C3}",
+        "value": "new name"
+      },
+      "description": "Renames the object specified by \"object\" to \"value\".",
+      "title": "Renaming a Wwise Object",
+      "result": {}
+    }
+  ]
+}

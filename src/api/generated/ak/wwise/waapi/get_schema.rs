@@ -47,13 +47,13 @@ pub struct WaapiGetSchemaResponse {
     /// The result schema. Only possible for functions.
     #[serde(rename = "resultSchema", default)]
     pub result_schema: Option<serde_json::Value>,
-    /// The publish schema. Only possible for topics.
-    #[serde(rename = "publishSchema", default)]
-    pub publish_schema: Option<serde_json::Value>,
     /// The description of the function or topic.
     #[serde(default)]
     pub description: Option<String>,
     /// The examples provided in the schema.
     #[serde(default)]
     pub examples: Vec<serde_json::Value>,
+    /// The publish schema. Only possible for topics.
+    #[serde(rename = "publishSchema", default)]
+    pub publish_schema: Option<serde_json::Value>,
 }
