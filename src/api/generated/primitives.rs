@@ -940,15 +940,11 @@ impl WwiseObject {
 
     /// Returns an [`ObjectRef`] identifying this object, preferring `Id`, then `Path`, then `Name`.
     pub fn object_ref(&self) -> Option<ObjectRef> {
-        if let Some(id) = self.id.as_deref() {
-            Some(ObjectRef::id(id))
-        } else if let Some(path) = self.path.as_deref() {
-            Some(ObjectRef::path(path))
-        } else if let Some(name) = self.name.as_deref() {
-            Some(ObjectRef::name(name))
-        } else {
-            None
-        }
+        self.id
+            .as_deref()
+            .map(ObjectRef::id)
+            .or_else(|| self.path.as_deref().map(ObjectRef::path))
+            .or_else(|| self.name.as_deref().map(ObjectRef::name))
     }
 
     /// Look up a property value in `extra` (checks `"@Property"` first, then `"Property"`).
