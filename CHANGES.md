@@ -2,6 +2,16 @@
 
 All notable changes to `wwise-waapi` are documented in this file.
 
+## [0.3.1]
+
+Fix the CI codegen-verification failure caused by an unformatted example.
+
+### Fixed
+- **`examples/create_object.rs` formatted**: the file was committed in a
+  non-`rustfmt`-compliant state, so the CI step that regenerates the bindings
+  and then runs `git diff --exit-code` (the generator ends with a `cargo fmt`
+  pass) reported it as modified. It is now `cargo fmt`-clean.
+
 ## [0.3.0]
 
 Seal the public variants of reference/query/value enums so construction is
