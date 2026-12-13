@@ -9,7 +9,8 @@ Typed, blocking-by-default (with async opt-in) and compile-time checked Rust cli
 
 ## Why `wwise-waapi`?
 
-Previously I personally mostly wrote WAAPI Wwise automation and tooling in Python using raw JSON dictionaries. This creates problems where a misspelled URI, wrong arguments, invalid property names, or Wwise version rename only fails at runtime. Further more one has to refer to the schema constantly and run it to make sure things work. 
+I've personally mostly written WAAPI Wwise automation and tooling in Python using raw JSON dictionaries. It resulted in frustration and cumbersome development because of small mistakes like a misspelled URI, wrong arguments, invalid property names, or a Wwise version rename - all of which only fail at runtime. Furthermore, one has to refer to the schema constantly and run it to make sure things work. On top of all this, Python is slower, and sharing tools with others is cumbersome because they need the interpreter and `waapi` package installed.
+
 `wwise-waapi` brings **compile-time verification** and **native performance** to Wwise tooling and companion apps:
 
 - **Compile-Time Checked & Type-Safe:** All 191 WAAPI functions, 35 subscription topics, 88 Wwise `ObjectType` variants, and 504 `Property` accessors are generated directly from Wwise's schemas and `WObjects.xml`. Invalid arguments, missing required fields, or mistyped property and object names are caught by the Rust compiler before your tool ever runs.
@@ -28,24 +29,58 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-wwise-waapi = "0.2.1"
+wwise-waapi = "0.3.0"
 ```
 
 `wwise-waapi` is **blocking by default**: `WaapiClient` owns an internal multi-threaded `tokio` runtime, so you don't need `#[tokio::main]` or `.await` for the common case. If you want the asynchronous client instead (e.g. to drive concurrent calls on one connection or interleave with your own `tokio` runtime), use `WaapiClientAsync` — add `tokio` only then:
 
 ```toml
 [dependencies]
-wwise-waapi = "0.2.1"
+wwise-waapi = "0.3.0"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] } # or features = ["full"]
 ```
 
-## Basic Usage
+## Basic Usage and Examples
 
 Import `wwise_waapi::prelude::*` for the most common client, query, object, property, and SoundEngine types.
+Use `WaapiClient::connect()` for the default localhost endpoint (`ws://127.0.0.1:8080/waapi`), `WaapiClient::connect_to("127.0.0.1:8080")` for a custom host/port or WebSocket URL, or `WaapiClient::new(Option<&str>)`. For the asynchronous client, use `WaapiClientAsync::connect().await` (and `.await` every call).
+
+Typed endpoints are exposed via a **chained namespace API** on `WaapiClient` that mirrors WAAPI URI dot-notation (`client.ak().wwise()...`, plus top-level shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`). All client methods take `&self` and intermediate namespace handles implement `Copy`, so they can be stored and reused freely:
+
+Here's a simple example that calls `ak.wwise.core.getInfo` and prints the connection info.
+```rust
+use wwise_waapi::prelude::*;
+
+fn main() -> WaapiResult<()> {
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
+
+    // Connecting to Wwise
+    let client = WaapiClient::connect()?;
+    println!("Connected. Calling ak.wwise.core.getInfo...");
+
+    // Call the getInfo URI. Note that we can skip ak.wwise for shorter, less verbose function names.
+    let info = client.core().get_info()?;
+
+    println!("Wwise display name: {}", info.display_name);
+    println!("Platform: {}", info.platform);
+    println!("Version: {}", info.version.display_name);
+    println!("Schema version: {}", info.version.schema);
+    println!("Install directory: {}", info.directories.install);
+
+    client.shutdown()?;
+    info!("Disconnected.");
+
+    Ok(())
+}
+```
 
 ### Connecting & Calling the Typed API
 
-Typed endpoints are exposed via a **chained namespace API** on `WaapiClient` that mirrors WAAPI URI dot-notation (`client.ak().wwise()...`, plus top-level shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`). All client methods take `&self` and intermediate namespace handles implement `Copy`, so they can be stored and reused freely:
+Each WAAPI function or topic has its own typed `Args` and `Options` struct, so calls are made with the correct required and optional fields.
+Each function has its own typed return type too. `Args` and `Options` follow the URI name in PascalCase with an `Args` or `Options` suffix.
+See the example below, where we want to call the `ak.wwise.core.object.get` function. Then we create `CoreObjectGetArgs` and `CoreObjectGetOptions` to pass to the function.
+There are also typed argument structs like `ObjectQuery`, `ObjectRef`, and `ObjectType` for creating references to objects safely. `Options` is likewise a list of `ObjectReturnField` values (for example `ObjectReturnField::Id`), again ensuring type safety and compile-time checks.
+This lets you explore what each function takes as arguments, and how to create them without having to look up the reference documentation.
 
 ```rust
 use wwise_waapi::api::ak::wwise::core::object::{
@@ -54,6 +89,7 @@ use wwise_waapi::api::ak::wwise::core::object::{
 use wwise_waapi::prelude::*;
 
 fn main() -> WaapiResult<()> {
+
     // Connect to WAAPI (default: ws://127.0.0.1:8080/waapi)
     let client = WaapiClient::connect()?;
 
@@ -62,6 +98,8 @@ fn main() -> WaapiResult<()> {
 
     // Query objects by path, GUID, ObjectType, or WAQL via ObjectQuery / CoreObjectGetArgs::waql
     let get_args = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"));
+
+    // Create the options with typed return types we want when we get the object.
     let get_options = CoreObjectGetOptions::from_return_fields([
         ObjectReturnField::Id,
         ObjectReturnField::Name,
@@ -69,9 +107,10 @@ fn main() -> WaapiResult<()> {
         ObjectReturnField::Property(Property::Volume),
     ]);
 
-    let response = client.object().get(get_args, get_options)?;
+    // Call ak.wwise.core.object.get with the args and options we created above, and save the response. 
+    let get_response = client.object().get(get_args, get_options)?;
 
-    for obj in &response.objects {
+    for obj in &get_response.objects {
         println!(
             "{:?} ({:?}): id={:?} volume={:?}",
             obj.name(),
@@ -88,6 +127,7 @@ fn main() -> WaapiResult<()> {
         "MyNewSound",
     )
     .on_name_conflict(OnNameConflict::Replace)
+    // When creating an object we can set properties with typed Properties already.
     .property(Property::Volume, -6.0);
 
     let created = client.object().create(create_args)?;
@@ -99,8 +139,6 @@ fn main() -> WaapiResult<()> {
 }
 ```
 
-Use `WaapiClient::connect()` for the default localhost endpoint (`ws://127.0.0.1:8080/waapi`), `WaapiClient::connect_to("127.0.0.1:8080")` for a custom host/port or WebSocket URL, or `WaapiClient::new(Option<&str>)`. For the asynchronous client, use `WaapiClientAsync::connect().await` (and `.await` every call).
-
 ### Setting Object Properties
 
 See `examples/object_set.rs` for renaming or setting properties on Wwise objects (`ak.wwise.core.object.set`):
@@ -111,27 +149,35 @@ use wwise_waapi::api::ak::wwise::core::object::{
 };
 use wwise_waapi::prelude::*;
 
-let client = WaapiClient::connect()?;
+fn main() -> WaapiResult<()> {
+    let client = WaapiClient::connect()?;
 
-let item = CoreObjectSetItem::new(ObjectRef::path(r"\Containers\Default Work Unit\MySound"))
-    .name("MyRenamedSound")
-    .property(Property::Volume, -6.0);
+    let set_item = CoreObjectSetItem::new(ObjectRef::path(r"\Containers\Default Work Unit\MySound"))
+        .name("MyRenamedSound")
+        .property(Property::Volume, -6.0);
 
-let options = CoreObjectSetOptions::from_return_fields([
-    ObjectReturnField::Id,
-    ObjectReturnField::Name,
-    ObjectReturnField::Property(Property::Volume),
-]);
+    let set_args = CoreObjectSetArgs::from_item(set_item);
 
-let set_args = CoreObjectSetArgs::from_item(item);
+    let options = CoreObjectSetOptions::from_return_fields([
+        ObjectReturnField::Id,
+        ObjectReturnField::Name,
+        ObjectReturnField::Property(Property::Volume),
+    ]);
 
-let response = client.object().set(set_args, options)?;
-client.shutdown()?;
+
+    let response = client.object().set(set_args, options)?;
+
+    // Shutting down the client.
+    client.shutdown()?;
+    Ok(())
+}
 ```
+See `examples/create_object.rs` for a more detailed version on how to create objects and set properties when creating them.
 
 ### Querying Objects (`ObjectQuery` vs WAQL) vs Addressing a Single Object (`ObjectRef`)
 
 WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.object.get`) and **single-object target references** (`create`, `set`, `delete`, `move_`, `copy`, etc.):
+The trailing `_` in `move_` avoids clashing with the Rust `move` keyword.
 
 - **`CoreObjectGetArgs` (`ak.wwise.core.object.get`)** queries one or more objects via `ObjectQuery` (`from`) or a WAQL string (`waql`):
   ```rust
@@ -141,6 +187,7 @@ WAAPI distinguishes between **multi-object search queries** (`ak.wwise.core.obje
   // 1. Query by hierarchy path, GUID, type, or search text using ObjectQuery:
   let by_path = CoreObjectGetArgs::from(ObjectQuery::path(r"\Containers\Default Work Unit"))
       .transform(vec![Transform::select(TransformSelect::Children)]);
+      
   let by_type = CoreObjectGetArgs::from(ObjectQuery::of_type(ObjectType::Sound));
 
   // 2. Or query with a WAQL expression:
@@ -235,20 +282,20 @@ println!("{}", wwise_waapi::serde_json::to_string_pretty(&response)?);
 
 ## API Overview
 
-All **191 WAAPI functions** and **35 subscription topics** across the union of the Wwise 2024.1.7, 2025.1.12 and 2026.1.5 schemas are generated into typed structs, chained call methods, and typed `subscribe_*` methods under `wwise_waapi::api::ak`:
+All **191 WAAPI functions** and **35 subscription topics** are generated into typed structs, chained call methods, and typed `subscribe_*` methods under `wwise_waapi::api::ak`:
 
-- **Chained Namespace API:** Mirrors WAAPI URI dot-notation (`ak.wwise.core.object.get` -> `client.wwise().core().object().get(...)`, with shortcuts `client.wwise()`, `client.core()`, `client.object()`, `client.ui()`, and `client.soundengine()`).
+- **Chained Namespace API:** Mirrors WAAPI URI dot-notation (`ak.wwise.core.object.get` -> `client.wwise().core().object().get(...)`, with top-level shortcuts (`client.object()`, `client.ui()`, etc.).
 - **Ergonomic Types & Builders:** Each endpoint module exports canonical `<Base>{Args,Options,Response,Payload}` types (`CoreObjectGetArgs`, `CoreObjectGetOptions`, `CoreObjectGetResponse`, `CoreObjectCreatedPayload`). Domain reference and query types (`ObjectRef::path/id/name`, `ObjectQuery::path/id/of_type/search`, `CoreObjectGetArgs::waql`, `SoundEngineObjectRef::name/guid/short_id`, `GameObjectRef::id`, `PlatformRef::name/guid`, `LanguageRef::name/guid`, `CoreObjectSetArgs::from_item`) use explicit named constructors matching the WAAPI specification.
 - **Strongly-Typed Wwise Schema Enums:**
   - `ObjectType` — All Wwise object types from `WObjects.xml` (`ObjectType::Sound`, `ObjectType::PropertyContainer` / `ObjectType::ActorMixer`, `ObjectType::Event`, etc.).
-  - `Property` — All 500+ Wwise object properties, references, and object lists (`Property::Volume`, `Property::Pitch`, `Property::OutputBus`, etc.).
+  - `Property` — All Wwise object properties, references, and object lists (`Property::Volume`, `Property::Pitch`, `Property::OutputBus`, etc.).
   - `ObjectReturnField` — Typed return-field selectors (`Id`, `Name`, `Type`, `Path`, `ObjectReturnField::Property(Property::Volume)`, etc.).
 - **Multi-Version Union (Wwise 2024 + 2025 + 2026):** A single unified API supports Wwise 2024, 2025 and 2026 (keeping renamed variants like `ObjectType::ActorMixer` and `ObjectType::PropertyContainer` as aliases sharing `class_id()` `524304`).
 - **Raw URI Constants & Escape Hatch:** Every URI is also available as a `WaapiFunction` / `WaapiTopic` enum variant and as a `&str` constant under `wwise_waapi::waapi_function_api::ak` and `wwise_waapi::waapi_topics_api::ak`.
 
 ### Intentionally Dynamic Payloads (`serde_json::Value`)
 
-All **191 WAAPI functions** and **35 subscription topics** have generated typed `Args`, `Options`, `Response`, and `Payload` wrappers and chained client methods (`0` endpoints are excluded). Within **10 endpoints**, specific payload fields are intentionally kept as `serde_json::Value` because Wwise's schema defines them as arbitrary, user-defined, or opaque JSON documents:
+Every function and topic has generated typed `Args`, `Options`, `Response`, and `Payload` wrappers and chained client methods (`0` endpoints are excluded). Within **10 endpoints**, specific payload fields are intentionally kept as `serde_json::Value` because Wwise's schema defines them as arbitrary, user-defined, or opaque JSON documents:
 
 - **Lua script execution** (`ak.wwise.core.executeLuaScript`, `ak.wwise.ui.cli.executeLuaScript`) — `result` returns whatever arbitrary value or table a user Lua script produces.
 - **Schema & call introspection** (`ak.wwise.waapi.getSchema`, `ak.wwise.debug.validateCall`, `ak.wwise.debug.getWalTree`) — raw JSON Schema documents, arbitrary call validation payloads, and internal Authoring Layer debug trees with no fixed schema properties.
@@ -256,7 +303,7 @@ All **191 WAAPI functions** and **35 subscription topics** have generated typed 
 - **Opaque WAFM UI layout & model documents** (`ak.wwise.ui.layout.getLayout`, `ak.wwise.ui.layout.setLayout`, `ak.wwise.ui.model.registerWafm`) — recursive WAFM docking layout trees and inline UI model definitions designed to be round-tripped as JSON documents.
 - **Unschematized sub-objects in `ak.wwise.core.soundbank.generated`** — `soundbank`, `bank_data` (`SoundBankGeneratedBankData`), and `plugin_info` (`SoundBankPluginInfo`) are strongly typed, while `platform`, `language`, and `bank_info` are defined in Wwise's schema as bare `{"type": "object"}` nodes without properties.
 
-For the complete 180-function and 35-topic tables, JSON Schema mapping rules, and the full field-by-field breakdown of dynamic payloads, see:
+For the complete 191-function and 35-topic tables, JSON Schema mapping rules, and the full field-by-field breakdown of dynamic payloads, see:
 - **[Typed API Design & Endpoint Reference (`docs/API_REFERENCE.md`)](docs/API_REFERENCE.md)**
 - **[Interactive Rustdoc Documentation](https://spektakelaudio.github.io/rust-waapi-client/wwise_waapi/)**
 

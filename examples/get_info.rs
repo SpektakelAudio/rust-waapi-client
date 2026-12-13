@@ -13,7 +13,6 @@ fn main() -> WaapiResult<()> {
     info!("Connected. Calling ak.wwise.core.getInfo...");
 
     let info = client.core().get_info()?;
-
     info!("Wwise display name: {}", info.display_name);
     info!("Platform: {}", info.platform);
     info!("Version: {}", info.version.display_name);
